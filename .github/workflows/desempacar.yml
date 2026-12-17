@@ -1,0 +1,21 @@
+name: Desempacar subir.zip
+on:
+  push:
+    paths: ['subir.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  desempacar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sacar los archivos del zip y borrar lo viejo
+        run: |
+          unzip -o subir.zip -d .
+          rm -f subir.zip pagcorregida.html
+          git config user.name "nespadron"
+          git config user.email "nespadron@users.noreply.github.com"
+          git add -A
+          git commit -m "Archivos de subir.zip" || echo "Nada que cambiar"
+          git push
