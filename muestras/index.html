@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestras por giro · demo</title>
+<meta name="description" content="Escoge el tipo de negocio y en segundos ves cómo quedaría su página: textos, secciones y colores pensados para ese giro. 61 giros. Demo con negocios de ejemplo.">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--f:#0f1115;--p:#171a20;--l:#2a2f38;--t:#eef0f3;--s:#9aa1ad;--a:#1558C9;--lima:#D4FF24}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--f);color:var(--t);font:15px/1.55 Inter,system-ui,sans-serif;min-height:100svh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px);border-bottom:1px solid var(--l)}
+.marca{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--t)}
+.marca img{width:22px;height:22px}
+header a.v{color:var(--s);text-decoration:none;font-size:14px}header a.v:hover{color:var(--t)}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:clamp(18px,3vw,36px) clamp(16px,4vw,40px) 48px;align-items:start}
+.panel{position:sticky;top:18px}
+.mono{font:400 12px 'JetBrains Mono',monospace;color:var(--s)}
+h1{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px}
+h1 em{font-style:normal;color:var(--lima)}
+.bajada{color:var(--s);margin-bottom:22px}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+.campo{margin-bottom:16px}
+select,input{width:100%;font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:10px;padding:11px 12px}
+select:focus,input:focus{outline:2px solid var(--a);outline-offset:1px}
+.fila{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px Inter,sans-serif;border-radius:999px;border:1px solid var(--l);background:transparent;color:var(--t);padding:10px 16px;cursor:pointer;min-height:42px}
+button.lleno{background:var(--a);border-color:var(--a)}
+button:hover{border-color:var(--s)}button.lleno:hover{filter:brightness(1.12)}
+button:focus-visible{outline:2px solid var(--lima);outline-offset:2px}
+.ficha{margin-top:20px;padding:14px;border:1px solid var(--l);border-radius:12px;background:var(--p);font-size:13.5px;color:var(--s)}
+.ficha b{color:var(--t)}
+.colores{display:flex;gap:6px;margin-top:10px}.colores i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.15)}
+.vista-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.vista-top .fila button{min-height:36px;padding:7px 14px}
+.vista-top button[aria-pressed=true]{background:var(--t);color:var(--f);border-color:var(--t)}
+.marco{border-radius:14px;overflow:hidden;background:#16181A;border:1px solid var(--l);box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.barra{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#202326}
+.barra i{width:10px;height:10px;border-radius:50%;background:#3A3E43}
+.barra span{margin-left:12px;flex:1;max-width:420px;height:20px;border-radius:6px;background:#2B2F33;font:400 11px 'JetBrains Mono',monospace;color:#8a919c;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.lienzo{position:relative;height:min(78vh,820px);overflow:hidden;background:#fff}
+.lienzo iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.marco.cel{width:min(100%,400px);margin:0 auto;border-radius:44px;padding:10px;background:#16181A}
+.marco.cel .barra{display:none}
+.marco.cel .lienzo{border-radius:34px;height:min(78vh,780px)}
+.aviso{margin-top:10px;text-align:center}
+@media (max-width:900px){.app{grid-template-columns:1fr}.panel{position:static}.lienzo{height:70vh}}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="../"><img src="../img/logo-n.svg" alt="" width="22" height="22">Muestras por giro</a>
+  <a class="v" href="../#trabajo">← Portafolio</a>
+</header>
+<div class="app">
+  <aside class="panel">
+    <p class="mono">demo · 61 giros</p>
+    <h1>Dime el giro y te enseño su <em>página</em></h1>
+    <p class="bajada">Es la herramienta con la que le muestro a cada negocio cómo quedaría su página antes de que decida. Cada giro trae sus textos, sus secciones y su paleta.</p>
+    <form id="forma" autocomplete="off">
+      <div class="campo"><label for="giro">Tipo de negocio</label><select id="giro"></select></div>
+      <div class="campo"><label for="nombre">Nombre del negocio</label><input id="nombre" maxlength="48"></div>
+      <div class="campo"><label for="colonia">Colonia</label><input id="colonia" maxlength="40" value="Providencia"></div>
+      <div class="fila"><button class="lleno" type="submit">Armar muestra</button><button type="button" id="azar">Sorpréndeme</button></div>
+    </form>
+    <div class="ficha" id="ficha"></div>
+  </aside>
+  <section>
+    <div class="vista-top">
+      <span class="mono" id="estado">armando…</span>
+      <div class="fila" role="group" aria-label="Tamaño de la vista"><button type="button" id="vCompu" aria-pressed="true">Computadora</button><button type="button" id="vCel" aria-pressed="false">Celular</button></div>
+    </div>
+    <div class="marco" id="marco">
+      <div class="barra"><i></i><i></i><i></i><span id="url">tunegocio.mx</span></div>
+      <div class="lienzo" id="lienzo"><iframe id="vista" title="Muestra de la página" loading="eager"></iframe></div>
+    </div>
+    <p class="mono aviso">Negocios, direcciones y textos de ejemplo. La versión de verdad lleva sus fotos, su teléfono y su mapa.</p>
+  </section>
+</div>
+<script src="datos.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const sel = $('giro'), vista = $('vista'), lienzo = $('lienzo'), marco = $('marco');
+  const grupos = {};
+  GIROS.forEach((g) => (grupos[g.grupo] = grupos[g.grupo] || []).push(g));
+  sel.innerHTML = Object.keys(grupos).sort((a, b) => a.localeCompare(b, 'es')).map((k) =>
+    `<optgroup label="${k}">${grupos[k].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map((g) => `<option value="${g.id}">${g.nombre}</option>`).join('')}</optgroup>`).join('');
+  let plantilla = null, cel = false, ultimoEjemplo = '';
+  const giro = () => GIROS.find((g) => g.id === sel.value);
+  const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 22) || 'tunegocio';
+
+  function escala() {
+    const ancho = cel ? 390 : 1280;
+    const k = lienzo.clientWidth / ancho;
+    vista.style.width = ancho + 'px';
+    vista.style.height = (lienzo.clientHeight / k) + 'px';
+    vista.style.transform = `scale(${k})`;
+  }
+  function pinta() {
+    if (!plantilla) return;
+    const g = giro(), T = TIPOS[g.id], P = T.paleta ? PALETAS[T.paleta] : null;
+    const N = { nombre: $('nombre').value.trim() || g.ejemplo, colonia: $('colonia').value.trim() || 'Providencia', calle: 'Av. Ejemplo 1234', entre: ['Calle Uno', 'Calle Dos'], tel: '' };
+    const datos = `<script>window.NEGOCIO=${JSON.stringify(N)};window.TIPO=${JSON.stringify(T)};window.PALETA=${JSON.stringify(P)};<\/script>`;
+    vista.srcdoc = plantilla.replace('</head>', datos + '<style>a{pointer-events:none}</style></head>');
+    $('url').textContent = slug(N.nombre) + '.mx';
+    $('estado').textContent = g.nombre.toLowerCase() + ' · ' + (T.paleta || T.tema);
+    const c = P ? [P.vars.fondo, P.vars.bloque, P.vars.acento, P.vars.tinta] : [];
+    $('ficha').innerHTML = `<b>${g.nombre}</b> · ${T.servicios.length} servicios, sección “${T.extra.titulo}” y botón “${T.cta}”.` + (c.length ? `<div class="colores">${c.map((x) => `<i style="background:${x}" title="${x}"></i>`).join('')}</div>` : '');
+    escala();
+  }
+  sel.addEventListener('change', () => {
+    const n = $('nombre');
+    if (!n.value.trim() || n.value === ultimoEjemplo) { n.value = ''; n.placeholder = giro().ejemplo; }
+    pinta();
+  });
+  $('forma').addEventListener('submit', (e) => { e.preventDefault(); pinta(); });
+  $('azar').addEventListener('click', () => {
+    let g; do { g = GIROS[Math.floor(Math.random() * GIROS.length)]; } while (g.id === sel.value);
+    sel.value = g.id; $('nombre').value = ''; $('nombre').placeholder = g.ejemplo; pinta();
+  });
+  const modo = (c) => { cel = c; marco.classList.toggle('cel', c); $('vCompu').setAttribute('aria-pressed', !c); $('vCel').setAttribute('aria-pressed', c); requestAnimationFrame(escala); };
+  $('vCompu').addEventListener('click', () => modo(false));
+  $('vCel').addEventListener('click', () => modo(true));
+  addEventListener('resize', escala);
+  sel.value = 'clinica-dental'; $('nombre').placeholder = giro().ejemplo;
+  fetch('plantilla.html').then((r) => r.text()).then((t) => { plantilla = t; pinta(); })
+    .catch(() => { $('estado').textContent = 'no se pudo cargar la plantilla'; });
+})();
+</script>
+</body>
+</html>

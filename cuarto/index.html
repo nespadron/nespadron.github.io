@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador de cuarto en 3D · Nestor.dev</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+/* VOICE: plano de arquitecto, tranquilo y exacto: medidas, no adjetivos.
+   IDEA: la hoja de obra: plano a escala junto a la maqueta, con las cotas a mano.
+   PICTURE: la maqueta 3D del cuarto que se gira, y el plano donde se arrastran los muebles.
+   COLOUR and TYPE: papel blanco, tinta grafito, azul de cota para lo seleccionado, ladrillo para lo que choca; Archivo.
+   LAYOUT: maqueta grande + plano al lado; abajo, el panel de obra y las revisiones; al final el porqué. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121314);--ink:light-dark(#1c1d1f,#ebe9e4);--mute:light-dark(#66686c,#9d9b96);
+--line:light-dark(#dcdad5,#2f3134);--panel:light-dark(#f5f4f0,#1a1b1d);--blue:light-dark(#1f56c4,#79a2ff);
+--red:light-dark(#c8371e,#ff7c63);--ok:light-dark(#2d6a4f,#7cc8a0);
+--f-bed:light-dark(#cfdcec,#2b3a4c);--f-wood:light-dark(#ecdcc6,#4a3c2e);--f-tv:light-dark(#d9d6cf,#3a3a3a);--f-desk:light-dark(#efe3cf,#4d4232);--f-chair:light-dark(#d4d2cc,#3d3f42);
+--zone:light-dark(rgba(200,55,30,.10),rgba(255,124,99,.14))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,52px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:6px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin-bottom:10px}
+.brand svg{width:20px;height:19px;color:var(--ink)}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.06;font-weight:800;font-stretch:108%;margin:0 0 10px;text-wrap:balance;max-width:24ch}
+.lede{color:var(--mute);max-width:66ch;margin:0}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
+.kpi b{display:block;font-size:30px;font-weight:800;font-stretch:110%;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding-top:0}
+.box{border:1px solid var(--line);border-radius:6px;background:var(--panel);position:relative;overflow:hidden}
+.v3d{height:clamp(340px,56vh,580px)}
+.v3d canvas{display:block;width:100%;height:100%;touch-action:none}
+.v3d .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;padding:20px;text-align:center}
+.cap{position:absolute;left:10px;bottom:8px;font-size:13px;color:var(--mute);pointer-events:none;background:color-mix(in srgb,var(--panel) 80%,transparent);padding:2px 6px;border-radius:4px}
+.plan{height:clamp(340px,56vh,580px);display:flex}
+.plan svg{width:100%;height:100%;touch-action:none;user-select:none}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding-top:0}
+h2{font-size:22px;line-height:1.15;margin:0 0 12px;font-weight:800;font-stretch:106%}
+h3{font-size:16px;margin:18px 0 6px}
+.pres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pane{padding:16px}
+.ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+ul.chk{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+ul.chk li{position:relative;padding-left:20px;font-size:15px}
+ul.chk li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+ul.chk li.bad::before{background:var(--red)}ul.chk li.bad{color:var(--red)}
+ul.chk li.info::before{background:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.why{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line)}
+.why ol{padding-left:22px;margin:0;display:grid;gap:10px}
+.why p{max-width:68ch}
+.foot{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:980px){.stage,.ctrl,.why{grid-template-columns:minmax(0,1fr)}.plan{height:auto;aspect-ratio:5.8/5}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 46 44" aria-hidden="true"><polygon fill="currentColor" points="5,0 11.5,0 34,22.5 34,0 46,0 46,41"/><polygon fill="currentColor" points="41,44 34.5,44 12,21.5 12,44 0,44 0,3"/></svg>Mi cuarto · 4.00 × 3.75 m</div>
+  <h1>Cama contra la ventana, escritorio en el enchufe 2 y el centro libre</h1>
+  <p class="lede">Un cuarto real a escala. Gira la maqueta con el dedo; en el plano arrastra cualquier mueble, tócalo para girarlo o cambiarle las medidas. Las revisiones de puertas, clóset, enchufes y pasos se recalculan solas.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band stage wrap" style="padding-top:0">
+  <div class="box v3d" id="v3d"><div class="msg" id="msg3d">Cargando la maqueta 3D…</div><div class="cap">Arrastra para girar · pellizca o rueda para acercar · toca un mueble para elegirlo</div></div>
+  <div class="box plan"><svg id="plan" viewBox="-0.55 -0.62 5.8 5.0" role="img" aria-label="Plano del cuarto con los muebles"></svg></div>
+</section>
+
+<section class="band ctrl wrap" style="padding-top:0">
+  <div class="box pane">
+    <h2>Acomodo</h2>
+    <div class="pres" id="pres"></div>
+    <div id="ed"></div>
+    <details><summary>Enchufes (medidos desde la pared de la ventana)</summary>
+      <div class="ed" id="outs"></div>
+      <p class="hint">Los dos planos que había no ponen los enchufes 1 y 2 en el mismo lugar. Mídelos con flexómetro y escríbelos aquí.</p>
+    </details>
+  </div>
+  <div class="box pane">
+    <h2>Revisión</h2>
+    <ul class="chk" id="chk"></ul>
+  </div>
+</section>
+
+<section class="band why wrap">
+  <div>
+    <h2>Por qué este acomodo</h2>
+    <ol>
+      <li><b>La cama a la esquina, de lado contra la ventana.</b> Pegar el lado largo a la pared regala los 40 cm que en el acomodo original quedaban de pasillo muerto entre buró y ventana. Solo te bajas por un lado, y para una cama individual basta.</li>
+      <li><b>El escritorio en la pared de arriba, junto al enchufe 2.</b> Es la única pared larga con corriente que no estorba a ninguna puerta. La pantalla ve a la pared, la ventana te queda a la izquierda: luz de lado, sin reflejo en el monitor y sin sombra de tu mano si escribes con la derecha.</li>
+      <li><b>El retorno de la L hacia la puerta.</b> Hace de biombo: quien abre no te ve la pantalla, y la silla sale hacia el centro, no hacia el paso.</li>
+      <li><b>Tu buró en la cabecera, sobre el enchufe 1.</b> Lámpara y cargador del celular sin extensión.</li>
+      <li><b>La tele abajo, a la derecha de la puerta del baño.</b> Arranca a 85 cm de la esquina para que la puerta abra completa; el enchufe 3 queda a 15 cm. Desde la almohada la ves a unos 3 m y casi de frente.</li>
+      <li><b>Los dos burós de la casa trabajan.</b> Uno junto a la tele (control, consola, router); otro en la pared del clóset como estación de salida: llaves, cartera, gafete, silbato y la maleta de arbitraje al lado. Si alguno sobra, regrésalo: se gana piso.</li>
+      <li><b>El centro y el frente del clóset quedan vacíos.</b> Ahí cabe el tapete para estiramientos de los días de fuerza, y el camino de la puerta al baño queda directo, sin esquivar nada de noche.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Lo que tienes que medir</h2>
+    <p>El plano trae medidas redondas y tú me diste otras para los muebles. Con flexómetro, todo de una vez:</p>
+    <ol>
+      <li>La cama: individual (confirmado), se usa 1.00 × 1.90; si el largo sale distinto, escríbelo.</li>
+      <li>Tu buró: frente, fondo y alto.</li>
+      <li>El escritorio en L: largo de cada brazo y profundidad.</li>
+      <li>Los tres enchufes: distancia desde la pared de la ventana.</li>
+      <li>La puerta de entrada y la del baño: ancho de la hoja.</li>
+      <li>Del piso al marco de abajo de la ventana: si queda arriba de 60 cm, la cama no la tapa.</li>
+    </ol>
+    <p class="hint">Escribe cada medida en su mueble (tócalo en el plano) y la revisión te dice si todo sigue cabiendo.</p>
+  </div>
+</section>
+<footer class="band foot wrap">Las posiciones de puertas, ventana y enchufes salen del plano a escala del cuarto (247 px por metro); la cama, el buró y el escritorio en L traen medidas estándar hasta que escribas las tuyas. Lo que cambies se guarda en este navegador. · <a href="../" style="color:inherit">Hecho por Nestor.dev</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const R={W:4,D:3.75,H:2.4};
+const ENT={x0:3.10,x1:3.90}, BATH={y0:2.95,y1:3.75}, CLO={y0:2.10,y1:3.10}, WIN={y0:.44,y1:1.60};
+const ZONES=[{n:'el abanico de la puerta de entrada',c:[3.90,0],r:.80},{n:'el abanico de la puerta del baño',c:[0,3.75],r:.80},{n:'el frente del clóset',rect:[3.10,2.10,.90,1.00]}];
+const BASE={
+ cama:{name:'Cama',kind:'bed',w:1.00,d:1.90},
+ buroN:{name:'Tu buró',kind:'buro',w:.40,d:.40,lamp:1},
+ buroA:{name:'Buró 1 de la casa',kind:'buro',w:.40,d:.30},
+ buroB:{name:'Buró 2 de la casa',kind:'buro',w:.40,d:.30},
+ tv:{name:'Mueble y tele',kind:'tv',w:1.00,d:.30},
+ esc:{name:'Escritorio en L',kind:'desk',w:1.20,d:1.00,t:.50,side:'r'},
+ silla:{name:'Silla',kind:'chair',w:.50,d:.50},
+ cesto:{name:'Cesto de ropa sucia',kind:'hamper',w:.70,d:.35}
+};
+const SHORT={cama:'Cama',buroN:'Tu buró',buroA:'Buró 1',buroB:'Buró 2',tv:'Tele',esc:'Escritorio',silla:'Silla',cesto:'Cesto'};
+const PRE={
+ sur:{n:'Cabecera abajo (sin enchufe detrás)',f:S=>{const bx=S.cama.w>=1.2?.80:.85;return{cama:[bx,R.D-S.cama.d,2],buroN:[bx+S.cama.w,R.D-S.buroN.d,2],tv:[0,0,0],buroA:[1.05,0,0],esc:[1.60,0,0],silla:[1.70,.58,0],buroB:[R.W-S.buroB.d,1.05,1],cesto:[R.W-S.cesto.w,R.D-S.cesto.d,2]}}},
+ prop:{n:'Primera propuesta',f:S=>({cama:[0,0,0],buroN:[S.cama.w,0,0],esc:[S.cama.w+S.buroN.w+.05,0,0],silla:[S.cama.w+S.buroN.w+.25,S.esc.t+.08,0],tv:[.85,R.D-S.tv.d,2],buroA:[1.90,R.D-S.buroA.d,2],buroB:[R.W-S.buroB.d,1.05,1],cesto:[R.W-S.cesto.w,R.D-S.cesto.d,2]})},
+ senora:{n:'Como venía amueblado',f:S=>({buroA:[0,0,0],cama:[S.buroA.w,0,0],buroB:[S.buroA.w+S.cama.w,0,0],buroN:[S.buroA.w+S.cama.w+S.buroB.w+.05,0,0],tv:[.90,R.D-S.tv.d,2],esc:[R.W-S.esc.d,.85,1],silla:[R.W-S.esc.d-.05,.95,1],cesto:[R.W-S.cesto.w,R.D-S.cesto.d,2]})}
+};
+let items, OUT, sel=null, preset='prop';
+function fresh(){return Object.entries(BASE).map(([id,b])=>({id,...b,x:0,y:0,r:0}))}
+function applyPreset(k){const p=PRE[k];if(p.size)for(const[id,[w,d]]of Object.entries(p.size)){const it=get(id);it.w=w;it.d=d}
+ const S=Object.fromEntries(items.map(i=>[i.id,i]));const pos=p.f(S);
+ for(const it of items){const q=pos[it.id];if(q){it.x=q[0];it.y=q[1];it.r=q[2]}clamp(it)}preset=k}
+const get=id=>items.find(i=>i.id===id);
+function save(){try{localStorage.setItem('cuarto-v1',JSON.stringify({items,out:OUT,preset}))}catch(e){}}
+const fp=it=>it.r%2?[it.d,it.w]:[it.w,it.d];
+function clamp(it){const[f,g]=fp(it);it.x=Math.min(Math.max(0,it.x),R.W-f);it.y=Math.min(Math.max(0,it.y),R.D-g);it.x=+it.x.toFixed(3);it.y=+it.y.toFixed(3)}
+function tr(it,[a,b,rw,rd]){const W=it.w,D=it.d;let q;switch(it.r){case 1:q=[D-b-rd,a,rd,rw];break;case 2:q=[W-a-rw,D-b-rd,rw,rd];break;case 3:q=[b,W-a-rw,rd,rw];break;default:q=[a,b,rw,rd]}return[it.x+q[0],it.y+q[1],q[2],q[3]]}
+function local(it){if(it.kind==='desk'){const t=it.t;return[[0,0,it.w,t],it.side==='r'?[it.w-t,t,t,it.d-t]:[0,t,t,it.d-t]]}return[[0,0,it.w,it.d]]}
+const rects=it=>local(it).map(l=>tr(it,l));
+const outPt=o=>o.wall==='n'?[o.p,0]:o.wall==='s'?[o.p,R.D]:o.wall==='w'?[0,o.p]:[R.W,o.p];
+const dRect=(p,r)=>Math.hypot(Math.max(r[0]-p[0],0,p[0]-r[0]-r[2]),Math.max(r[1]-p[1],0,p[1]-r[1]-r[3]));
+const inter=(a,b)=>a[0]<b[0]+b[2]-.005&&b[0]<a[0]+a[2]-.005&&a[1]<b[1]+b[3]-.005&&b[1]<a[1]+a[3]-.005;
+const f2=n=>n.toFixed(2);
+try{const s=JSON.parse(localStorage.getItem('cuarto-v1'));if(s&&s.items){items=s.items;OUT=s.out;preset=s.preset||''}}catch(e){}
+if(!items){items=fresh();OUT=[{id:'E1',wall:'n',p:.90},{id:'E2',wall:'n',p:2.85},{id:'E3',wall:'s',p:2.00}];applyPreset('sur')}
+for(const b of fresh())if(!items.some(i=>i.id===b.id)){b.r=2;b.x=R.W-b.w;b.y=R.D-b.d;items.push(b)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- análisis: choques, enchufes, caminos ---------- */
+const C=.05,NX=80,NY=75,CL=.28;
+function analyse(){
+ const bad=[],ok=[],info=[];
+ const rs=items.map(it=>[it,rects(it)]);
+ for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){if(rs[i][1].some(a=>rs[j][1].some(b=>inter(a,b))))bad.push(`${rs[i][0].name} se encima con ${rs[j][0].name}.`)}
+ for(const[it,rr]of rs)for(const z of ZONES){const hit=rr.some(r=>z.c?dRect(z.c,r)<z.r-.01:inter(r,z.rect));if(hit)bad.push(`${it.name} invade ${z.n}.`)}
+ if(!bad.length)ok.push('Ningún mueble se encima ni estorba a las puertas o al clóset.');
+ // enchufes
+ for(const o of OUT){const p=outPt(o);let best=null,bd=9;for(const[it,rr]of rs){const d=Math.min(...rr.map(r=>dRect(p,r)));if(d<bd){bd=d;best=it}}
+  if(best&&bd<.02&&best.kind==='bed')info.push(`${o.id} queda detrás de la cama: usa clavija plana o una extensión delgada.`);
+  else if(best&&bd<.7)ok.push(`${o.id} → ${best.name} (a <span class="num">${f2(bd)} m</span>).`);
+  else info.push(`${o.id} queda libre, sin mueble cerca.`)}
+ for(const id of['esc','tv']){const it=get(id);const d=Math.min(...OUT.map(o=>Math.min(...rects(it).map(r=>dRect(outPt(o),r)))));if(d>.8)bad.push(`${it.name} queda a <span class="num">${f2(d)} m</span> del enchufe más cercano: necesitas extensión.`)}
+ // caminos (personas de 60 cm de ancho)
+ const blk=new Uint8Array(NX*NY);const all=rs.flatMap(x=>x[1]);
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const x=(i+.5)*C,y=(j+.5)*C;let b=x<CL||y<CL||x>R.W-CL||y>R.D-CL;if(!b)for(const r of all)if(x>r[0]-CL&&x<r[0]+r[2]+CL&&y>r[1]-CL&&y<r[1]+r[3]+CL){b=1;break}blk[j*NX+i]=b}
+ const s0=Math.floor(.45/C)*NX+Math.floor(3.5/C);const dist=new Int32Array(NX*NY).fill(-1),prev=new Int32Array(NX*NY).fill(-1);
+ const routes=[];
+ if(!blk[s0]){dist[s0]=0;const q=[s0];for(let h=0;h<q.length;h++){const c=q[h],ci=c%NX,cj=(c-ci)/NX;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=ci+di,nj=cj+dj;if(ni<0||nj<0||ni>=NX||nj>=NY)continue;const n=nj*NX+ni;if(blk[n]||dist[n]>=0)continue;if(di&&dj&&(blk[cj*NX+ni]||blk[nj*NX+ci]))continue;dist[n]=dist[c]+1;prev[n]=c;q.push(n)}}}
+ const T=[{n:'Puerta → baño',f:(x,y)=>x<.55&&y>3.0&&y<3.7},{n:'Puerta → clóset',f:(x,y)=>x>3.5&&y>2.2&&y<3.0},{n:'Puerta → cama',it:'cama',m:.36},{n:'Puerta → silla del escritorio',it:'silla',m:.34}];
+ for(const t of T){let best=-1;const tr2=t.it?rects(get(t.it)):null;
+  for(let c=0;c<NX*NY;c++){if(dist[c]<0)continue;const x=(c%NX+.5)*C,y=(Math.floor(c/NX)+.5)*C;const okc=t.f?t.f(x,y):tr2.some(r=>dRect([x,y],r)<t.m);if(okc&&(best<0||dist[c]<dist[best]))best=c}
+  if(best<0){bad.push(`${t.n}: no hay paso de 60 cm.`);continue}
+  const pts=[];let c=best,len=0,last=null;while(c>=0){const p=[(c%NX+.5)*C,(Math.floor(c/NX)+.5)*C];if(last)len+=Math.hypot(p[0]-last[0],p[1]-last[1]);pts.push(p);last=p;c=prev[c]}
+  routes.push(pts.reverse());ok.push(`${t.n}: paso libre, <span class="num">${f2(len+.45)} m</span> de camino.`)}
+ let fr=0;for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const x=(i+.5)*C,y=(j+.5)*C;if(!all.some(r=>x>r[0]&&x<r[0]+r[2]&&y>r[1]&&y<r[1]+r[3]))fr++}
+ // hueco libre más grande (rectángulo de piso sin muebles ni abanicos)
+ let big=0;const H=new Int32Array(NX);for(let j=0;j<NY;j++){for(let i=0;i<NX;i++){const x=(i+.5)*C,y=(j+.5)*C;const occ=all.some(r=>x>r[0]&&x<r[0]+r[2]&&y>r[1]&&y<r[1]+r[3])||ZONES.some(z=>z.c?Math.hypot(x-z.c[0],y-z.c[1])<z.r:(x>z.rect[0]&&x<z.rect[0]+z.rect[2]&&y>z.rect[1]&&y<z.rect[1]+z.rect[3]));H[i]=occ?0:H[i]+1}
+  const st=[];for(let i=0;i<=NX;i++){const h=i<NX?H[i]:0;let s=i;while(st.length&&st[st.length-1][1]>=h){const[si,sh]=st.pop();big=Math.max(big,sh*(i-si));s=si}st.push([s,h])}}
+ return{bad,ok,info,routes,free:fr*C*C,big:big*C*C}
+}
+
+/* ---------- plano 2D ---------- */
+const svg=document.getElementById('plan');
+const FILL={bed:'var(--f-bed)',buro:'var(--f-wood)',tv:'var(--f-tv)',desk:'var(--f-desk)',chair:'var(--f-chair)',hamper:'var(--f-chair)'};
+function marks(it){const w=it.w,d=it.d;switch(it.kind){case'bed':return[[.08,.06,w/2-.12,.28],[w/2+.04,.06,w/2-.12,.28]].filter(()=>w>=1.2).concat(w<1.2?[[.12,.06,w-.24,.28]]:[]);case'tv':return[[.04,.08,w-.08,.05]];case'buro':return[[.05,d-.07,w-.1,.035]];case'chair':return[[.06,d-.13,w-.12,.08]];case'desk':return[[.12,.07,Math.min(.6,w-.6),.04]];default:return[]}}
+function drawPlan(A){
+ let s='';
+ const L=(x1,y1,x2,y2,w,c='var(--ink)')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="square"/>`;
+ s+=`<rect x="0" y="0" width="${R.W}" height="${R.D}" fill="var(--bg)"/><rect x="4" y="${CLO.y0}" width="1" height="1" fill="var(--bg)"/>`;
+ s+=`<path d="M3.9 0L3.1 0A.8 .8 0 0 0 3.9 .8Z" fill="var(--zone)"/><path d="M0 3.75L0 2.95A.8 .8 0 0 1 .8 3.75Z" fill="var(--zone)"/><rect x="3.1" y="2.1" width=".9" height="1" fill="var(--zone)"/>`;
+ s+=`<path d="M3.1 0A.8 .8 0 0 0 3.9 .8" fill="none" stroke="var(--mute)" stroke-width=".012" stroke-dasharray=".04 .03"/>${L(3.9,0,3.9,.8,.025)}`;
+ s+=`<path d="M0 2.95A.8 .8 0 0 1 .8 3.75" fill="none" stroke="var(--mute)" stroke-width=".012" stroke-dasharray=".04 .03"/>${L(.02,3.71,.8,3.71,.025)}`;
+ s+=L(0,0,3.1,0,.1)+L(3.9,0,4,0,.1)+L(0,0,0,WIN.y0,.1)+L(0,WIN.y1,0,BATH.y0,.1)+L(0,3.75,4,3.75,.1)+L(4,0,4,CLO.y0,.1)+L(4,CLO.y1,4,3.75,.1);
+ s+=`<path d="M4 2.1H5V3.1H4" fill="none" stroke="var(--ink)" stroke-width=".06"/>${L(4.15,2.3,4.9,2.3,.02,'var(--mute)')}${L(4.15,2.9,4.9,2.9,.02,'var(--mute)')}`;
+ s+=L(-.04,WIN.y0,-.04,WIN.y1,.015)+L(.04,WIN.y0,.04,WIN.y1,.015)+L(0,WIN.y0,0,WIN.y1,.008,'var(--mute)');
+ const T=(x,y,t,sz=.11,c='var(--mute)',a='middle',ex='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="${a}" ${ex}>${t}</text>`;
+ s+=T(-.22,1.02,'Ventana',.1,'var(--mute)','middle','transform="rotate(-90 -.22 1.02)"')+T(3.5,-.12,'Entrada',.1)+T(.42,3.62,'Baño',.1)+T(4.5,2.66,'Clóset',.1)+T(4.5,2.8,'1.00 × 1.00',.075);
+ s+=L(0,4.12,4,4.12,.01)+L(0,4.07,0,4.17,.01)+L(4,4.07,4,4.17,.01)+T(2,4.31,'4.00 m',.12,'var(--ink)');
+ s+=L(5.12,0,5.12,3.75,.01)+L(5.07,0,5.17,0,.01)+L(5.07,3.75,5.17,3.75,.01)+T(5.06,1.4,'3.75 m',.12,'var(--ink)','middle','transform="rotate(90 5.06 1.4)"');
+ for(const r of A.routes)s+=`<polyline points="${r.filter((p,i)=>i%2==0||i==r.length-1).map(p=>p.map(f2).join(',')).join(' ')}" fill="none" stroke="var(--blue)" stroke-width=".02" stroke-dasharray=".06 .05" opacity=".7"/>`;
+ for(const it of items){const on=sel===it.id;const rr=rects(it);
+  s+=`<g data-id="${it.id}" style="cursor:grab">`;
+  if(it.kind==='desk'){const[a,b]=rr;const[x0,y0]=[Math.min(a[0],b[0]),Math.min(a[1],b[1])];s+=rr.map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${FILL.desk}"/>`).join('');s+=rr.map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="none" stroke="${on?'var(--blue)':'var(--ink)'}" stroke-width="${on?.03:.015}"/>`).join('')}
+  else s+=`<rect x="${rr[0][0]}" y="${rr[0][1]}" width="${rr[0][2]}" height="${rr[0][3]}" rx="${it.kind==='chair'?.08:.015}" fill="${FILL[it.kind]}" stroke="${on?'var(--blue)':'var(--ink)'}" stroke-width="${on?.03:.015}"/>`;
+  for(const m of marks(it)){const q=tr(it,m);s+=`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" fill="none" stroke="var(--ink)" stroke-width=".01" pointer-events="none"/>`}
+  const a=rr[0];let cx=a[0]+a[2]/2,cy=a[1]+a[3]/2;const sz=Math.min(.12,Math.max(.065,Math.min(a[2],a[3])/3.6));
+  s+=`<text x="${cx}" y="${cy+.01}" font-size="${sz}" fill="var(--ink)" text-anchor="middle" font-weight="700" pointer-events="none">${SHORT[it.id]}</text>`;
+  if(Math.min(a[2],a[3])>.34)s+=`<text x="${cx}" y="${cy+sz+.02}" font-size="${sz*.78}" fill="var(--mute)" text-anchor="middle" pointer-events="none">${f2(it.w)} × ${f2(it.d)}</text>`;
+  s+='</g>'}
+ for(const o of OUT){const[x,y]=outPt(o);const ly=o.wall==='n'?-.2:o.wall==='s'?3.98:y;s+=`<circle cx="${x}" cy="${y}" r=".065" fill="#ffd93b" stroke="#d1491a" stroke-width=".018"/>`+T(x,ly,o.id,.09,'#c2410c','middle','font-weight="700"')}
+ svg.innerHTML=s;
+}
+
+/* ---------- arrastrar en el plano ---------- */
+let drag=null;
+function svgPt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('g[data-id]');if(!g){sel=null;update();return}const it=get(g.dataset.id);const p=svgPt(e);drag={it,dx:p.x-it.x,dy:p.y-it.y,moved:0};sel=it.id;svg.setPointerCapture(e.pointerId);update()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const p=svgPt(e);const it=drag.it;it.x=Math.round((p.x-drag.dx)/.05)*.05;it.y=Math.round((p.y-drag.dy)/.05)*.05;clamp(it);drag.moved=1;preset='';schedule()});
+svg.addEventListener('pointerup',()=>{if(drag&&drag.moved)save();drag=null});
+document.addEventListener('keydown',e=>{if(!sel||/INPUT|SELECT/.test(document.activeElement.tagName))return;const it=get(sel);const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();it.x+=k[0]*.05;it.y+=k[1]*.05;clamp(it);preset='';save();update()}else if(e.key==='r'||e.key==='R'){rot(it)}});
+function rot(it){const[cx,cy]=[it.x+fp(it)[0]/2,it.y+fp(it)[1]/2];it.r=(it.r+1)%4;const[f,g]=fp(it);it.x=cx-f/2;it.y=cy-g/2;clamp(it);preset='';save();rebuild(it);update()}
+
+/* ---------- panel ---------- */
+const pres=document.getElementById('pres'),ed=document.getElementById('ed'),chk=document.getElementById('chk'),kp=document.getElementById('kpis'),outs=document.getElementById('outs');
+function drawPanel(A){
+ pres.innerHTML=Object.entries(PRE).map(([k,p])=>`<button data-p="${k}" class="${preset===k?'on':''}">${p.n}</button>`).join('')+`<button data-p="reset">Volver a empezar</button>`;
+ if(!sel){ed.innerHTML=`<p class="hint">Toca un mueble en el plano o en la maqueta para moverlo, girarlo o escribirle sus medidas reales. Con teclado: flechas lo mueven 5 cm y R lo gira.</p>`}
+ else{const it=get(sel);const f=(k,l,v)=>`<label>${l}<input type="number" step="0.01" min="0.2" max="3" inputmode="decimal" data-k="${k}" value="${v}"></label>`;
+  ed.innerHTML=`<h3>${esc(it.name)}</h3><div class="ed">${it.kind==='desk'?f('w','Brazo largo (m)',it.w)+f('d','Brazo corto (m)',it.d)+f('t','Profundidad (m)',it.t)+`<label>Retorno<select data-k="side"><option value="r"${it.side==='r'?' selected':''}>A la derecha</option><option value="l"${it.side==='l'?' selected':''}>A la izquierda</option></select></label>`:f('w','Ancho (m)',it.w)+f('d','Fondo (m)',it.d)}</div><div class="row"><button id="rot">Girar 90°</button><button id="desel">Listo</button></div><p class="hint">Posición: <span class="num">${f2(it.x)} m</span> desde la ventana, <span class="num">${f2(it.y)} m</span> desde la pared de la entrada.</p>`}
+ chk.innerHTML=A.bad.map(t=>`<li class="bad">${t}</li>`).join('')+A.ok.map(t=>`<li>${t}</li>`).join('')+A.info.map(t=>`<li class="info">${t}</li>`).join('');
+ kp.innerHTML=`<div class="kpi"><b>${f2(A.free)} m²</b><span>de piso sin muebles, de 15.00</span></div><div class="kpi"><b>${f2(A.big)} m²</b><span>hueco libre más grande (tapete, maleta, estirar)</span></div><div class="kpi"><b style="color:${A.bad.length?'var(--red)':'var(--ink)'}">${A.bad.length||'Sin'} ${A.bad.length===1?'choque':'choques'}</b><span>puertas, clóset y pasos de 60 cm</span></div>`;
+}
+pres.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p==='reset'){items=fresh();applyPreset('sur')}else applyPreset(b.dataset.p);save();rebuildAll();update()});
+ed.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const it=get(sel);if(k==='side')it.side=e.target.value;else{const v=parseFloat(e.target.value);if(!(v>=.2&&v<=3))return;it[k]=v;if(it.kind==='desk'){it.t=Math.min(it.t,it.w-.1,it.d-.1)}}clamp(it);preset='';save();rebuild(it);update()});
+ed.addEventListener('click',e=>{if(e.target.id==='rot')rot(get(sel));if(e.target.id==='desel'){sel=null;update()}});
+function drawOuts(){outs.innerHTML=OUT.map((o,i)=>`<label>${o.id} · pared ${o.wall==='n'?'de la entrada':'del baño'} (m)<input type="number" step="0.01" min="0" max="4" inputmode="decimal" data-o="${i}" value="${o.p}"></label>`).join('')}
+outs.addEventListener('change',e=>{const i=e.target.dataset.o;const v=parseFloat(e.target.value);if(i==null||!(v>=0&&v<=4))return;OUT[i].p=v;save();buildOutlets();update()});
+
+/* ---------- maqueta 3D ---------- */
+let three=null;
+function init3D(){
+ if(!window.THREE||!THREE.OrbitControls){document.getElementById('msg3d').textContent='La maqueta 3D no cargó; el plano de al lado funciona igual.';return}
+ document.getElementById('msg3d').remove();
+ const box=document.getElementById('v3d');const rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(2,devicePixelRatio));rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;rd.outputEncoding=THREE.sRGBEncoding;box.prepend(rd.domElement);
+ const sc=new THREE.Scene();const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';sc.background=new THREE.Color(dark?0x1a1b1d:0xf5f4f0);
+ const cam=new THREE.PerspectiveCamera(38,1,.1,60);cam.position.set(6.4,5.6,7.4);
+ const ctl=new THREE.OrbitControls(cam,rd.domElement);ctl.target.set(2.1,.4,1.9);ctl.enableDamping=true;ctl.maxPolarAngle=1.45;ctl.minDistance=2.5;ctl.maxDistance=16;ctl.update();
+ sc.add(new THREE.HemisphereLight(0xffffff,0xb9a98f,.75));const sun=new THREE.DirectionalLight(0xfff3df,.85);sun.position.set(-4,6,1.2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});sun.target.position.set(2,0,1.9);sc.add(sun,sun.target);
+ const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+ const B=(w,h,d,m,x,y,z,p=sc)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+ const floor=B(R.W,.04,R.D,M(0xd9c3a2),2,-.02,1.875);B(1,.04,1,M(0xcfb895),4.5,-.02,2.6);
+ const grid=new THREE.GridHelper(4,8,0x9a8467,0xb9a483);grid.scale.set(1,1,R.D/4);grid.position.set(2,.002,1.875);grid.material.opacity=.35;grid.material.transparent=true;sc.add(grid);
+ const walls=[];const wall=(n)=>{const m=new THREE.MeshStandardMaterial({color:0xf1efe9,roughness:.95,transparent:true});const g=new THREE.Group();g.userData.n=n;walls.push({g,m,n});sc.add(g);return(w,h,d,x,y,z)=>B(w,h,d,m,x,y,z,g)};
+ const H=R.H,t=.1;
+ const wn=wall(new THREE.Vector3(0,0,-1));wn(3.1+t,H,t,(3.1-t)/2,H/2,-t/2);wn(.1+t,H,t,3.95+t/2,H/2,-t/2);wn(.8,H-2.05,t,3.5,(H+2.05)/2,-t/2);
+ const ws=wall(new THREE.Vector3(0,0,1));ws(4+2*t,H,t,2,H/2,R.D+t/2);
+ const ww=wall(new THREE.Vector3(-1,0,0));ww(t,H,WIN.y0,-t/2,H/2,WIN.y0/2);ww(t,.9,WIN.y1-WIN.y0,-t/2,.45,(WIN.y0+WIN.y1)/2);ww(t,H-2.1,WIN.y1-WIN.y0,-t/2,(H+2.1)/2,(WIN.y0+WIN.y1)/2);ww(t,H,BATH.y0-WIN.y1,-t/2,H/2,(WIN.y1+BATH.y0)/2);ww(t,H-2.05,.8,-t/2,(H+2.05)/2,3.35);
+ const we=wall(new THREE.Vector3(1,0,0));we(t,H,CLO.y0,4+t/2,H/2,CLO.y0/2);we(t,H-2.05,1,4+t/2,(H+2.05)/2,2.6);we(t,H,R.D-CLO.y1,4+t/2,H/2,(CLO.y1+R.D)/2);we(t,H,1,5+t/2,H/2,2.6);
+ const wc=wall(new THREE.Vector3(0,0,-1));wc(1,H,t,4.5,H/2,2.1-t/2);const wc2=wall(new THREE.Vector3(0,0,1));wc2(1,H,t,4.5,H/2,3.1+t/2);
+ const glass=new THREE.Mesh(new THREE.PlaneGeometry(1.16,1.2),new THREE.MeshStandardMaterial({color:0x9fc4e8,transparent:true,opacity:.35}));glass.rotation.y=Math.PI/2;glass.position.set(-.05,1.5,1.02);sc.add(glass);
+ const wood=M(0x8a6a4f);B(.03,2.0,.8,wood,3.9-.4*0,1.0,.4).rotation.y=0;B(.8,2.0,.03,wood,.4,1.0,3.75-.03);
+ // clóset: tubos y repisas
+ const steel=M(0x9a9a9a);for(const z of[2.32,2.88]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.85),steel);c.rotation.z=Math.PI/2;c.position.set(4.5,1.75,z);sc.add(c)}
+ for(let i=0;i<4;i++)B(.4,.02,.4,M(0xe8e1d4),4.78,.35+i*.4,2.6);
+ // zonas en el piso
+ const zm=new THREE.MeshBasicMaterial({color:0xc8371e,transparent:true,opacity:.13,depthWrite:false});
+ const q1=new THREE.Mesh(new THREE.CircleGeometry(.8,32,Math.PI/2,Math.PI/2),zm);q1.rotation.x=-Math.PI/2;q1.position.set(3.9,.006,0);sc.add(q1);
+ const q2=new THREE.Mesh(new THREE.CircleGeometry(.8,32,0,Math.PI/2),zm);q2.rotation.x=-Math.PI/2;q2.position.set(0,.006,3.75);sc.add(q2);
+ const q3=new THREE.Mesh(new THREE.PlaneGeometry(.9,1),zm);q3.rotation.x=-Math.PI/2;q3.position.set(3.55,.006,2.6);sc.add(q3);
+ const outs3=new THREE.Group();sc.add(outs3);const routes3=new THREE.Group();sc.add(routes3);const furn=new THREE.Group();sc.add(furn);
+ three={rd,sc,cam,ctl,box,walls,outs3,routes3,furn,M,B,groups:{}};
+ buildOutlets();rebuildAll();
+ new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(box);
+ const ray=new THREE.Raycaster();let down=null;
+ rd.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ rd.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=rd.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam);const h=ray.intersectObjects(furn.children,true)[0];let o=h&&h.object;while(o&&!o.userData.id)o=o.parent;sel=o?o.userData.id:null;update()});
+ const ctr=new THREE.Vector3(2,0,1.875),v=new THREE.Vector3();
+ (function loop(){requestAnimationFrame(loop);ctl.update();v.copy(cam.position).sub(ctr);v.y=0;v.normalize();for(const w of walls){const f=w.n.dot(v)>.25;w.m.opacity=f?.12:1;w.m.depthWrite=!f}rd.render(sc,cam)})();
+}
+function buildOutlets(){if(!three)return;const{outs3,B}=three;outs3.clear();const m=new THREE.MeshStandardMaterial({color:0xffd93b,emissive:0x6b5200});for(const o of OUT){const[x,y]=outPt(o);B(.09,.12,.02,m,x,.3,o.wall==='n'?.012:R.D-.012,outs3)}}
+function build(it){
+ const{M,B}=three;const g=new THREE.Group();g.userData.id=it.id;const W=it.w,D=it.d;
+ const L=(a,b,rw,rd)=>[a+rw/2-W/2,b+rd/2-D/2];
+ if(it.kind==='bed'){B(W,.28,D,M(0x8a6a4f),0,.14,0,g);B(W-.04,.22,D-.04,M(0xf4f2ec),0,.39,0,g);B(W-.02,.06,D*.68,M(0x6f88a6),0,.52,D*.15,g);B(W,.95,.05,M(0x7a5c43),0,.475,-D/2+.025,g);
+  const pw=W>=1.2?W/2-.1:W-.24;for(const px of(W>=1.2?[-W/4,W/4]:[0]))B(pw,.12,.32,M(0xffffff),px,.56,-D/2+.24,g)}
+ else if(it.kind==='buro'){B(W,.55,D,M(0xb48a62),0,.275,0,g);B(W-.06,.14,.01,M(0x8a6a4f),0,.36,D/2+.005,g);B(W-.06,.14,.01,M(0x8a6a4f),0,.18,D/2+.005,g);
+  if(it.lamp){B(.12,.02,.12,M(0x333333),0,.56,-D/4,g);const c=new THREE.Mesh(new THREE.CylinderGeometry(.08,.11,.16,20),new THREE.MeshStandardMaterial({color:0xfff2d6,emissive:0x6b5a3a}));c.position.set(0,.78,-D/4);g.add(c);B(.015,.2,.015,M(0x333333),0,.66,-D/4,g)}}
+ else if(it.kind==='tv'){B(W,.5,D,M(0x5b4636),0,.25,0,g);B(.3,.02,.18,M(0x222222),0,.51,-D/2+.12,g);B(.05,.1,.04,M(0x222222),0,.57,-D/2+.1,g);B(Math.min(.97,W),.56,.04,M(0x111111),0,.9,-D/2+.1,g);const s=B(Math.min(.93,W-.04),.52,.005,new THREE.MeshStandardMaterial({color:0x223348,roughness:.3}),0,.9,-D/2+.123,g)}
+ else if(it.kind==='desk'){for(const[a,b,rw,rd]of local(it)){const[cx,cz]=L(a,b,rw,rd);B(rw,.03,rd,M(0xe2cdae),cx,.745,cz,g);for(const sx of[-1,1])for(const sz of[-1,1])B(.04,.73,.04,M(0x222222),cx+sx*(rw/2-.04),.365,cz+sz*(rd/2-.04),g)}
+  const t=it.t,mx=it.side==='r'?(W-t)/2-W/2:t+(W-t)/2-W/2;B(.6,.36,.03,M(0x161616),mx,1.0,-D/2+.08,g);B(.1,.2,.06,M(0x161616),mx,.86,-D/2+.08,g);B(.42,.02,.14,M(0x2a2a2a),mx,.77,-D/2+.32,g)}
+ else if(it.kind==='hamper'){B(W,.6,D,M(0xb9b2a4),0,.3,0,g);B(W-.04,.02,D-.04,M(0x8f877a),0,.61,0,g)}
+ else if(it.kind==='chair'){B(.46,.06,.44,M(0x3a3d42),0,.47,0,g);B(.44,.5,.05,M(0x3a3d42),0,.8,D/2-.06,g);const p=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.4),M(0x777777));p.position.set(0,.22,0);g.add(p);B(.5,.03,.06,M(0x333333),0,.03,0,g);B(.06,.03,.5,M(0x333333),0,.03,0,g)}
+ return g}
+function place(it,g){const[f,h]=fp(it);g.position.set(it.x+f/2,0,it.y+h/2);g.rotation.y=-it.r*Math.PI/2}
+function rebuild(it){if(!three)return;const old=three.groups[it.id];if(old){three.furn.remove(old);old.traverse(o=>{if(o.geometry)o.geometry.dispose()})}const g=build(it);three.groups[it.id]=g;three.furn.add(g);place(it,g)}
+function rebuildAll(){if(three)items.forEach(rebuild)}
+function draw3D(A){if(!three)return;for(const it of items){const g=three.groups[it.id];if(g){place(it,g);g.traverse(o=>{if(o.isMesh&&o.material.emissive!==undefined&&!o.userData.keep){}})}}
+ const{routes3}=three;routes3.children.forEach(o=>o.geometry.dispose());routes3.clear();
+ for(const r of A.routes){const geo=new THREE.BufferGeometry().setFromPoints(r.map(p=>new THREE.Vector3(p[0],.012,p[1])));const l=new THREE.Line(geo,new THREE.LineDashedMaterial({color:0x1f56c4,dashSize:.07,gapSize:.05}));l.computeLineDistances();routes3.add(l)}
+ // resaltar el mueble elegido
+ for(const it of items){const g=three.groups[it.id];if(!g)continue;g.position.y=sel===it.id?.03:0}
+}
+let pend=0;function schedule(){if(pend)return;pend=requestAnimationFrame(()=>{pend=0;update()})}
+function update(){const A=analyse();drawPlan(A);drawPanel(A);draw3D(A)}
+drawOuts();update();
+if(document.readyState==='complete')init3D();else addEventListener('load',init3D);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planeación de partidos · Néstor Aguilar</title>
+<meta name="description" content="Le das un partido y arma solo su presentación completa: cómo llegaron, cada gol, los números y los penales. Demo con la final del Apertura 2026.">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#05070d; --bg2:#0a0f1a; --card:#0d1422; --line:rgba(255,255,255,.09); --ink:#e9eef6; --mute:#8b97a8; --cyan:#00d4ff; --amber:#ff8c3a; --ca:#2f6bff; --gdl:#e3122b; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+img { max-width:100%; height:auto; display:block; }
+a { color:inherit; }
+.mono { font-family:'JetBrains Mono', monospace; }
+.wrap { width:min(1120px, 92vw); margin:0 auto; }
+header.top { position:sticky; top:0; z-index:20; background:rgba(5,7,13,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; justify-content:space-between; align-items:center; height:58px; }
+.logo { display:flex; gap:9px; align-items:center; text-decoration:none; font:700 15px Montserrat; }
+.logo img { padding:4px; background:#000; border-radius:4px; box-sizing:content-box; }
+.logo b { color:var(--cyan); font-weight:700; }
+.back { font:12px 'JetBrains Mono'; color:var(--mute); text-decoration:none; letter-spacing:.06em; }
+.back:hover { color:var(--cyan); }
+
+.hero { padding:72px 0 36px; display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; }
+.tag { display:inline-block; font:11px 'JetBrains Mono'; letter-spacing:.12em; color:var(--cyan); border:1px solid rgba(0,212,255,.35); padding:4px 10px; border-radius:99px; }
+h1 { font:800 clamp(34px, 5vw, 54px)/1.05 Montserrat; margin:18px 0 18px; letter-spacing:-.02em; }
+h1 span { color:var(--cyan); }
+.lead { color:#b9c3d2; max-width:52ch; margin:0 0 26px; }
+.btn { display:inline-flex; align-items:center; gap:10px; border:0; cursor:pointer; font:700 15px Montserrat; padding:14px 22px; border-radius:10px; background:var(--cyan); color:#021018; text-decoration:none; transition:transform .2s, box-shadow .2s; }
+.btn:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(0,212,255,.25); }
+.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.btn:disabled { opacity:.55; cursor:default; transform:none; box-shadow:none; }
+.hero-side { position:relative; }
+.match-pick { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:-16px 0 60px rgba(0,212,255,.08), 16px 24px 80px rgba(255,140,58,.10); }
+.match-pick small { font:11px 'JetBrains Mono'; color:var(--mute); letter-spacing:.1em; }
+.mp-teams { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:16px 0 8px; }
+.mp-team { display:flex; flex-direction:column; align-items:center; gap:8px; width:40%; text-align:center; font:700 14px Montserrat; }
+.mp-team img { width:64px; height:64px; object-fit:contain; }
+.mp-vs { font:800 22px Montserrat; color:var(--mute); }
+.mp-meta { font-size:13px; color:var(--mute); text-align:center; margin:0 0 18px; }
+.mp-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+
+/* armado */
+.build { margin:10px 0 0; display:none; }
+.build.on { display:block; }
+.steps { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.steps li { display:grid; grid-template-columns:26px 1fr auto; gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--bg2); color:var(--mute); transition:color .3s, border-color .3s; }
+.steps li .dot { width:14px; height:14px; border-radius:50%; border:2px solid #3a4558; margin-left:4px; }
+.steps li.run { color:var(--ink); border-color:rgba(0,212,255,.4); }
+.steps li.run .dot { border-color:var(--cyan); border-top-color:transparent; animation:spin .7s linear infinite; }
+.steps li.ok { color:var(--ink); }
+.steps li.ok .dot { background:var(--cyan); border-color:var(--cyan); }
+.steps li b { font:600 14px Inter; display:block; }
+.steps li span { font:12px 'JetBrains Mono'; }
+.steps li em { font:12px 'JetBrains Mono'; font-style:normal; color:var(--cyan); }
+@keyframes spin { to { transform:rotate(360deg); } }
+.timer { font:600 13px 'JetBrains Mono'; color:var(--amber); text-align:right; margin-top:10px; }
+
+/* deck */
+.deck-sec { padding:30px 0 20px; scroll-margin-top:70px; }
+.deck-head { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:16px; }
+.deck-head h2 { font:800 28px Montserrat; margin:0; }
+.deck-head p { margin:4px 0 0; color:var(--mute); font-size:14px; }
+.deck-empty { border:1px dashed rgba(255,255,255,.16); border-radius:16px; aspect-ratio:16/9; display:grid; place-items:center; text-align:center; color:var(--mute); padding:20px; }
+.deck-empty b { display:block; color:var(--ink); font:700 18px Montserrat; margin-bottom:6px; }
+.viewer { display:none; }
+.viewer.on { display:block; }
+.stage { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#070b14; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+.slides { position:relative; aspect-ratio:16/9; }
+.slide { position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .45s, visibility .45s; container-type:inline-size; }
+.slide.on { opacity:1; visibility:visible; }
+.nav-btn { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.18); background:rgba(5,7,13,.6); color:#fff; font-size:20px; cursor:pointer; z-index:5; }
+.nav-btn.prev { left:10px; } .nav-btn.next { right:10px; }
+.nav-btn:hover { border-color:var(--cyan); }
+.bar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
+.count { font:13px 'JetBrains Mono'; color:var(--mute); }
+.thumbs { display:flex; gap:6px; flex-wrap:wrap; }
+.thumbs button { width:28px; height:6px; border-radius:3px; border:0; background:#253046; cursor:pointer; padding:0; }
+.thumbs button.on { background:var(--cyan); }
+.bar-actions { display:flex; gap:8px; }
+.bar-actions .btn { padding:10px 14px; font-size:13px; }
+.gira { display:none; color:var(--amber); }
+.stage:fullscreen { display:flex; align-items:center; background:#000; border-radius:0; border:0; }
+.stage:fullscreen .slides { width:min(100vw, 177.78vh); margin:auto; }
+@media (max-width:700px) { .gira { display:inline; } }
+
+/* ===== contenido de las láminas (unidades cqw = % del ancho de la lámina) ===== */
+.s { position:absolute; inset:0; padding:5cqw 6cqw; font-size:1.7cqw; line-height:1.4; color:#eef2f8; background:radial-gradient(120% 90% at 100% 0%, rgba(47,107,255,.20), transparent 55%), radial-gradient(110% 90% at 0% 100%, rgba(227,18,43,.16), transparent 55%), #070b14; overflow:hidden; }
+.s::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 6cqw, transparent 6cqw 12cqw); pointer-events:none; }
+.s > * { position:relative; z-index:1; }
+.s .k { font:600 1.15cqw 'JetBrains Mono'; letter-spacing:.14em; color:var(--cyan); text-transform:uppercase; }
+.s h3 { font:800 3.6cqw/1.08 Montserrat; margin:1.2cqw 0 2.2cqw; letter-spacing:-.01em; }
+.s .pie { position:absolute; left:6cqw; right:6cqw; bottom:2.6cqw; display:flex; justify-content:space-between; font:1cqw 'JetBrains Mono'; color:#6f7b8e; z-index:1; }
+.ca { color:#7fa4ff; } .gdl { color:#ff5c6c; }
+
+.portada { display:flex; flex-direction:column; justify-content:center; }
+.portada .equipos { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:3cqw; margin:2.6cqw 0 2cqw; }
+.portada .eq { display:flex; flex-direction:column; align-items:center; gap:1.2cqw; font:800 2.6cqw Montserrat; text-align:center; }
+.portada .eq img { width:12cqw; height:12cqw; object-fit:contain; filter:drop-shadow(0 1cqw 3cqw rgba(0,0,0,.5)); }
+.portada .glob { text-align:center; }
+.portada .glob b { display:block; font:900 8cqw/1 Montserrat; letter-spacing:-.02em; }
+.portada .glob span { font:1.3cqw 'JetBrains Mono'; color:#9aa6b8; }
+.portada .campeon { text-align:center; font:700 2cqw Montserrat; }
+.portada .campeon i { font-style:normal; color:var(--amber); }
+
+.dos { display:grid; grid-template-columns:1fr 1fr; gap:3cqw; }
+.box { border:1px solid rgba(255,255,255,.1); border-radius:1.2cqw; padding:2.2cqw; background:rgba(255,255,255,.025); }
+.box h4 { margin:0 0 1cqw; font:800 2cqw Montserrat; display:flex; align-items:center; gap:1cqw; }
+.box h4 img { width:3.2cqw; height:3.2cqw; object-fit:contain; }
+.box p { margin:0 0 1cqw; color:#c6cfdc; }
+.box p:last-child { margin:0; }
+
+.partido .marc { display:flex; align-items:center; gap:2cqw; margin:-.6cqw 0 2.4cqw; font:800 5cqw/1 Montserrat; }
+.partido .marc img { width:6cqw; height:6cqw; object-fit:contain; }
+.partido .marc small { font:1.2cqw 'JetBrains Mono'; color:#8b97a8; font-weight:400; margin-left:1cqw; }
+.goles { list-style:none; margin:0; padding:0; display:grid; gap:1.1cqw; }
+.goles li { display:grid; grid-template-columns:7cqw 1fr; gap:2cqw; align-items:baseline; padding-bottom:1.1cqw; border-bottom:1px solid rgba(255,255,255,.07); }
+.goles li b { font:800 2.4cqw Montserrat; }
+.goles li span { color:#c6cfdc; }
+.goles li strong { color:#fff; }
+.nota { margin-top:2cqw; color:#9aa6b8; font-size:1.45cqw; }
+
+.tl { margin-top:1cqw; display:grid; gap:4cqw; }
+.tl-row .lab { font:700 1.5cqw Montserrat; margin-bottom:4.6cqw; display:flex; justify-content:space-between; }
+.tl-row .lab span { font:400 1.2cqw 'JetBrains Mono'; color:#8b97a8; }
+.track { position:relative; height:.5cqw; background:rgba(255,255,255,.14); border-radius:1cqw; }
+.track .ext { position:absolute; top:0; bottom:0; right:0; background:repeating-linear-gradient(45deg, rgba(255,140,58,.5) 0 .5cqw, transparent .5cqw 1cqw); border-radius:1cqw; }
+.mk { position:absolute; top:50%; transform:translate(-50%,-50%); width:2.2cqw; height:2.2cqw; border-radius:50%; border:.3cqw solid #070b14; }
+.mk.ca { background:var(--ca); } .mk.gdl { background:var(--gdl); }
+.mk i { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; font:600 1.1cqw Inter; font-style:normal; color:#dfe6f1; }
+.mk i.up { bottom:2.6cqw; } .mk i.dn { top:2.6cqw; }
+.mk i b { display:block; font:800 1.4cqw Montserrat; text-align:center; }
+.ticks { position:relative; height:1.6cqw; font:1cqw 'JetBrains Mono'; color:#6f7b8e; margin-top:1.4cqw; }
+.ticks span { position:absolute; transform:translateX(-50%); }
+.global { display:flex; gap:1.4cqw; align-items:center; margin-top:2.6cqw; flex-wrap:wrap; font:1.3cqw 'JetBrains Mono'; color:#9aa6b8; }
+.global b { font:800 1.7cqw Montserrat; color:#fff; padding:.5cqw 1.1cqw; border-radius:.7cqw; background:rgba(255,255,255,.06); }
+
+.stats { display:grid; gap:1.7cqw; margin-top:.6cqw; }
+.st { display:grid; grid-template-columns:8cqw 1fr 8cqw; gap:2cqw; align-items:center; }
+.st .v { font:800 2.2cqw Montserrat; }
+.st .v:last-child { text-align:right; }
+.st .mid { text-align:center; }
+.st .mid small { display:block; font:1.15cqw 'JetBrains Mono'; color:#8b97a8; margin-bottom:.6cqw; letter-spacing:.06em; }
+.st .duo { display:flex; height:.9cqw; border-radius:1cqw; overflow:hidden; background:rgba(255,255,255,.08); }
+.st .duo i { display:block; }
+.st-head { display:grid; grid-template-columns:8cqw 1fr 8cqw; gap:2cqw; font:700 1.5cqw Montserrat; }
+.st-head span:last-child { text-align:right; }
+.sel { display:flex; gap:1cqw; margin:-1cqw 0 2cqw; }
+.sel span { font:600 1.2cqw 'JetBrains Mono'; padding:.5cqw 1.2cqw; border-radius:99px; border:1px solid rgba(255,255,255,.16); color:#9aa6b8; }
+.sel span.on { background:#fff; color:#070b14; border-color:#fff; }
+
+.tanda { display:grid; gap:2.2cqw; margin-top:.6cqw; }
+.tanda-row { display:grid; grid-template-columns:18cqw 1fr 5cqw; align-items:center; gap:2cqw; }
+.tanda-row .q { display:flex; align-items:center; gap:1cqw; font:800 1.9cqw Montserrat; }
+.tanda-row .q img { width:3.6cqw; height:3.6cqw; object-fit:contain; }
+.tiros { display:grid; grid-template-columns:repeat(5, 1fr); gap:1.2cqw; }
+.tiro { border-radius:1cqw; padding:1.1cqw .8cqw; text-align:center; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); }
+.tiro b { display:block; font:900 2.4cqw/1 Montserrat; margin-bottom:.6cqw; }
+.tiro span { font-size:1.15cqw; color:#c6cfdc; display:block; line-height:1.25; }
+.tiro.si b { color:#4ade80; } .tiro.no { border-color:rgba(255,92,108,.6); background:rgba(227,18,43,.12); } .tiro.no b { color:#ff5c6c; }
+.tiro.final { border-color:var(--amber); box-shadow:0 0 0 .2cqw rgba(255,140,58,.3) inset; }
+.tanda-row .tot { font:900 4cqw Montserrat; text-align:right; }
+
+.cancha { display:grid; grid-template-columns:1fr 1fr; gap:3cqw; margin-top:-.6cqw; }
+.campo { position:relative; aspect-ratio:1.28; border-radius:1cqw; background:repeating-linear-gradient(90deg, #0c3a22 0 10%, #0e4227 10% 20%); border:.25cqw solid rgba(255,255,255,.35); overflow:hidden; }
+.campo::before { content:""; position:absolute; left:50%; top:-1px; bottom:-1px; border-left:.2cqw solid rgba(255,255,255,.35); }
+.campo::after { content:""; position:absolute; left:0; top:28%; bottom:28%; width:14%; border:.2cqw solid rgba(255,255,255,.35); border-left:0; }
+.campo.der::after { left:auto; right:0; border-left:.2cqw solid rgba(255,255,255,.35); border-right:0; }
+.jug { position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:.35cqw; width:9cqw; z-index:1; }
+.jug b { width:2.6cqw; height:2.6cqw; border-radius:50%; display:grid; place-items:center; font:800 1.1cqw Montserrat; color:#fff; border:.2cqw solid rgba(255,255,255,.8); }
+.jug span { font:600 .95cqw Inter; color:#fff; text-shadow:0 .1cqw .4cqw #000; text-align:center; line-height:1.1; }
+.campo-t { display:flex; justify-content:space-between; align-items:center; font:700 1.6cqw Montserrat; margin-bottom:1cqw; }
+.campo-t span { font:400 1.2cqw 'JetBrains Mono'; color:#9aa6b8; }
+
+.datos { display:grid; grid-template-columns:repeat(3, 1fr); gap:2cqw; margin-top:.4cqw; }
+.dato { border-top:.3cqw solid var(--cyan); padding-top:1.4cqw; }
+.dato:nth-child(even) { border-color:var(--amber); }
+.dato b { display:block; font:800 3.4cqw/1 Montserrat; margin-bottom:.8cqw; }
+.dato span { color:#c6cfdc; font-size:1.45cqw; display:block; }
+
+.cierre { display:flex; flex-direction:column; justify-content:center; }
+.cierre h3 { font-size:4.4cqw; max-width:80%; }
+.cierre p { color:#c6cfdc; font-size:1.8cqw; max-width:70%; margin:0 0 1.2cqw; }
+.cierre .sello { margin-top:2cqw; display:flex; align-items:center; gap:1.2cqw; font:1.3cqw 'JetBrains Mono'; color:#8b97a8; }
+.cierre .sello img { width:3cqw; padding:.5cqw; background:#000; border-radius:.5cqw; box-sizing:content-box; }
+
+/* secciones de abajo */
+section.mas { padding:70px 0 20px; }
+section.mas h2 { font:800 30px Montserrat; margin:0 0 8px; }
+section.mas .sub { color:var(--mute); margin:0 0 30px; max-width:60ch; }
+.how { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; position:relative; }
+.how::before { content:""; position:absolute; top:7px; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--cyan), var(--amber)); opacity:.6; }
+.how li { padding-top:30px; position:relative; }
+.how li::before { content:""; position:absolute; top:0; left:0; width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--cyan); }
+.how li:last-child::before { border-color:var(--amber); }
+.how h3 { font:700 17px Montserrat; margin:0 0 6px; }
+.how p { margin:0; color:#b9c3d2; font-size:15px; }
+.usos { display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-top:1px solid var(--line); }
+.usos div { padding:22px 22px 22px 0; border-bottom:1px solid var(--line); }
+.usos div + div { padding-left:22px; border-left:1px solid var(--line); }
+.usos b { font:700 16px Montserrat; display:block; margin-bottom:6px; }
+.usos p { margin:0; color:#b9c3d2; font-size:15px; }
+.cta { margin:70px auto 40px; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:26px 28px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(100deg, rgba(0,212,255,.07), rgba(255,140,58,.07)); flex-wrap:wrap; }
+.cta p { margin:0; max-width:56ch; color:#c6cfdc; }
+.cta p b { color:#fff; }
+footer { padding:20px 0 40px; color:#5f6b7d; font-size:12px; }
+footer a { color:#8b97a8; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns:1fr; padding-top:44px; gap:30px; }
+  .how, .usos { grid-template-columns:1fr; }
+  .how::before { top:0; bottom:0; left:5px; right:auto; width:2px; height:auto; background:linear-gradient(180deg, var(--cyan), var(--amber)); }
+  .how li { padding:0 0 0 30px; }
+  .usos div, .usos div + div { padding:18px 0; border-left:0; }
+  .nav-btn { width:34px; height:34px; font-size:16px; top:auto; bottom:8px; transform:none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .slide { transition:none; } .steps li.run .dot { animation:none; } }
+
+/* imprimir = PDF con una lámina por hoja */
+@media print {
+  @page { size: 297mm 167mm; margin: 0; }
+  body { background:#070b14; }
+  header.top, .hero, .deck-head, .bar, .nav-btn, section.mas, .cta, footer, .deck-empty { display:none !important; }
+  .deck-sec { padding:0; } .wrap { width:auto; }
+  .viewer { display:block !important; } .stage { border:0; border-radius:0; box-shadow:none; }
+  .slides { aspect-ratio:auto; }
+  .slide { position:relative; opacity:1; visibility:visible; width:297mm; height:167mm; break-after:page; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="../" aria-label="Nestor.dev, inicio"><img src="../img/logo-n.svg" alt="" width="22" height="22"><span>Nestor<b>.dev</b></span></a>
+  <a class="back" href="../#trabajo">← VER LOS DEMÁS PROYECTOS</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="tag">PLANEACIÓN DE PARTIDOS</span>
+    <h1>Le das un partido y arma solo su <span>presentación completa</span>.</h1>
+    <p class="lead">Cómo llegaron los equipos, cada gol en orden, los números de cada juego, los penales y quién arrancó. Lo hice para preparar mis partidos; aquí lo puedes probar con la final del Apertura 2026.</p>
+    <a class="btn ghost" href="#como">Cómo funciona</a>
+  </div>
+  <div class="hero-side">
+    <div class="match-pick" id="pick">
+      <small>PARTIDO PARA PROBAR</small>
+      <div class="mp-teams">
+        <div class="mp-team"><img src="img/cruzazul.png" alt="Escudo de Cruz Azul" width="64" height="64">Cruz Azul</div>
+        <div class="mp-vs">vs</div>
+        <div class="mp-team"><img src="img/chivas.png" alt="Escudo de Chivas" width="64" height="64">Chivas</div>
+      </div>
+      <p class="mp-meta">Final del Apertura 2026 · Liga MX · ida y vuelta</p>
+      <div class="mp-actions"><button class="btn" id="armar">Armar la presentación</button></div>
+      <div class="build" id="build" aria-live="polite">
+        <ol class="steps">
+          <li data-p="0"><i class="dot"></i><div><b>Bajando los dos partidos</b><span>alineaciones, goles, cambios, números</span></div><em></em></li>
+          <li data-p="1"><i class="dot"></i><div><b>Revisando que todo cuadre</b><span>los goles contra el marcador oficial</span></div><em></em></li>
+          <li data-p="2"><i class="dot"></i><div><b>Armando las láminas</b><span>una idea por lámina, lista para imprimir</span></div><em></em></li>
+        </ol>
+        <div class="timer mono" id="timer">0.0 s</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="deck-sec wrap" id="deck">
+  <div class="deck-head">
+    <div><h2>La presentación</h2><p>Usa las flechas, desliza en el celular o toca los puntos de abajo.<span class="gira"> En el celular se lee mejor en pantalla completa y con el teléfono de lado.</span></p></div>
+  </div>
+  <div class="deck-empty" id="empty"><div><b>Todavía no se arma</b>Toca «Armar la presentación» y aparece aquí, lámina por lámina.</div></div>
+  <div class="viewer" id="viewer">
+    <div class="stage">
+      <div class="slides" id="slides"></div>
+      <button class="nav-btn prev" id="prev" aria-label="Lámina anterior">‹</button>
+      <button class="nav-btn next" id="next" aria-label="Lámina siguiente">›</button>
+    </div>
+    <div class="bar">
+      <span class="count mono" id="count">1 / 10</span>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="bar-actions">
+        <button class="btn ghost" id="full">Pantalla completa</button>
+        <button class="btn" id="pdf">Guardar en PDF</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mas wrap" id="como">
+  <h2>Cómo funciona</h2>
+  <p class="sub">Tres pasos que antes hacía a mano en un par de horas. Ahora los hace la compu, y yo solo reviso.</p>
+  <ol class="how">
+    <li><h3>1. Baja la información</h3><p>Toma de una fuente pública todo lo que pasó: quién jugó, los goles con su minuto, los cambios y los números de cada equipo.</p></li>
+    <li><h3>2. Revisa que cuadre</h3><p>Vuelve a sumar los goles y los compara con el marcador oficial. Si algo no cuadra, avisa antes de seguir.</p></li>
+    <li><h3>3. Arma y entrega</h3><p>Acomoda todo en láminas con una idea cada una y las deja listas para verse en pantalla o guardarse en PDF.</p></li>
+  </ol>
+</section>
+
+<section class="mas wrap">
+  <h2>¿Y esto qué tiene que ver con tu negocio?</h2>
+  <p class="sub">Todo lo que se arma cada semana con los mismos pasos se puede armar solo.</p>
+  <div class="usos">
+    <div><b>Reportes de ventas</b><p>Los números del mes acomodados en láminas, sin copiar y pegar de cinco archivos.</p></div>
+    <div><b>Cotizaciones</b><p>Escoges el producto y la cantidad, y sale el documento con tu logo y tus precios.</p></div>
+    <div><b>Presentaciones para clientes</b><p>La misma estructura de siempre, con los datos de cada cliente puestos solos.</p></div>
+  </div>
+  <div class="cta">
+    <p><b>¿Tienes algo que armas a mano cada semana?</b> Cuéntame qué es y te digo si se puede automatizar.</p>
+    <a class="btn" href="https://wa.me/523312924866?text=Hola%20N%C3%A9stor%2C%20vi%20la%20planeaci%C3%B3n%20de%20partidos%20y%20quiero%20automatizar%20algo" target="_blank" rel="noopener">Platícame por WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">Datos públicos de los dos partidos de la final del Apertura 2026 de la Liga MX. Los escudos son de sus clubes; esto es una demostración y no guarda nada. El código del programa original está en <a href="https://github.com/nespadron/futbol-data-pipeline" target="_blank" rel="noopener">GitHub</a>.</footer>
+
+<script>
+/* ===== los datos que baja el paso 1 ===== */
+const F = {
+  torneo: 'Final · Apertura 2026 · Liga MX',
+  ca: { n: 'Cruz Azul', c: '#2f6bff', img: 'img/cruzazul.png' },
+  gdl: { n: 'Chivas', c: '#e3122b', img: 'img/chivas.png' },
+  ida: { fecha: 'Jueves 10 de diciembre', sede: 'Estadio Banorte, Ciudad de México', local: 'ca', ca: 2, gdl: 1, dur: 90,
+    goles: [ { m: 11, e: 'gdl', j: 'José Castillo', t: 'Tiro de zurda desde la izquierda. Chivas pega primero en casa ajena.' },
+             { m: 55, e: 'ca', j: 'Gabriel Fernández', t: 'Disparo de derecha desde el centro del área: 1 a 1.' },
+             { m: 81, e: 'ca', j: 'Nicolás Ibáñez', t: 'Llevaba tres minutos en la cancha: entró al 78 y la empujó de cerca.' } ],
+    nota: 'Chivas terminó con diez: Omar Govea vio la segunda amarilla en el último minuto de reposición.',
+    st: { pos: [60.7, 39.3], tiros: [21, 6], arco: [8, 3], corner: [8, 2], atajadas: [2, 6] } },
+  vuelta: { fecha: 'Domingo 13 de diciembre', sede: 'Estadio Akron, Zapopan', local: 'gdl', ca: 1, gdl: 2, dur: 120,
+    goles: [ { m: 50, e: 'gdl', j: 'José Castillo', t: 'Otra vez él, ahora de derecha desde el centro del área. El global se empata 2 a 2.' },
+             { m: 93, e: 'ca', j: 'José Paradela', t: 'En el tiempo extra, de zurda y de muy cerca: Cruz Azul vuelve a ir arriba.' },
+             { m: 107, e: 'gdl', j: 'Roberto Alvarado', t: 'Zurdazo desde el centro del área para el 3 a 3 global. Todo a penales.' } ],
+    nota: 'Chivas perdió a Luis Romo por lesión al minuto 15 y aun así tiró 29 veces.',
+    st: { pos: [39, 61], tiros: [20, 29], arco: [4, 10], corner: [4, 11], atajadas: [7, 3] } },
+  tanda: { primero: 'gdl',
+    gdl: [ ['Santiago Sandoval', 1], ['Roberto Alvarado', 0], ['Kevin Castañeda', 1], ['Brian Gutiérrez', 1], ['Jordan Carrillo', 1] ],
+    ca:  [ ['Carlos Rodríguez', 1], ['Gonzalo Piovi', 1], ['Willer Ditta', 1], ['Gabriel Fernández', 1], ['Christian Ebere', 1] ] },
+  once: {
+    ca:  { f: '4-2-3-1', l: [ [[1,'Gudiño']], [[29,'Rotondi'],[5,'Orozco'],[4,'Ditta'],[2,'Mozo']], [[6,'Lira'],[10,'Montaño']], [[20,'Paradela'],[8,'Palavecino'],[19,'C. Rodríguez']], [[7,'Ibáñez']] ] },
+    gdl: { f: '3-4-2-1', l: [ [[1,'Rangel']], [[2,'Castillo'],[3,'Campillo'],[16,'Rey']], [[5,'B. González'],[17,'Marín'],[28,'F. González'],[7,'Romo']], [[10,'E. Álvarez'],[25,'Alvarado']], [[9,'Sepúlveda']] ] } }
+};
+
+/* ===== paso 2: que los goles cuadren con el marcador ===== */
+function cuadra() {
+  return ['ida', 'vuelta'].every(p => ['ca', 'gdl'].every(e => F[p].goles.filter(g => g.e === e).length === F[p][e]));
+}
+
+/* ===== paso 3: armar las láminas ===== */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pie = n => `<div class="pie"><span>${F.torneo}</span><span>${n} / 10</span></div>`;
+const esq = e => `<img src="${F[e].img}" alt="">`;
+const cls = e => e;
+function partido(p, n, titulo) {
+  const P = F[p], izq = P.local, der = izq === 'ca' ? 'gdl' : 'ca';
+  return `<div class="s partido"><span class="k">${p === 'ida' ? 'Partido de ida' : 'Partido de vuelta'} · ${P.fecha} · ${P.sede}</span>
+    <h3>${titulo}</h3>
+    <div class="marc">${esq(izq)}<span class="${cls(izq)}">${P[izq]}</span><span style="color:#56627a">–</span><span class="${cls(der)}">${P[der]}</span>${esq(der)}<small>${P.dur === 120 ? 'con tiempo extra' : ''}</small></div>
+    <ul class="goles">${P.goles.map(g => `<li><b class="${g.e}">${g.m}'</b><span><strong>${esc(g.j)}</strong> · ${F[g.e].n}. ${esc(g.t)}</span></li>`).join('')}</ul>
+    <p class="nota">${esc(P.nota)}</p>${pie(n)}</div>`;
+}
+function linea(p, lab) {
+  const P = F[p];
+  const mk = P.goles.map((g, i) => `<span class="mk ${g.e}" style="left:${g.m / P.dur * 100}%"><i class="up"><b>${g.m}'</b>${esc(g.j.split(' ').slice(-1)[0])}</i></span>`).join('');
+  const ext = P.dur === 120 ? `<span class="ext" style="width:25%"></span>` : '';
+  const ticks = P.dur === 120 ? ['0', '30', '60', '90', '105', '120'] : ['0', '15', '30', '45', '60', '75', '90'];
+  return `<div class="tl-row"><div class="lab">${lab}<span>${F[P.local].n} de local${P.dur === 120 ? ' · la franja es el tiempo extra' : ''}</span></div><div class="track">${ext}${mk}</div><div class="ticks">${ticks.map(t => `<span style="left:${t / P.dur * 100}%">${t}</span>`).join('')}</div></div>`;
+}
+function stats(p, n) {
+  const S = F[p].st;
+  const fila = (k, lab, suf = '') => { const [a, b] = S[k], t = a + b || 1;
+    return `<div class="st"><span class="v ca">${a}${suf}</span><div class="mid"><small>${lab}</small><div class="duo"><i style="width:${a / t * 100}%;background:var(--ca)"></i><i style="width:${b / t * 100}%;background:var(--gdl)"></i></div></div><span class="v gdl">${b}${suf}</span></div>`; };
+  return `<div class="s"><span class="k">Los números</span><h3>${p === 'ida' ? 'En la ida mandó Cruz Azul…' : '…y en la vuelta mandó Chivas'}</h3>
+    <div class="sel"><span class="${p === 'ida' ? 'on' : ''}">IDA</span><span class="${p === 'vuelta' ? 'on' : ''}">VUELTA</span></div>
+    <div class="st-head"><span class="ca">Cruz Azul</span><span></span><span class="gdl">Chivas</span></div>
+    <div class="stats">${fila('pos', 'POSESIÓN', '%')}${fila('tiros', 'TIROS')}${fila('arco', 'TIROS A GOL')}${fila('corner', 'TIROS DE ESQUINA')}${fila('atajadas', 'ATAJADAS DEL PORTERO')}</div>${pie(n)}</div>`;
+}
+function tanda(n) {
+  const T = F.tanda, fila = e => {
+    const tot = T[e].reduce((s, t) => s + t[1], 0);
+    return `<div class="tanda-row"><div class="q ${e}">${esq(e)}${F[e].n}</div><div class="tiros">${T[e].map((t, i) =>
+      `<div class="tiro ${t[1] ? 'si' : 'no'}${e === 'ca' && i === 4 ? ' final' : ''}"><b>${t[1] ? '✓' : '✕'}</b><span>${esc(t[0])}</span></div>`).join('')}</div><div class="tot ${e}">${tot}</div></div>`;
+  };
+  return `<div class="s"><span class="k">Tanda de penales</span><h3>Diez tiros y un solo error</h3>
+    <div class="tanda">${fila('gdl')}${fila('ca')}</div>
+    <p class="nota">Tiró primero Chivas. Cruz Azul anotó los cinco; el último, el del título, fue de Christian Ebere, que había entrado al minuto 99.</p>${pie(n)}</div>`;
+}
+function once(n) {
+  const campo = (e, lado) => { const O = F.once[e], L = O.l.length;
+    const jug = O.l.map((fila, li) => fila.map((j, i) => {
+      let x = 7 + li * (86 / (L - 1)); if (lado === 'der') x = 100 - x;
+      let y = (i + 1) * 100 / (fila.length + 1); if (lado === 'der') y = 100 - y;
+      return `<div class="jug" style="left:${x}%;top:${y}%"><b style="background:${F[e].c}">${j[0]}</b><span>${esc(j[1])}</span></div>`; }).join('')).join('');
+    return `<div><div class="campo-t"><span class="${e}" style="font:inherit">${F[e].n}</span><span>${O.f}</span></div><div class="campo ${lado}">${jug}</div></div>`; };
+  return `<div class="s"><span class="k">Partido de vuelta · los once que arrancaron</span><h3>Quién salió a la cancha</h3>
+    <div class="cancha">${campo('gdl', 'izq')}${campo('ca', 'der')}</div>${pie(n)}</div>`;
+}
+function armar() {
+  const glob = `<div class="global"><span>Así se movió el global:</span><b>0-1</b><b>1-1</b><b>2-1</b><span>│</span><b>2-2</b><b>3-2</b><b>3-3</b><span>→ penales</span></div>`;
+  return [
+    `<div class="s portada"><span class="k">${F.torneo}</span>
+      <div class="equipos"><div class="eq ca"><img src="${F.ca.img}" alt="Escudo de Cruz Azul">Cruz Azul</div>
+      <div class="glob"><b>3 – 3</b><span>MARCADOR GLOBAL · 5 A 4 EN PENALES</span></div>
+      <div class="eq gdl"><img src="${F.gdl.img}" alt="Escudo de Chivas">Chivas</div></div>
+      <p class="campeon"><i>Cruz Azul, bicampeón:</i> su título número 11 de liga</p>${pie(1)}</div>`,
+    `<div class="s"><span class="k">Antes de la final</span><h3>Cómo llegaron</h3>
+      <div class="dos">
+        <div class="box"><h4>${esq('gdl')}<span class="gdl">Chivas</span></h4><p>Terminó el torneo en primer lugar de la tabla.</p><p>En semifinales dejó fuera a Monterrey.</p><p>Jugaba la vuelta en casa, como premio por ser el mejor de la temporada.</p></div>
+        <div class="box"><h4>${esq('ca')}<span class="ca">Cruz Azul</span></h4><p>Llegaba como campeón del torneo pasado.</p><p>En semifinales le dio la vuelta a Toluca.</p><p>Buscaba algo que no lograba desde 1980: ganar dos títulos seguidos.</p></div>
+      </div>${pie(2)}</div>`,
+    partido('ida', 3, 'Cruz Azul le dio la vuelta en casa'),
+    partido('vuelta', 4, 'Chivas empató la serie y la llevó al extra'),
+    `<div class="s"><span class="k">Los seis goles de la final, en el tiempo</span><h3>210 minutos y no se despegaron</h3>
+      <div class="tl">${linea('ida', 'Ida')}${linea('vuelta', 'Vuelta')}</div>${glob}${pie(5)}</div>`,
+    stats('ida', 6),
+    stats('vuelta', 7),
+    tanda(8),
+    once(9),
+    `<div class="s cierre"><span class="k">Lo que hay que saber</span><h3>Seis datos de una final para la historia</h3>
+      <div class="datos">
+        <div class="dato"><b>2 de 2</b><span>José Castillo, defensa de Chivas, anotó en los dos partidos.</span></div>
+        <div class="dato"><b>3 min</b><span>Lo que tardó Nicolás Ibáñez en anotar en la ida después de entrar.</span></div>
+        <div class="dato"><b>29</b><span>Tiros de Chivas en la vuelta. Andrés Gudiño atajó 7.</span></div>
+        <div class="dato"><b>61 %</b><span>De la pelota para el local en cada partido: cada uno mandó en su casa.</span></div>
+        <div class="dato"><b>5 de 5</b><span>Penales de Cruz Azul. Alvarado, que hizo el 3 a 3, falló el suyo.</span></div>
+        <div class="dato"><b>11</b><span>Títulos de liga de Cruz Azul, el primer bicampeonato desde 1980.</span></div>
+      </div>
+      <div class="sello"><img src="../img/logo-n.svg" alt="">Armada sola con datos públicos · Nestor.dev</div>${pie(10)}</div>`
+  ];
+}
+
+/* ===== visor ===== */
+const $ = id => document.getElementById(id);
+let cur = 0, total = 0;
+function ir(i) {
+  const sl = [...$('slides').children]; if (!sl.length) return;
+  cur = (i + sl.length) % sl.length;
+  sl.forEach((s, k) => s.classList.toggle('on', k === cur));
+  [...$('thumbs').children].forEach((b, k) => b.classList.toggle('on', k === cur));
+  $('count').textContent = `${cur + 1} / ${sl.length}`;
+}
+function montar() {
+  const html = armar(); total = html.length;
+  $('slides').innerHTML = html.map((h, i) => `<div class="slide" role="group" aria-roledescription="lámina" aria-label="${i + 1} de ${total}">${h}</div>`).join('');
+  $('thumbs').innerHTML = html.map((_, i) => `<button aria-label="Ir a la lámina ${i + 1}"></button>`).join('');
+  [...$('thumbs').children].forEach((b, i) => b.onclick = () => ir(i));
+  $('empty').style.display = 'none'; $('viewer').classList.add('on'); ir(0);
+}
+$('prev').onclick = () => ir(cur - 1);
+$('next').onclick = () => ir(cur + 1);
+document.addEventListener('keydown', e => { if (!total) return; if (e.key === 'ArrowRight') ir(cur + 1); if (e.key === 'ArrowLeft') ir(cur - 1); });
+let x0 = null;
+$('slides').addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+$('slides').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) ir(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+$('full').onclick = () => { const st = document.querySelector('.stage'); if (document.fullscreenElement) document.exitFullscreen(); else if (st.requestFullscreen) st.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); };
+$('pdf').onclick = () => window.print();
+
+/* ===== el armado, paso por paso ===== */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('armar').onclick = async () => {
+  const btn = $('armar'); btn.disabled = true; btn.textContent = 'Armando…';
+  $('build').classList.add('on');
+  const lis = [...document.querySelectorAll('.steps li')];
+  lis.forEach(l => { l.className = ''; l.querySelector('em').textContent = ''; });
+  const t0 = performance.now(); const tick = setInterval(() => $('timer').textContent = ((performance.now() - t0) / 1000).toFixed(1) + ' s', 100);
+  const espera = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const pasos = [
+    [1400, () => `2 partidos · ${F.ida.goles.length + F.vuelta.goles.length} goles`],
+    [1100, () => cuadra() ? 'global 3-3 ✓' : 'no cuadra ✕'],
+    [1500, () => armar().length + ' láminas']
+  ];
+  for (let i = 0; i < pasos.length; i++) {
+    lis[i].className = 'run'; await espera(pasos[i][0]);
+    lis[i].className = 'ok'; lis[i].querySelector('em').textContent = pasos[i][1]();
+  }
+  clearInterval(tick); $('timer').textContent = ((performance.now() - t0) / 1000).toFixed(1) + ' s · lista';
+  montar();
+  btn.disabled = false; btn.textContent = 'Armarla otra vez';
+  $('deck').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+};
+</script>
+</body>
+</html>

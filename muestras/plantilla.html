@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inicio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  /* Home completo por tipo de sitio (v2 · 9 nov 2026). Paletas de Nestor: salud = A (salvia, crema, vino) · oficio = B (negro, cobalto, lima en un detalle).
+     Sin renglón con raya arriba del título, sin tira de 4 números, sin letras gigantes; tarjetas del mismo tamaño.
+     Nada inventado del negocio: lo que no sabemos (fotos, trayectoria, especialistas) va como hueco marcado. */
+  :root { --fondo:#F3ECE1; --tinta:#1E1A17; --suave:#6E665D; --linea:#D9CDBB; --bloque:#A5A79B; --bloque-tinta:#1E1A17; --acento:#590907; --tarjeta:#FBF7F0; --hueco:#E7DDCD; }
+  body[data-tema="oficio"] { --fondo:#0B0D12; --tinta:#EDEFF3; --suave:#9097A3; --linea:#232833; --bloque:#1558C9; --bloque-tinta:#F4F6FA; --acento:#D4FF24; --tarjeta:#12151C; --hueco:#171B24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:var(--fondo); color:var(--tinta); }
+  body { font-family:"Inter",system-ui,sans-serif; font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .w { max-width:1120px; margin:0 auto; padding:0 32px; }
+  header { border-bottom:1px solid var(--linea); }
+  header .w { display:flex; align-items:center; gap:14px; height:72px; }
+  .sello { width:36px; height:36px; border-radius:9px; border:1.5px solid var(--tinta); display:grid; place-items:center; font-family:"Fraunces",serif; font-size:16px; flex:none; }
+  .marca { font-weight:600; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:300px; }
+  nav.links { margin-left:auto; display:flex; gap:26px; font-size:14px; color:var(--suave); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 20px; border-radius:12px; font-weight:600; font-size:14.5px; text-decoration:none; white-space:nowrap; }
+  .btn svg { width:18px; height:18px; }
+  .btn.uno { background:var(--tinta); color:var(--fondo); }
+  body[data-tema="oficio"] .btn.uno { background:var(--acento); color:#0B0D12; }
+  .btn.dos { border:1px solid var(--linea); color:var(--tinta); background:var(--tarjeta); }
+  header .btn { height:40px; margin-left:22px; }
+
+  .hero .w { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; padding-top:56px; padding-bottom:56px; }
+  h1 { font-family:"Fraunces",serif; font-weight:500; font-size:44px; line-height:1.08; letter-spacing:-.015em; }
+  .sub { margin-top:16px; font-size:17px; color:var(--suave); max-width:470px; }
+  .dir { margin-top:18px; font-size:14.5px; color:var(--suave); }
+  .dir b { color:var(--tinta); font-weight:500; }
+  .acciones { display:flex; gap:10px; margin-top:26px; flex-wrap:wrap; }
+  .foto { aspect-ratio:5/4; border-radius:20px; background:var(--hueco); border:1px dashed color-mix(in srgb, var(--suave) 45%, transparent); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--suave); font-size:13px; }
+  .foto svg { width:64px; height:64px; stroke:var(--acento); fill:none; stroke-width:1.4; opacity:.85; }
+  body[data-tema="oficio"] .foto svg { stroke:var(--icono, var(--bloque)); }
+
+  section.bloque .w { padding-top:56px; padding-bottom:56px; border-top:1px solid var(--linea); }
+  h2 { font-family:"Fraunces",serif; font-weight:500; font-size:30px; letter-spacing:-.01em; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:1fr; gap:14px; margin-top:26px; }
+  .card { background:var(--tarjeta); border:1px solid var(--linea); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:8px; }
+  .card small { font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--suave); display:flex; align-items:center; gap:8px; }
+  .card small::after { content:""; flex:1; height:1px; background:var(--linea); }
+  .card b { font-weight:600; font-size:16px; }
+  .card p { font-size:14px; color:var(--suave); }
+  .card.persona { flex-direction:row; align-items:center; gap:14px; }
+  .card.persona .av { width:52px; height:52px; border-radius:50%; background:var(--hueco); border:1px dashed color-mix(in srgb, var(--suave) 45%, transparent); flex:none; }
+
+  .pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
+  .paso { border-top:2px solid var(--acento); padding-top:16px; }
+  body[data-tema="oficio"] .paso { border-color:var(--bloque); }
+  .paso small { font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--suave); }
+  .paso b { display:block; font-size:17px; font-weight:600; margin-top:6px; }
+  .paso p { font-size:14.5px; color:var(--suave); margin-top:4px; }
+
+  .banda { margin-top:0; background:var(--bloque); color:var(--bloque-tinta); border-radius:20px; padding:34px 36px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .banda h2 { font-size:26px; }
+  .banda p { margin-top:6px; opacity:.85; }
+  .banda .btn { background:var(--bloque-tinta); color:var(--bloque); }
+  body[data-tema="oficio"] .banda .btn { background:var(--acento); color:#0B0D12; }
+
+  .perfil { display:grid; grid-template-columns:260px 1fr; gap:36px; align-items:center; margin-top:26px; }
+  .perfil .foto { aspect-ratio:1; }
+  .perfil p { font-size:16px; color:var(--suave); max-width:520px; }
+  .galeria { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
+  .galeria .foto { aspect-ratio:4/3; }
+  .nota { margin-top:14px; font-size:14px; color:var(--suave); }
+
+  .ubic { display:grid; grid-template-columns:1fr 1.2fr; gap:36px; align-items:center; margin-top:26px; }
+  .ubic ul { list-style:none; display:flex; flex-direction:column; gap:12px; font-size:15px; }
+  .ubic li span { display:block; font-size:12.5px; color:var(--suave); }
+  .cruce { height:240px; border-radius:18px; background:var(--bloque); color:var(--bloque-tinta); position:relative; overflow:hidden; }
+  .cruce svg { position:absolute; inset:0; width:100%; height:100%; }
+  .cruce .etq { position:absolute; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.02em; opacity:.9; white-space:nowrap; }
+  .cruce .aqui { position:absolute; left:50%; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 7px color-mix(in srgb, var(--acento) 25%, transparent); }
+  footer .w { border-top:1px solid var(--linea); padding-top:26px; padding-bottom:34px; display:flex; justify-content:space-between; gap:20px; font-size:13px; color:var(--suave); }
+
+  /* Celular */
+  @media (max-width:700px){
+    .w { padding:0 18px; }
+    header .w { height:62px; }
+    nav.links { display:none; }
+    header .btn { display:none; }
+    .marca { max-width:250px; }
+    .hero .w { grid-template-columns:1fr; gap:22px; padding-top:28px; padding-bottom:28px; }
+    h1 { font-size:32px; }
+    .sub { font-size:15px; margin-top:10px; }
+    .acciones .btn { flex:1; }
+    .foto { aspect-ratio:16/10; }
+    section.bloque .w { padding-top:32px; padding-bottom:32px; }
+    h2 { font-size:24px; }
+    .grid, .pasos, .galeria { grid-template-columns:1fr 1fr; gap:10px; }
+    .banda { flex-direction:column; align-items:flex-start; padding:24px; }
+    .perfil, .ubic { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="sello" id="sello"></div><div class="marca" id="marca"></div>
+  <nav class="links" id="links"></nav>
+  <a class="btn uno" href="#" id="cta-top"></a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <h1 id="nombre"></h1>
+    <p class="sub" id="sub"></p>
+    <p class="dir" id="dir"></p>
+    <div class="acciones">
+      <a class="btn uno" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-3.3-6.5L20 4l-1 3.8A8 8 0 0 1 20 12z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2 2 .8-.4 2a7 7 0 0 1-8.4-8.4l2-.4.8 2z"/></svg><span id="cta"></span></a>
+      <a class="btn dos" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+    </div>
+  </div>
+  <div class="foto" id="foto-hero"></div>
+</div></section>
+
+<section class="bloque"><div class="w">
+  <h2 id="serv-t"></h2>
+  <div class="grid" id="serv"></div>
+</div></section>
+
+<section class="bloque" id="extra"><div class="w" id="extra-w"></div></section>
+
+<section class="bloque"><div class="w">
+  <h2>Cómo llegar</h2>
+  <div class="ubic">
+    <ul id="datos"></ul>
+    <div class="cruce" aria-hidden="true">
+      <svg viewBox="0 0 600 240" preserveAspectRatio="none" fill="none" stroke="currentColor">
+        <line x1="0" y1="120" x2="600" y2="120" stroke-width="14" stroke-opacity=".22"/>
+        <line x1="120" y1="0" x2="120" y2="240" stroke-width="9" stroke-opacity=".16"/>
+        <line x1="480" y1="0" x2="480" y2="240" stroke-width="9" stroke-opacity=".16"/>
+        <line x1="0" y1="120" x2="600" y2="120" stroke-width="1" stroke-dasharray="4 6" stroke-opacity=".5"/>
+      </svg>
+      <span class="etq" id="calle-p" style="left:16px; top:calc(50% + 12px)"></span>
+      <span class="etq" id="calle-a" style="left:132px; top:12px"></span>
+      <span class="etq" id="calle-b" style="right:132px; bottom:12px"></span>
+      <div class="aqui"></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="w"><span id="pie"></span><span>Aviso de privacidad</span></div></footer>
+
+<script>
+  const N = window.NEGOCIO, T = window.TIPO;
+  const $ = id => document.getElementById(id);
+  const ICON = {
+    diente:'<path d="M7 3c-2 0-3.5 1.6-3.5 4 0 3 1.5 5 2 8 .4 2.6 1 6 2.5 6s1.6-3.5 2.3-5.5c.4-1.2 1-1.5 1.7-1.5s1.3.3 1.7 1.5C14.4 17.5 14.5 21 16 21s2.1-3.4 2.5-6c.5-3 2-5 2-8 0-2.4-1.5-4-3.5-4-1.8 0-2.6 1-5 1S8.8 3 7 3z"/>',
+    huella:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 12c-3 0-6 4-6 6.5 0 1.5 1.2 2.5 2.7 2.5 1.3 0 2-.7 3.3-.7s2 .7 3.3.7c1.5 0 2.7-1 2.7-2.5C18 16 15 12 12 12z"/>',
+    ojo:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    cruz:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',
+    hoja:'<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l8-8"/>',
+    doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+    mega:'<path d="M3 10v4h3l7 5V5L6 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+    casco:'<path d="M4 15a8 8 0 0 1 16 0"/><path d="M2.5 15h19v3h-19z"/><path d="M10 7.2V5h4v2.2M12 7v5"/>',
+    tijera:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.6 8.6L20 18M8.6 15.4L20 6"/>',
+    llave:'<path d="M14.5 4a5 5 0 0 0-4.6 7L3 17.9V21h3.1l6.9-6.9a5 5 0 0 0 6.6-6.3l-3 3-2.6-.8-.8-2.6 3-3a5 5 0 0 0-1.7-.4z"/>',
+    rayo:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    pistola:'<path d="M3 8h12l2 2h4v3h-4l-2 2H9l-1 6H4l1-6H3z"/><path d="M15 6V4"/>',
+    engrane:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7"/>',
+    martillo:'<path d="M14 4l6 6-2.5 2.5-6-6z"/><path d="M11.5 6.5L4 14a2.1 2.1 0 0 0 3 3l7.5-7.5"/>',
+    plato:'<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/><path d="M3 4v6M5 4v6M3 10h2M4 10v10M21 4c-1.5 1-2 3-2 6h2v10"/>',
+    pez:'<path d="M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z"/><circle cx="8" cy="11" r=".8"/>',
+    taza:'<path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
+    pastel:'<path d="M4 13h16v8H4z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0M12 13V9M12 6.5c-1-1 0-2.5 0-3.5 0 1 1 2.5 0 3.5"/>',
+    gancho:'<path d="M12 7a2 2 0 1 1 2-2c0 1.3-2 1.6-2 3.2V9L3 16h18l-9-7"/><path d="M3 16v2h18v-2"/>',
+    bebe:'<circle cx="12" cy="9" r="5"/><path d="M10 9h.01M14 9h.01M10.5 11.3c.9.6 2.1.6 3 0M7 19c1.3-2 3-3 5-3s3.7 1 5 3"/>',
+    hilo:'<path d="M7 4h10M7 20h10M8 4v16M16 4v16"/><path d="M8 8l8 3M8 11l8 3M8 14l8 3"/>',
+    anillo:'<circle cx="12" cy="15" r="6"/><path d="M9 6l3-3 3 3-3 3z"/>',
+    matraz:'<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+    lentes:'<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14c1-1 3-1 4 0M3 14l1-6h3M21 14l-1-6h-3"/>',
+    columna:'<path d="M12 2v20"/><rect x="9" y="4" width="6" height="3" rx="1"/><rect x="9" y="10.5" width="6" height="3" rx="1"/><rect x="9" y="17" width="6" height="3" rx="1"/>',
+    balanza:'<path d="M12 3v18M7 21h10M4 7h16"/><path d="M6 7l-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/>',
+    sello:'<path d="M9 3h6l-1 7h-4z"/><path d="M5 14a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3H5zM4 21h16"/>',
+    avion:'<path d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-2v4l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4l8 2z"/>',
+    pesa:'<path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/>',
+    balon:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5L7 18.5M8 10L3.5 8.5"/>',
+    pincel:'<path d="M18.5 3.5l2 2L11 15l-2-2z"/><path d="M9 13c-2.5 0-4 1.5-4 4 0 1.5-1 2.5-2 3 3.5.5 8-.5 8-5"/>',
+    globo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
+    libro:'<path d="M4 5c3-1.5 5.5-1.5 8 0v15c-2.5-1.5-5-1.5-8 0zM12 5c2.5-1.5 5-1.5 8 0v15c-3-1.5-5.5-1.5-8 0"/>',
+    camara:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',
+    sillon:'<path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4"/><path d="M3 11a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v6H3zM6 17v3M18 17v3"/>',
+    silla:'<path d="M7 3h10v8H7zM5 11h14v3H5zM8 14l-1 7M16 14l1 7M12 14v4"/>',
+    cocina:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 11h18M12 11v9M7 7.5h2M15 7.5h2M10 15h.01M14 15h.01"/>',
+    mesa:'<path d="M3 9h18M5 9l-1 11M19 9l1 11M8 9v6h8V9"/><path d="M9 5h6"/>',
+    compas:'<circle cx="12" cy="4.5" r="1.5"/><path d="M11 6L5 21M13 6l6 15M7.5 14h9"/>',
+    escoba:'<path d="M19 3l-7.5 9"/><path d="M11.5 12l-5.5 1.5L3 21h8.5l2-5.5z"/><path d="M7 21l2.5-6M5 21l1.5-4"/>',
+    gota:'<path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/>',
+    antena:'<path d="M12 10v11M8 21h8"/><circle cx="12" cy="9" r="1.5"/><path d="M8.5 5.5a5 5 0 0 0 0 7M15.5 5.5a5 5 0 0 1 0 7M6 3a8.5 8.5 0 0 0 0 12M18 3a8.5 8.5 0 0 1 0 12"/>'
+  };
+  const ico = n => `<svg viewBox="0 0 24 24">${ICON[n]||ICON.cruz}</svg>`;
+  document.body.dataset.tema = T.tema;
+  if (window.PALETA) { document.body.dataset.tema = PALETA.tema; for (const [k, v] of Object.entries(PALETA.vars)) document.body.style.setProperty("--" + k, v); }
+  document.title = N.nombre;
+  const iniciales = N.nombre.replace(/^Dra?\.\s+/,"").split(/\s+/).filter(w => (w.length > 2 || /^[A-Z]{2,}$/.test(w)) && !/^(cl[ií]nica|consultorio|centro|dental|de|del|la|los|las|y|corporativo|hospital)$/i.test(w)).slice(0,2).map(w => w[0]).join("").toUpperCase() || N.nombre[0];
+  $("sello").textContent = iniciales;
+  $("marca").textContent = N.nombre;
+  $("links").innerHTML = T.nav.map(x => `<span>${x}</span>`).join("");
+  $("cta-top").textContent = T.cta; $("cta").textContent = T.cta;
+  $("nombre").textContent = N.nombre;
+  $("sub").textContent = T.subtitulo.replace("{colonia}", N.colonia);
+  const entre = N.entre && N.entre.length === 2 ? `, entre ${N.entre[0]} y ${N.entre[1]}` : "";
+  $("dir").innerHTML = `<b>${N.calle}</b>${entre}`;
+  $("foto-hero").innerHTML = ico(T.icono) + "<span>" + (T.foto || "Foto de su consultorio") + "</span>";
+  $("serv-t").textContent = T.servicios_titulo;
+  const persona = T.servicios[0][1].startsWith("Nombre del");
+  $("serv").innerHTML = T.servicios.map((s,i) => persona
+    ? `<div class="card persona"><div class="av"></div><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`
+    : `<div class="card"><small>0${i+1}</small><b>${s[0]}</b><p>${s[1]}</p></div>`).join("");
+  const E = T.extra, w = $("extra-w");
+  if (E.tipo === "pasos") w.innerHTML = `<h2>${E.titulo}</h2><div class="pasos">${E.items.map((p,i)=>`<div class="paso"><small>Paso ${i+1}</small><b>${p[0]}</b><p>${p[1]}</p></div>`).join("")}</div>`;
+  if (E.tipo === "tarjetas") w.innerHTML = `<h2>${E.titulo}</h2><div class="grid">${E.items.map((p,i)=>`<div class="card"><small>0${i+1}</small><b>${p[0]}</b><p>${p[1]}</p></div>`).join("")}</div>`;
+  if (E.tipo === "banda") w.innerHTML = `<div class="banda"><div><h2>${E.titulo}</h2><p>${E.texto}</p></div><a class="btn" href="#">${E.boton}</a></div>`;
+  if (E.tipo === "perfil") w.innerHTML = `<h2>${E.titulo}</h2><div class="perfil"><div class="foto">${ico(T.icono)}<span>Su foto</span></div><p>${E.texto}</p></div>`;
+  if (E.tipo === "galeria") w.innerHTML = `<h2>${E.titulo}</h2><div class="galeria">${[1,2,3].map(()=>`<div class="foto">${ico(T.icono)}<span>${E.etiqueta || "Foto de obra"}</span></div>`).join("")}</div><p class="nota">${E.texto}</p>`;
+  const t = (N.tel || "").replace(/\D/g, ""), telF = t.length === 10 ? `${t.slice(0,2)} ${t.slice(2,6)} ${t.slice(6)}` : "";
+  $("datos").innerHTML = `<li><span>Dirección</span>${N.calle}${entre}, col. ${N.colonia}</li>` + (telF ? `<li><span>Teléfono y WhatsApp</span>${telF}</li>` : "") + `<li><a class="btn uno" href="#">${T.cta}</a></li>`;
+  $("calle-p").textContent = N.calle.replace(/\s+\d+\s*[A-Za-z-]?$/, "").replace(/^Avenida\s+/i, "Av. ").toUpperCase();
+  $("calle-a").textContent = (N.entre && N.entre[0] || "").toUpperCase();
+  $("calle-b").textContent = (N.entre && N.entre[1] || "").toUpperCase();
+  $("pie").textContent = `${N.nombre} · ${N.calle}, col. ${N.colonia}, Guadalajara`;
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030407">
+<meta name="description" content="Prototipo 3D del Estadio Jalisco: recorre el estadio, escoge tu lugar y mira la cancha desde ahí. Datos de demostración.">
+<title>Mirador Jalisco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<div id="lienzo" aria-label="Modelo 3D del Estadio Jalisco"></div>
+<div class="carga" id="carga">Trazando el plano…</div>
+
+<header class="barra">
+  <a class="marca" href="#" aria-label="Mirador, por Néstor Aguilar">
+    <svg viewBox="0 0 46 44" aria-hidden="true"><polygon points="5,0 11.5,0 34,22.5 34,0 46,0 46,41"/><polygon points="41,44 34.5,44 12,21.5 12,44 0,44 0,3"/></svg>
+    <span>Mirador</span><i>/</i><span class="tenue">Estadio Jalisco</span>
+  </a>
+  <span class="sello">Prototipo · datos de demostración</span>
+</header>
+
+<nav class="riel" aria-label="Capítulos">
+  <button><b>01</b> Plano</button><button><b>02</b> Concreto</button><button><b>03</b> Lugares</button><button><b>04</b> Vista</button><button><b>05</b> Explorar</button>
+</nav>
+
+<!-- HISTORIA: las tarjetas van fijas; el scroll decide cuál se ve -->
+<div class="tarjetas">
+  <article class="tarjeta activa">
+    <span class="paso">01 · Plano</span>
+    <h1>El Jalisco, lugar por lugar</h1>
+    <p>Antes de que haya una sola butaca, un estadio es una curva y un número de filas. Si esa curva está mal, todo lo que se construya encima hereda el error.</p>
+    <span class="sigue">Baja para armarlo ↓</span>
+  </article>
+  <article class="tarjeta">
+    <span class="paso">02 · Concreto</span>
+    <h2>28 gradas abajo, 24 arriba</h2>
+    <p>Y en medio, los palcos en tres niveles, con el techo cubriendo todo el contorno. Eso sale de la ficha pública y de fotografías. Las medidas en metros son aproximadas.</p>
+  </article>
+  <article class="tarjeta">
+    <span class="paso">03 · Lugares</span>
+    <h2><span data-n="lugares">—</span> lugares, cada uno con nombre</h2>
+    <p>Más <span data-n="palcos">—</span> palcos. Todos llevan su propio identificador. El color no decide si un lugar está libre: eso lo contestan los datos del recinto.</p>
+  </article>
+  <article class="tarjeta">
+    <span class="paso">04 · Vista</span>
+    <h2>Lo que un mapa de colores no enseña</h2>
+    <p>Cómo se ve la cancha desde la fila 12 de la grada alta, antes de pagar. Esa es la diferencia entre escoger un cuadrito y escoger un lugar.</p>
+    <button class="sigue boton" id="entrar">Entrar a explorar →</button>
+  </article>
+</div>
+<div class="historia" aria-hidden="true"></div>
+
+<!-- EXPLORAR -->
+<div class="pin" id="pin"><section class="explorar" id="explorar">
+  <div class="herramientas">
+    <div class="fila">
+      <button data-vista="aerea">Aérea</button><button data-vista="cenital">Desde arriba</button><button data-vista="cancha">A nivel de cancha</button><button data-vista="fuera">Por fuera</button><button id="rodear">Rodear el estadio</button>
+    </div>
+    <div class="fila">
+      <button data-zoom="0.72" aria-label="Acercar">＋</button><button data-zoom="1.38" aria-label="Alejar">−</button>
+      <button id="techo" class="activo" aria-pressed="true">Techo</button>
+    </div>
+    <div class="fila"><button id="aHistoria">↑ Historia</button></div>
+  </div>
+
+  <aside class="panel">
+    <button class="manija" id="manija" aria-expanded="true"><i></i><span>Escoge tu lugar</span><b id="mini">0 de 6</b></button>
+    <h2>Escoge tu lugar</h2>
+    <p class="nota"><b>1</b> Escoge zona · <b>2</b> escoge nivel y te pongo frente a esas filas · <b>3</b> toca tu lugar · <b>4</b> míralo desde ahí.</p>
+
+    <h3>Zona</h3>
+    <div class="cuatro"><button data-zona="NORTE">Norte</button><button data-zona="SUR">Sur</button><button data-zona="ORIENTE">Oriente</button><button data-zona="PONIENTE">Poniente</button></div>
+
+    <h3>Nivel</h3>
+    <div class="chips"><button data-nivel="TODOS" class="activo">Todos</button><button data-nivel="BAJA">Grada baja</button><button data-nivel="PLATEA">Platea</button><button data-nivel="PALCO">Palcos</button><button data-nivel="ALTA">Grada alta</button><button data-nivel="VIP">Zona VIP</button></div>
+
+    <h3>Colores</h3>
+    <div class="dos"><button data-color="estadio" class="activo">Como es el estadio</button><button data-color="disponibilidad">Disponibilidad</button></div>
+    <div class="leyenda l-estadio"><span><i style="background:linear-gradient(90deg,#c62a3a 50%,#8e2634 50%)"></i>Libre</span><span><i style="background:#7a5cc4"></i>Ocupado</span><span><i style="background:#131417;outline:1px solid #4a5361"></i>VIP</span><span><i style="background:#d4ff24"></i>Tuyo</span></div>
+    <div class="leyenda l-disponibilidad"><span><i style="background:#5cc8ff"></i>Disponible</span><span><i style="background:#ffb020"></i>Apartado</span><span><i style="background:#7a5cc4"></i>Ocupado</span><span><i style="background:#d4ff24"></i>Tuyo</span></div>
+
+    <div class="seleccion">
+      <div class="cabeza"><h3>Tu selección</h3><span id="cuenta">0 de 6</span></div>
+      <p class="nota" id="vacio">Todavía no escoges nada. Los lugares vendidos o apartados no se pueden tomar.</p>
+      <ul id="lista"></ul>
+      <div id="resumen" hidden>
+        <div class="total"><span>Total de demostración</span><b id="total">$0</b></div>
+        <button class="principal" id="apartar">Apartar lugares</button>
+      </div>
+    </div>
+    <p class="pie">Precios, vendidos y apartados son inventados para la demostración.</p>
+    <button class="mas-info" id="masInfo">Saber más de Mirador ↓</button>
+  </aside>
+
+  <div class="franja" id="franja" hidden><div><b>Vista simulada desde tu lugar</b><span id="franjaId"></span></div><button id="salirVista">Salir de la vista</button></div>
+  <div class="globo" id="globo" hidden></div>
+  <div class="aviso" id="aviso" role="status"></div>
+</section></div>
+
+<!-- DESPUÉS -->
+<main class="despues">
+  <section>
+    <h2>El mismo motor, otro espacio</h2>
+    <p class="entrada">El estadio es el caso difícil a propósito. Si esto aguanta decenas de miles de lugares en un celular, un salón de 25 mesas es trámite. Lo que cambia entre un negocio y otro es qué se escoge y qué dato manda.</p>
+    <div class="rejilla">
+      <article><h3>Estadios y arenas</h3><dl><dt>Se escoge</dt><dd>Butaca o palco</dd><dt>Manda</dt><dd>El sistema de boletos</dd></dl></article>
+      <article><h3>Salones y centros de eventos</h3><dl><dt>Se escoge</dt><dd>Salón, mesa o montaje</dd><dt>Manda</dt><dd>El calendario de reservas</dd></dl></article>
+      <article><h3>Desarrollos inmobiliarios</h3><dl><dt>Se escoge</dt><dd>Departamento por piso y orientación</dd><dt>Manda</dt><dd>La lista de unidades vendidas</dd></dl></article>
+      <article><h3>Hoteles</h3><dl><dt>Se escoge</dt><dd>Habitación por vista</dd><dt>Manda</dt><dd>El motor de reservaciones</dd></dl></article>
+    </div>
+  </section>
+  <section>
+    <h2>Qué es real aquí y qué no</h2>
+    <div class="columnas">
+      <div><h3>Tomado de fuentes públicas</h3><ul>
+        <li>La forma en planta y el techo en todo el contorno, de fotografías aéreas.</li>
+        <li>28 gradas en la parte baja, 24 en la alta y palcos en tres niveles, de la ficha pública del estadio.</li>
+        <li>Las gradas bajas de concreto y las butacas amarillas con franjas azules, de fotografías de 2006 a 2015. Puede haber cambiado.</li>
+        <li>La fachada de concreto aparente con columnas en diagonal, balcones y rampas en zigzag, de fotografías de stadiumdb.com.</li>
+        <li>128 reflectores LED en el borde del techo (AEC Illuminazione) y la luz roja y negra en la fachada (renovación de 2025).</li>
+        <li>Calles, estacionamientos, edificios, parques y la Plaza de Toros Nuevo Progreso, de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL). Las casas que el mapa no dibuja se rellenan respetando las calles reales.</li>
+        <li>La distribución de zonas (A, Preferente, Plateas, Palcos VIP, Palcos 1er/2do/3er piso, B, C y Prensa), las puertas A a H y el Túnel 25, del plano oficial "Aforo Monumental Estadio Jalisco" (Clubes Unidos de Jalisco, marzo 2026). Los Palcos VIP van en negro para distinguirlos.</li>
+        <li>Las butacas rojas (en el estadio real dicen "ACADEMIA"; aquí, a propósito, la N de Néstor), los pasillos amarillos, el frente oscuro de los palcos y la alfombra azul de las bancas, de fotos de 2025-2026 que mandó Néstor. El muro de piedra al pie de la grada y los anuncios rojos, de fotografías de 2025 (Récord). Los alrededores (avenidas, estacionamiento, plaza con monumento, estación) siguen una foto aérea de 2026, pero su trazo es aproximado.</li>
+        <li>Las bancas y las áreas técnicas siguen las Reglas de Juego (área técnica a 1 m de la línea de banda); su posición exacta en este estadio es supuesta.</li>
+      </ul></div>
+      <div><h3>Inventado para la demostración</h3><ul>
+        <li>Las medidas en metros, las secciones y la numeración de cada lugar.</li>
+        <li>El número de lugares: sale de la geometría, no del aforo oficial.</li>
+        <li>Precios, vendidos y apartados.</li>
+        <li>El partido, la afición, los vendedores y la seguridad son animación de ambiente, no gente real.</li>
+        <li>La vista desde el asiento: no está calibrada con fotografías.</li>
+        <li>La posición exacta de cada puerta y rampa alrededor de la fachada (el plano da el lado, no los metros).</li>
+      </ul></div>
+    </div>
+  </section>
+  <footer>
+    <svg viewBox="0 0 46 44" aria-hidden="true"><polygon points="5,0 11.5,0 34,22.5 34,0 46,0 46,41"/><polygon points="41,44 34.5,44 12,21.5 12,44 0,44 0,3"/></svg>
+    <p>Hecho por Néstor Aguilar en Guadalajara.<br>Modelo conceptual independiente, sin relación con el Estadio Jalisco ni con sus operadores. No sirve para comprar boletos ni para orientarse dentro del recinto.</p>
+  </footer>
+</main>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

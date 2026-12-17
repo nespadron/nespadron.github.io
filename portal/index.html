@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal de alumnas · demo</title>
+<meta name="description" content="Demo de un portal para una academia de danza: la maestra da de alta alumnas, registra pagos y sube tareas; cada familia entra con su cuenta y ve solo lo de su hija. Datos de ejemplo.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#1b1715);--card:light-dark(#fffaf4,#26201d);--ink:light-dark(#2b211d,#efe4d8);--mut:light-dark(#6f6259,#b5a89c);--sal:light-dark(#A5A79B,#7d806f);--cre:light-dark(#E8D2B5,#3a302a);--vino:light-dark(#590907,#d9827d);--ok:light-dark(#4f6b45,#9fc28f);--line:light-dark(#e2d3c1,#3b322c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:32px}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);background:var(--cre)}
+.nav b{font-family:"Cormorant Garamond",serif;font-size:22px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--vino);background:transparent;color:var(--vino);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.p{background:var(--vino)!important;color:var(--card)!important}
+:focus-visible{outline:3px solid var(--sal);outline-offset:2px}
+.hero{background:var(--cre);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{color:var(--mut);max-width:52ch}.pic{width:100%;max-width:420px;justify-self:end}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card,.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card{display:flex;flex-direction:column;gap:6px;min-height:170px}.g{color:var(--mut);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gal div{aspect-ratio:3/4;border-radius:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+ul.l{list-style:none;padding:0;margin:10px 0 0}ul.l li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+form.f{display:grid;gap:12px}form.f label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.login{max-width:420px;margin:auto}
+.msg{font-size:14px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--sal) 22%,transparent)}.msg.err{background:color-mix(in srgb,var(--vino) 14%,transparent);color:var(--vino)}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.tag.debe{background:color-mix(in srgb,var(--vino) 14%,transparent);color:var(--vino)}
+.acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}.acts button{min-height:40px;font-size:14px;padding:0 14px}
+.who{font-size:14px;color:var(--mut)}
+dialog{border:0;border-radius:20px;padding:24px;width:min(440px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0006}
+.demo{background:var(--sal);color:#fff;font-size:14px;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.demo a{color:#fff}.demo button{min-height:36px;font-size:14px;padding:0 14px;border-color:#fff;color:#fff}
+footer{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer svg{width:22px;height:22px;color:var(--sal)}footer a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.pic{justify-self:start;max-width:300px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<div class="demo"><a href="../">← Portafolio</a><span>Demo con academia, alumnas y montos de ejemplo. Lo que agregues se queda solo en tu navegador.</span><button data-q="maestra">Entrar como maestra</button><button data-q="familia">Entrar como mamá</button></div>
+<div class="nav"><b>Estudio de Danza Plié</b><span id="navR"></span></div>
+
+<main id="v-inicio">
+<section class="band hero"><div><h1>Estudio de Danza Plié</h1><p>Clases de ballet para niñas y jóvenes en Guadalajara. Técnica, disciplina y festival de fin de curso.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="#clases">Ver clases y horarios</a><span class="btn">WhatsApp de la academia</span></div></div>
+<svg class="pic" viewBox="0 0 380 230" aria-label="Zapatillas de punta"><defs><linearGradient id="z" x1="0" x2="1"><stop offset="0" stop-color="#e9b9ae"/><stop offset="1" stop-color="#c98e84"/></linearGradient><g id="sh"><ellipse cx="0" cy="62" rx="70" ry="9" fill="#0002"/><path d="M-62 30c0-30 30-46 70-42 34 3 56 20 56 40 0 22-26 30-66 30-40 0-60-8-60-28z" fill="url(#z)"/><path d="M-40 18c10-18 50-22 70-6-18 8-50 12-70 6z" fill="#f6dcd4"/></g></defs><path d="M120 40C160 10 220 10 260 50S300 140 250 170" stroke="#590907" stroke-width="2.5" fill="none" opacity=".55"/><path d="M150 46c-30 40-10 100 40 120" stroke="#A5A79B" stroke-width="2.5" fill="none"/><use href="#sh" transform="translate(140 128) rotate(-12)"/><use href="#sh" transform="translate(250 142) rotate(8) scale(-1 1)"/></svg></section>
+<section class="band" id="clases"><div class="wrap"><h2>Clases y horarios</h2><div class="grid" style="margin-top:16px">
+<div class="card"><h3>Baby ballet</h3><p class="g">3 a 5 años · lunes y miércoles 16:00</p><span class="tag">$550 al mes</span></div>
+<div class="card"><h3>Infantil</h3><p class="g">6 a 10 años · martes y jueves 17:00</p><span class="tag">$650 al mes</span></div>
+<div class="card"><h3>Juvenil</h3><p class="g">11 a 16 años · lunes, miércoles y viernes 18:00</p><span class="tag">$750 al mes</span></div></div>
+<p class="g" style="margin-top:10px">Horarios y precios de ejemplo.</p></div></section>
+<section class="band"><div class="wrap"><h2>Galería</h2><div class="gal" style="margin-top:16px"><div style="background:linear-gradient(160deg,#E8D2B5,#c98e84)"></div><div style="background:linear-gradient(160deg,#A5A79B,#E8D2B5)"></div><div style="background:linear-gradient(160deg,#590907,#c98e84)"></div><div style="background:linear-gradient(160deg,#E8D2B5,#A5A79B)"></div></div><p class="g">Aquí van las fotos de las clases.</p></div></section>
+<section class="band"><div class="wrap cols"><div class="box"><h2>Cómo llegar</h2><p>Dirección de ejemplo, Guadalajara, Jalisco.</p><p class="g">En la página real va el mapa de Google con el botón "Cómo llegar".</p></div>
+<div class="box"><h2>Portal de alumnas</h2><p>Mamás, papás y maestra: entren para ver pagos y tareas.</p><a class="btn p" href="#entrar">Iniciar sesión</a></div></div></section>
+</main>
+
+<main id="v-entrar" class="band" hidden><div class="login box">
+<div id="pLogin"><h2>Iniciar sesión</h2><p class="g">Portal de alumnas · cuentas de prueba: <b>maestra@estudioplie.mx</b> / Plie2026 · <b>mariana@correo.com</b> / Valentina1</p>
+<form class="f" id="fL"><label>Correo <input id="lc" name="c" type="email" autocomplete="username" required></label><label>Contraseña <input id="lp" name="p" type="password" autocomplete="current-password" required></label><div id="eL"></div><button class="p">Entrar</button></form>
+<p style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px"><a href="#" id="aInv">¿Te invitaron? Crea tu contraseña</a><a href="#" id="aOlv">Olvidé mi contraseña</a></p></div>
+<div id="pInv" hidden><h2>Crea tu contraseña</h2><p class="g">Usa el correo con el que la maestra te dio de alta.</p>
+<form class="f" id="fI"><label>Correo <input id="ic" name="c" type="email" required></label><label>Nueva contraseña <input id="ip" name="p" type="password" minlength="6" required></label><div id="eI"></div><button class="p">Crear y entrar</button></form><p style="font-size:14px"><a href="#" class="volver">Volver</a></p></div>
+<div id="pOlv" hidden><h2>Recuperar contraseña</h2><form class="f" id="fO"><label>Correo <input id="oc" name="c" type="email" required></label><div id="eO"></div><button class="p">Enviar correo</button></form><p style="font-size:14px"><a href="#" class="volver">Volver</a></p></div>
+</div></main>
+
+<main id="v-app" class="band" hidden><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px"><div><h2 id="tApp"></h2><div class="who" id="wApp"></div></div><div id="aApp" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+<div id="cuerpo"></div></div></main>
+
+<dialog id="dN"><form class="f" id="fN"><h3>Nueva alumna</h3><label>Nombre <input name="n" required></label><label>Grupo <select name="g"><option>Baby ballet</option><option>Infantil</option><option>Juvenil</option></select></label><label>Mamá o papá <input name="t" required></label><label>Correo de mamá o papá <input name="c" type="email" required></label><label>Mensualidad <input name="m" type="number" value="650" required></label><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-c>Cancelar</button><button class="p">Guardar e invitar</button></div></form></dialog>
+<dialog id="dP"><form class="f" id="fP"><h3 id="pT">Registrar pago</h3><label>Concepto <select name="c"><option>Mensualidad diciembre</option><option>Vestuario festival</option></select></label><label>Monto <input name="m" type="number" required></label><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-c>Cancelar</button><button class="p">Guardar</button></div></form></dialog>
+<dialog id="dT"><form class="f" id="fT"><h3>Subir tarea</h3><label>Grupo <select name="g"><option>Baby ballet</option><option>Infantil</option><option>Juvenil</option></select></label><label>Tarea <input name="x" required></label><label>Archivo (opcional) <input name="a" type="file"></label><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-c>Cancelar</button><button class="p">Subir</button></div></form></dialog>
+<dialog id="dM"><p id="mTxt"></p><div style="text-align:right"><button class="p" data-c>Entendido</button></div></dialog>
+
+<footer class="band"><svg viewBox="0 0 46 44" aria-hidden="true"><polygon fill="currentColor" points="5,0 11.5,0 34,22.5 34,0 46,0 46,41"/><polygon fill="currentColor" points="41,44 34.5,44 12,21.5 12,44 0,44 0,3"/></svg><span>Demo hecha por Néstor Aguilar · <a href="../">volver al portafolio</a></span></footer>
+
+<script>{
+const $=s=>document.querySelector(s),K='plie-demo-v1';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const peso=n=>'$'+Number(n).toLocaleString('es-MX'),hoy=()=>new Date().toLocaleDateString('es-MX',{day:'numeric',month:'short'});
+const base={us:[{c:'maestra@estudioplie.mx',p:'Plie2026',rol:'maestra',n:'Maestra'},{c:'mariana@correo.com',p:'Valentina1',rol:'familia',n:'Mariana López'},{c:'laura@correo.com',p:'Camila1',rol:'familia',n:'Laura Ortega'}],
+al:[{id:1,n:'Valentina Ruiz',g:'Infantil',t:'Mariana López',c:'mariana@correo.com',m:650},{id:2,n:'Regina Torres',g:'Juvenil',t:'Claudia Torres',c:'claudia@correo.com',m:750},{id:3,n:'Sofía Méndez',g:'Baby ballet',t:'Ana Méndez',c:'ana@correo.com',m:550},{id:4,n:'Camila Ortega',g:'Infantil',t:'Laura Ortega',c:'laura@correo.com',m:650}],
+pa:[{a:1,c:'Mensualidad diciembre',m:650,f:'1 dic'},{a:2,c:'Mensualidad diciembre',m:750,f:'2 dic'},{a:2,c:'Vestuario festival',m:480,f:'2 dic'}],
+ta:[{g:'Infantil',x:'Practicar pliés en primera y segunda, 3 series',f:'1 dic'},{g:'Juvenil',x:'Video de la coreografía del festival, minuto 1 a 2',f:'30 nov'},{g:'Baby ballet',x:'Puntas y talones con la canción de clase',f:'29 nov'}]};
+let D=JSON.parse(JSON.stringify(base)),yo=null,act=null;
+try{const s=localStorage.getItem(K);if(s)D=JSON.parse(s)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+try{const u=sessionStorage.getItem(K+'u');if(u)yo=D.us.find(x=>x.c===u)||null}catch(e){}
+const aviso=t=>{$('#mTxt').textContent=t;$('#dM').showModal()};
+const pagado=a=>D.pa.some(p=>p.a===a.id&&p.c.startsWith('Mensualidad'));
+/* En la versión real esto lo hace la base de datos (RLS): la familia solo recibe sus filas */
+const misAl=()=>yo.rol==='maestra'?D.al:D.al.filter(a=>a.c===yo.c);
+function maestra(){$('#tApp').textContent='Panel de la maestra';$('#wApp').textContent='Sesión: '+yo.c+' · ve a todas las alumnas';
+$('#aApp').innerHTML='<button id="bT">Subir tarea</button><button class="p" id="bN">+ Nueva alumna</button><button id="bS">Cerrar sesión</button>';
+$('#cuerpo').innerHTML='<div class="grid">'+misAl().map(a=>`<div class="card"><h3>${esc(a.n)}</h3><div class="g">${esc(a.g)} · ${esc(a.t)}<br>${esc(a.c)}</div><span class="tag ${pagado(a)?'':'debe'}">${pagado(a)?'Diciembre pagado':'Debe diciembre · '+peso(a.m)}</span>${D.us.some(u=>u.c===a.c)?'':'<span class="g">Invitación enviada, sin contraseña aún</span>'}<div class="acts"><button data-p="${a.id}">Registrar pago</button></div></div>`).join('')+'</div>';
+$('#bN').onclick=()=>$('#dN').showModal();$('#bT').onclick=()=>$('#dT').showModal();$('#bS').onclick=salir;}
+function familia(){const mias=misAl();$('#tApp').textContent='Hola, '+yo.n;$('#wApp').textContent='Sesión: '+yo.c+' · solo ves lo de tu familia';
+$('#aApp').innerHTML='<button id="bS">Cerrar sesión</button>';
+$('#cuerpo').innerHTML=mias.length?mias.map(a=>{const p=D.pa.filter(x=>x.a===a.id),t=D.ta.filter(x=>x.g===a.g);
+return `<div class="cols" style="margin-bottom:20px"><div class="box"><h3>${esc(a.n)} · ${esc(a.g)}</h3><span class="tag ${pagado(a)?'':'debe'}" style="margin-top:8px;display:inline-block">${pagado(a)?'Diciembre pagado':'Debe diciembre · '+peso(a.m)}</span><ul class="l">${p.map(x=>`<li><span>${esc(x.c)} · ${esc(x.f)}</span><span class="n">${peso(x.m)}</span></li>`).join('')||'<li>Sin pagos registrados</li>'}</ul></div>
+<div class="box"><h3>Tareas de ${esc(a.g)}</h3><ul class="l">${t.map(x=>`<li><span>${esc(x.x)}${x.a?' · '+esc(x.a):''}</span><span class="n">${esc(x.f)}</span></li>`).join('')||'<li>Sin tareas</li>'}</ul></div></div>`}).join(''):'<p>No hay alumnas ligadas a tu correo.</p>';
+$('#bS').onclick=salir;}
+function salir(){yo=null;try{sessionStorage.removeItem(K+'u')}catch(e){}location.hash='inicio';}
+function nav(){$('#navR').innerHTML=yo?`<a class="btn" href="#app">Mi portal</a>`:`<a class="btn p" href="#entrar">Iniciar sesión</a>`;}
+function ver(){let h=(location.hash||'#inicio').slice(1);if(h==='clases'){h='inicio'}if(h==='app'&&!yo)h='entrar';if(h==='entrar'&&yo)h='app';if(!['inicio','entrar','app'].includes(h))h='inicio';
+for(const n of ['inicio','entrar','app'])$('#v-'+n).hidden=n!==h;if(h==='app')(yo.rol==='maestra'?maestra:familia)();if(h==='entrar')panel('pLogin');nav();if(location.hash==='#clases')$('#clases').scrollIntoView();}
+function panel(id){for(const p of ['pLogin','pInv','pOlv'])$('#'+p).hidden=p!==id;}
+function entrar(u){yo=u;try{sessionStorage.setItem(K+'u',u.c)}catch(e){}location.hash='app';ver();scrollTo(0,0);}
+addEventListener('hashchange',ver);
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>entrar(D.us.find(u=>u.rol===b.dataset.q)));
+$('#aInv').onclick=e=>{e.preventDefault();panel('pInv')};$('#aOlv').onclick=e=>{e.preventDefault();panel('pOlv')};
+document.querySelectorAll('.volver').forEach(a=>a.onclick=e=>{e.preventDefault();panel('pLogin')});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('#fL').onsubmit=e=>{e.preventDefault();const c=e.target.c.value.trim().toLowerCase(),p=e.target.p.value;const u=D.us.find(x=>x.c===c&&x.p===p);
+if(u){e.target.reset();$('#eL').innerHTML='';entrar(u)}else $('#eL').innerHTML='<div class="msg err">Correo o contraseña incorrectos.</div>';};
+$('#fI').onsubmit=e=>{e.preventDefault();const c=e.target.c.value.trim().toLowerCase();const a=D.al.find(x=>x.c===c);
+if(!a){$('#eI').innerHTML='<div class="msg err">Ese correo no está dado de alta. Pídele a la maestra que te registre.</div>';return}
+if(D.us.some(u=>u.c===c)){$('#eI').innerHTML='<div class="msg err">Ese correo ya tiene contraseña. Usa "Olvidé mi contraseña".</div>';return}
+const u={c,p:e.target.p.value,rol:'familia',n:a.t};D.us.push(u);save();e.target.reset();$('#eI').innerHTML='';entrar(u);};
+$('#fO').onsubmit=e=>{e.preventDefault();$('#eO').innerHTML='<div class="msg">Si el correo existe, le llega un enlace para crear una contraseña nueva. (En esta demo no se envían correos.)</div>';};
+$('#cuerpo').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;act=+b.dataset.p;const a=D.al.find(x=>x.id===act);$('#pT').textContent='Pago de '+a.n;$('#fP').m.value=a.m;$('#dP').showModal();});
+$('#fN').onsubmit=e=>{e.preventDefault();const f=e.target,c=f.c.value.trim().toLowerCase();D.al.unshift({id:Date.now(),n:f.n.value.trim(),g:f.g.value,t:f.t.value.trim(),c,m:+f.m.value});save();f.reset();$('#dN').close();maestra();
+aviso('Listo. Se le enviaría una invitación a '+c+'. Para probarlo: cierra sesión, entra a "¿Te invitaron? Crea tu contraseña" con ese correo y verás solo a esta alumna.');};
+$('#fP').onsubmit=e=>{e.preventDefault();D.pa.push({a:act,c:e.target.c.value,m:+e.target.m.value,f:hoy()});save();$('#dP').close();maestra();};
+$('#fT').onsubmit=e=>{e.preventDefault();const f=e.target;D.ta.unshift({g:f.g.value,x:f.x.value.trim(),a:f.a.files[0]?.name||'',f:hoy()});save();f.reset();$('#dT').close();aviso('Tarea publicada para el grupo '+f.g.value+'. Las mamás de ese grupo ya la ven.');};
+ver();
+}</script></body></html>

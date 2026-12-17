@@ -1,265 +1,413 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#07080f">
-    <meta name="description" content="Nestor Aguilar — Desarrollador web y consultor Odoo CRM en Guadalajara. Landing pages, sitios corporativos y sistemas ERP para negocios.">
-    <title>Nestor Aguilar | Desarrollador Web & Odoo CRM</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07080f">
+<title>Néstor Aguilar · Páginas web y herramientas a la medida · Guadalajara</title>
+<meta name="claude:search" content="Portafolio de un desarrollador web de Guadalajara con fondo oscuro de letras que caen. Muestra 17 proyectos con capturas y filtros: sitios para negocios, herramientas internas y un estadio en 3D. Incluye cómo trabaja, sobre él y contacto por WhatsApp.">
+<meta name="description" content="Néstor Aguilar, desarrollador web en Guadalajara. Páginas para negocios, herramientas internas, portales y experiencias en 3D. 17 proyectos con capturas, ligas y lo que hace cada uno.">
+<link rel="canonical" href="https://nespadron.github.io/">
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Néstor Aguilar · Páginas web y herramientas a la medida">
+<meta property="og:description" content="Sitios para negocios de Guadalajara, un estadio en 3D y sistemas que se usan todos los días. Todo con capturas y ligas.">
+<meta property="og:url" content="https://nespadron.github.io/">
+<meta property="og:image" content="https://nespadron.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
-    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="img/logo-n.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-    <link rel="stylesheet" href="styles.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=7">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Néstor Martín Aguilar Padrón",
+  "alternateName": "Néstor Aguilar",
+  "jobTitle": "Desarrollador web",
+  "url": "https://nespadron.github.io/",
+  "image": "https://nespadron.github.io/img/nestor.jpg",
+  "address": { "@type": "PostalAddress", "addressLocality": "Guadalajara", "addressRegion": "Jalisco", "addressCountry": "MX" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad de Guadalajara (CUCEI)" },
+  "sameAs": ["https://github.com/nespadron", "https://www.linkedin.com/in/nestor-martin-a-44199a117/"]
+}
+</script>
 </head>
 <body>
 
+<a class="skip" href="#trabajo">Saltar al trabajo</a>
 <div id="scroll-progress" aria-hidden="true"></div>
 <canvas id="canvas-net" aria-hidden="true"></canvas>
 <canvas id="canvas-rain" aria-hidden="true"></canvas>
 
 <header class="navbar">
-    <div class="logo">
-        <img src="img/favicon.ico" alt="Logo Nestor" class="logo-img">
-        <span class="logo-text">Nestor<span class="accent">.dev</span></span>
-    </div>
-
-    <nav>
-        <ul class="nav-links">
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#portafolio">Portafolio</a></li>
-            <li><a href="#sobre-mi">Sobre mi</a></li>
-            <li><a href="#contacto" class="nav-cta">Contacto</a></li>
-        </ul>
-    </nav>
-
-    <div class="burger" aria-label="Menu">
-        <div></div>
-        <div></div>
-        <div></div>
-    </div>
+  <a class="logo" href="#top" aria-label="Inicio">
+    <img src="img/logo-n.svg" alt="" width="26" height="26">
+    <span>Nestor<span class="accent">.dev</span></span>
+  </a>
+  <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu" class="nav-links" aria-label="Principal">
+    <a href="#como">Servicios</a>
+    <a href="#trabajo">Portafolio</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#contacto" class="nav-cta">Contacto</a>
+  </nav>
 </header>
 
-<main>
+<main id="top">
 
 <!-- ===== HERO ===== -->
 <section class="hero">
-    <div class="hero-content">
-        <div class="hero-eyebrow">Guadalajara, México</div>
-
-        <h1>
-            Desarrollo web<br>
-            y sistemas que<br>
-            <span class="h1-accent" id="typed"></span><span class="cursor"></span>
-        </h1>
-
-        <p class="hero-sub">
-            Soy Nestor, desarrollador web y consultor Odoo CRM.
-            Especialista en landing pages, sitios corporativos y sistemas ERP.
-            Transformo ideas en productos digitales que funcionan de verdad.
-        </p>
-
-        <div class="cta-group">
-            <a href="#portafolio" class="btn-primary">Ver proyectos →</a>
-            <a href="#contacto" class="btn-outline">Hablemos</a>
-        </div>
+  <div class="hero-text">
+    <h1>Desarrollo web<br>y sistemas que<br><span class="h1-accent" id="typed">funcionan.</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="hero-sub">
+      Soy Nestor, desarrollador web y consultor Odoo CRM.
+      Especialista en landing pages, sitios corporativos y sistemas ERP.
+      Transformo ideas en productos digitales que funcionan de verdad.
+    </p>
+    <div class="cta-group">
+      <a href="#trabajo" class="btn-primary">Ver proyectos →</a>
+      <a href="#contacto" class="btn-outline">Hablemos</a>
     </div>
-
-    <div class="hero-photo">
-        <img src="img/nestor.jpg" alt="Nestor Aguilar" class="hero-img">
-    </div>
+  </div>
+  <figure class="hero-photo">
+    <img src="img/nestor.jpg" alt="Néstor Aguilar" width="420" height="520">
+  </figure>
 </section>
 
-<!-- ===== STATS ===== -->
-<div class="stats">
-    <div class="stats-inner">
-        <div class="stat reveal">
-            <div class="stat-num" id="c1">0</div>
-            <div class="stat-label">Proyectos completados</div>
-        </div>
-        <div class="stat reveal" style="transition-delay:.1s">
-            <div class="stat-num" id="c2">0</div>
-            <div class="stat-label">Años árbitro FMF</div>
-        </div>
-        <div class="stat reveal" style="transition-delay:.2s">
-            <div class="stat-num" id="c3">0</div>
-            <div class="stat-label">Horas Oracle</div>
-        </div>
-        <div class="stat reveal" style="transition-delay:.3s">
-            <div class="stat-num check">✓</div>
-            <div class="stat-label">Disponible ahora</div>
-        </div>
-    </div>
-</div>
-
-<!-- ===== SERVICIOS ===== -->
-<section class="services" id="servicios">
-    <div class="section-label">Servicios</div>
-    <h2 class="reveal">Lo que construyo</h2>
-
-    <div class="cards">
-        <article class="card reveal">
-            <div class="card-icon">⚙️</div>
-            <h3>Configuración Odoo CRM</h3>
-            <p>
-                Módulos de ventas, inventario y logística para que tu equipo
-                deje de operar en Excel y WhatsApp. Incluye capacitación
-                y 30 días de soporte.
-            </p>
-        </article>
-
-        <article class="card reveal" style="transition-delay:.1s">
-            <div class="card-icon">🚀</div>
-            <h3>Landing Pages</h3>
-            <p>
-                Páginas diseñadas para convertir visitas en clientes. Optimizadas
-                para móvil, rápidas y listas en 7 días.
-            </p>
-        </article>
-
-        <article class="card reveal" style="transition-delay:.2s">
-            <div class="card-icon">🌐</div>
-            <h3>Sitios Corporativos</h3>
-            <p>
-                Sitios profesionales, rápidos y escalables que representan
-                correctamente a tu empresa o marca.
-            </p>
-        </article>
-
-        <article class="card reveal" style="transition-delay:.3s">
-            <div class="card-icon">📦</div>
-            <h3>Paquete Completo</h3>
-            <p>
-                Presencia web más sistema interno. Todo con una persona de contacto,
-                sin coordinar agencias ni equipos separados.
-            </p>
-        </article>
-    </div>
+<!-- ===== TRAYECTORIA ===== -->
+<section class="ruta" aria-label="Trayectoria">
+  <div class="ruta-linea" aria-hidden="true"><i></i></div>
+  <ol class="hitos">
+    <li class="hito" data-obra="fmf">
+      <span class="h-anio mono">2019</span>
+      <p class="h-num"><b data-cuenta="280">280</b>+</p>
+      <p class="h-que">partidos como árbitro profesional de la Federación Mexicana de Futbol</p>
+    </li>
+    <li class="hito" data-obra="oracle">
+      <span class="h-anio mono">2023</span>
+      <p class="h-num"><b data-cuenta="450">450</b>+ h</p>
+      <p class="h-que">aprendiendo a hacer páginas y sistemas, con certificado de Oracle y Alura</p>
+    </li>
+    <li class="hito" data-obra="proyectos">
+      <span class="h-anio mono">2026</span>
+      <p class="h-num"><b data-cuenta="17">17</b>+</p>
+      <p class="h-que">proyectos entregados o en línea: páginas, herramientas y 3D</p>
+    </li>
+    <li class="hito hoy" data-obra="hoy">
+      <span class="h-anio mono">hoy</span>
+      <p class="h-num">&lt; <b data-cuenta="24">24</b> h</p>
+      <p class="h-que">de que me escribes a que te contesto, con preguntas concretas</p>
+    </li>
+  </ol>
 </section>
 
-<!-- ===== PORTAFOLIO ===== -->
-<section class="portfolio" id="portafolio">
-    <div class="section-label">Portafolio</div>
-    <h2 class="reveal">Proyectos recientes</h2>
+<!-- ===== LO QUE CONSTRUYO + CÓMO TRABAJO ===== -->
+<section class="how" id="como">
+  <div class="section-head">
+    <h2 class="draw">Lo que construyo</h2>
+    <p>Cuatro cosas, hechas completas: diseño, código, publicación y que tú sepas moverle.</p>
+  </div>
+  <div class="svc">
+    <a class="svc-row" href="#trabajo" data-f="sitio" data-obra="páginas">
+      <span class="svc-n mono">01</span>
+      <span class="svc-t"><b>Páginas para negocios</b><span>Landing pages y sitios corporativos rápidos en el celular, con WhatsApp a la mano y lo que la gente busca en Google.</span></span>
+      <span class="svc-m mono">HTML · CSS · JS · WordPress<em>ver 9 →</em></span>
+    </a>
+    <a class="svc-row" href="#trabajo" data-f="sistema" data-obra="herramientas">
+      <span class="svc-n mono">02</span>
+      <span class="svc-t"><b>Herramientas internas</b><span>Cotizadores, paneles y portales que reemplazan el Excel que nadie entiende.</span></span>
+      <span class="svc-m mono">JS · Python · Supabase<em>ver 6 →</em></span>
+    </a>
+    <a class="svc-row" href="#trabajo" data-f="3d" data-obra="3d">
+      <span class="svc-n mono">03</span>
+      <span class="svc-t"><b>3D e interactivo</b><span>Para cuando el producto se entiende mejor viéndolo que leyéndolo.</span></span>
+      <span class="svc-m mono">Three.js · WebGL · Canvas<em>ver 4 →</em></span>
+    </a>
+    <a class="svc-row" href="#trabajo" data-f="sistema" data-obra="odoo">
+      <span class="svc-n mono">04</span>
+      <span class="svc-t"><b>Odoo y catálogo</b><span>Ventas, inventario y logística en Odoo; productos, importaciones, marketplaces y códigos de barras en orden.</span></span>
+      <span class="svc-m mono">Odoo · Mercado Libre · Amazon · GS1<em>ver ejemplos →</em></span>
+    </a>
+  </div>
 
-    <div class="project-grid">
-
-        <div class="project-card reveal">
-            <div class="project-bar"></div>
-            <div class="project-body">
-                <span class="project-type">Sitio Web Corporativo</span>
-                <h3>ESE Padrón</h3>
-                <p class="project-domain">esepadron.com</p>
-                <div class="tech-tags">
-                    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-                </div>
-                <a href="https://esepadron.com" target="_blank" rel="noopener" class="project-link">Ver sitio →</a>
-            </div>
-        </div>
-
-        <div class="project-card reveal" style="transition-delay:.1s">
-            <div class="project-bar" style="background:linear-gradient(90deg,#00d4ff,#00ff88)"></div>
-            <div class="project-body">
-                <span class="project-type">Sitio Web Empresa</span>
-                <h3>Plásticos San Andrés</h3>
-                <p class="project-domain">plasticossanandres.com</p>
-                <div class="tech-tags">
-                    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-                </div>
-                <a href="https://plasticossanandres.com" target="_blank" rel="noopener" class="project-link">Ver sitio →</a>
-            </div>
-        </div>
-
-        <div class="project-card reveal" style="transition-delay:.2s">
-            <div class="project-bar" style="background:linear-gradient(90deg,#00d4ff,#FF8C3A)"></div>
-            <div class="project-body">
-                <span class="project-type">Landing Page</span>
-                <h3>Bares y Restaurantes MX</h3>
-                <p class="project-domain">baresyrestaurantes.mx</p>
-                <div class="tech-tags">
-                    <span class="tag">Landing</span><span class="tag">Google Ads</span>
-                </div>
-                <a href="https://baresyrestaurantes.mx" target="_blank" rel="noopener" class="project-link">Ver sitio →</a>
-            </div>
-        </div>
-
-        <div class="project-card reveal" style="transition-delay:.3s">
-            <div class="project-bar" style="background:linear-gradient(90deg,#00d4ff,#9900ff)"></div>
-            <div class="project-body">
-                <span class="project-type">Tienda en Línea + Odoo CRM</span>
-                <h3>Office School</h3>
-                <p class="project-domain">officeschool.mx</p>
-                <div class="tech-tags">
-                    <span class="tag">Odoo</span><span class="tag">Amazon</span><span class="tag">eCommerce</span>
-                </div>
-                <a href="https://officeschool.mx" target="_blank" rel="noopener" class="project-link">Ver sitio →</a>
-            </div>
-        </div>
-
-    </div>
+  <div class="pasos-head"><h3>Cómo trabajo</h3><p class="price">Páginas para tu negocio desde <b>$2,750 MXN</b>.</p></div>
+  <ol class="pasos">
+    <li><span class="mono">01</span><b>Precio y alcance por escrito</b> antes de empezar. Sin sorpresas a la mitad.</li>
+    <li><span class="mono">02</span><b>La mitad para arrancar,</b> la mitad al entregar.</li>
+    <li><span class="mono">03</span><b>Dos rondas de cambios</b> incluidas.</li>
+    <li><span class="mono">04</span><b>Dominio y hosting a tu nombre.</b> La página es tuya, no mía.</li>
+  </ol>
 </section>
 
-<!-- ===== SOBRE MI ===== -->
+<!-- ===== TRABAJO ===== -->
+<section class="work" id="trabajo">
+  <div class="section-head">
+    <h2 class="draw">Trabajo</h2>
+    <p>Los que están en línea llevan liga. Los que son internos o de un cliente que aún no publica, llevan captura y lo que hacen.</p>
+  </div>
+
+  <div class="filters" role="tablist" aria-label="Filtrar proyectos">
+    <button class="filter is-on" data-f="sitio" role="tab" aria-selected="true">Páginas web <span>9</span></button>
+    <button class="filter" data-f="sistema" role="tab" aria-selected="false">Herramientas y sistemas <span>6</span></button>
+    <button class="filter" data-f="3d" role="tab" aria-selected="false">3D e interactivo <span>4</span></button>
+    <button class="filter" data-f="todo" role="tab" aria-selected="false">Todos <span>17</span></button>
+  </div>
+
+  <div class="grid">
+
+    <article class="p" data-cat="sitio" data-tag="tienda · woocommerce">
+      <div class="p-img"><img src="img/proyectos/bares.jpg" alt="Portada de baresyrestaurantes.mx" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">En línea</span>
+        <h3>Bares y Restaurantes MX</h3>
+        <p>Tienda de mobiliario para restaurantes en WordPress. Hice la sección de eventos y la calculadora de espacio con código propio dentro del tema.</p>
+        <p class="tags mono">WordPress · WooCommerce · JS</p>
+        <a class="p-link" href="https://baresyrestaurantes.mx" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p" data-cat="sitio" data-tag="sitio corporativo · gsap">
+      <div class="p-img"><img src="img/proyectos/ese.jpg" alt="Portada de esepadron.com" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">En línea</span>
+        <h3>ESE Padrón</h3>
+        <p>Servicios eléctricos industriales en baja y media tensión. Sitio de tres páginas con galería de proyectos y un rayo que crepita en canvas.</p>
+        <p class="tags mono">HTML · CSS · JS · GSAP</p>
+        <a class="p-link" href="https://esepadron.com" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p" data-cat="sitio" data-tag="liga de futbol · tabla automática">
+      <div class="p-img"><img src="img/proyectos/liga.jpg" alt="Portada de la Liga de los Jueves con escudo, líder y tabla general" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">En línea</span>
+        <h3>Liga de los Jueves</h3>
+        <p>Liga amateur de fútbol. Se captura cada jornada en un solo archivo y la página saca sola la tabla, el goleo, las tarjetas por equipo y quién está castigado la siguiente fecha.</p>
+        <p class="tags mono">HTML · CSS · JS sin librerías</p>
+        <a class="p-link" href="https://ligadelosjueves.github.io/" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p" data-cat="sitio" data-tag="transporte ejecutivo">
+      <div class="p-img"><img src="img/proyectos/rutajg.jpg" alt="Portada de Ruta JG con una camioneta ejecutiva" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">En línea</span>
+        <h3>Ruta JG</h3>
+        <p>Transporte con chofer en Guadalajara: aeropuerto, hoteles y tours a Tequila. Tres niveles de vehículo, servicio por hora y reservas directo a WhatsApp.</p>
+        <p class="tags mono">HTML · CSS · JS</p>
+        <a class="p-link" href="https://nespadron.github.io/JGTransporte/" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p" data-cat="sitio" data-tag="fisioterapia · citas por whatsapp">
+      <div class="p-img"><img src="img/proyectos/fisio.jpg" alt="Portada del sitio de Fisio Valee" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">En línea</span>
+        <h3>Fisio Valee</h3>
+        <p>Fisioterapeuta a domicilio en Guadalajara. Una página, citas por WhatsApp y la foto como protagonista.</p>
+        <p class="tags mono">HTML · CSS · JS</p>
+        <a class="p-link" href="https://nespadron.github.io/fisiovale/" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p" data-cat="sitio" data-tag="portafolio personal">
+      <div class="p-img"><img src="img/proyectos/areli.jpg" alt="Portada del portafolio de Areli Tejeda" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">En línea</span>
+        <h3>Areli Tejeda</h3>
+        <p>Portafolio de una ingeniera biomédica. El hero es un monitor de signos vitales y la línea del pulso corre con el scroll.</p>
+        <p class="tags mono">HTML · CSS · JS</p>
+        <a class="p-link" href="https://nespadron.github.io/areli-tejeda/" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p" data-cat="sitio" data-tag="libro en 3d">
+      <div class="p-img"><img src="img/proyectos/bigboss.jpg" alt="Portada del sitio de la novela BIG BOSS" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip demo">Versión 1</span>
+        <h3>BIG BOSS · una novela</h3>
+        <p>Presentación de un libro de 115 capítulos: un libro en 3D que se abre, lector por páginas que se desliza y nieve de fondo. Sin librerías.</p>
+        <p class="tags mono">HTML · CSS 3D · JS</p>
+        <a class="p-link" href="https://claude.ai/artifact/CZ6u6bCuZzUdimDEFiSdKG" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p" data-cat="sitio sistema" data-tag="odoo · marketplaces">
+      <div class="p-img"><img src="img/proyectos/officeschool.jpg" alt="Portada de officeschool.mx" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">En línea</span>
+        <h3>Office School · catálogo</h3>
+        <p>Fábrica de mobiliario escolar. Llevé el catálogo entre Odoo, Mercado Libre y Amazon, los 279 códigos de barras GS1 y el ajuste para que los buscadores con IA la encuentren.</p>
+        <p class="tags mono">Odoo · Mercado Libre · Amazon · GS1</p>
+        <a class="p-link" href="https://officeschool.mx" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p hide" data-cat="sistema" data-tag="muestras por giro">
+      <div class="p-img"><img src="img/proyectos/prospeccion.jpg" alt="Portada de página armada para un consultorio de ejemplo, vista en un celular" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip run">En uso</span>
+        <h3>Muestras por giro</h3>
+        <p>Le digo el giro del negocio (dentista, taller, cafetería…) y arma la portada de su página con textos y colores pensados para ese giro. Así cada negocio ve cómo quedaría su página antes de decidir. Ya conoce 61 tipos de negocio y lleva 864 portadas armadas.</p>
+        <p class="tags mono">Python · Node · Playwright</p>
+        <a class="p-link" href="muestras/" target="_blank" rel="noopener">Probar el demo →</a>
+        <span class="p-note">Escoges el giro y la arma en vivo · negocios de ejemplo</span>
+      </div>
+    </article>
+
+    <article class="p hide" data-cat="sistema" data-tag="tiempo real">
+      <div class="p-img"><img src="img/proyectos/hojadevida.jpg" alt="Demo de la Hoja de vida: la pista del día, sesiones de hoy y pendientes para palomear" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip demo">Demo</span>
+        <h3>Hoja de vida</h3>
+        <p>Es mi agenda, pero de carreras: cada día es una vuelta a la pista. Anoto lo que tengo que hacer, lo palomeo cuando lo termino y me dice cuánto dinero me queda y qué me toca pagar. Lo cambio en el celular y en la compu ya aparece.</p>
+        <p class="tags mono">JavaScript · base de datos en tiempo real</p>
+        <a class="p-link" href="hojadevida/" target="_blank" rel="noopener">Probar el demo →</a>
+      </div>
+    </article>
+
+    <article class="p hide" data-cat="sistema" data-tag="supabase">
+      <div class="p-img"><img src="img/proyectos/portal.jpg" alt="Panel de la maestra con alumnas de ejemplo y estado de pagos" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">Demo en línea</span>
+        <h3>Portal de alumnas</h3>
+        <p>Para una academia de ballet: altas, pagos del mes, tareas por grupo, y cada familia entra y ve solo lo de su hija.</p>
+        <p class="tags mono">JavaScript · Supabase (auth + RLS)</p>
+        <span class="p-note">Academia, alumnas y montos de ejemplo</span>
+        <a class="p-link" href="portal/" target="_blank" rel="noopener">Probar el demo →</a>
+      </div>
+    </article>
+
+    <article class="p hide" data-cat="sistema" data-tag="excel → web">
+      <div class="p-img"><img src="img/proyectos/fletes.jpg" alt="Demo del cotizador de fletes: productos, bultos, peso, en qué vehículo cabe y cuánto cuesta" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip demo">Demo</span>
+        <h3>Cotizador de fletes</h3>
+        <p>Escoges los productos y el destino, y te dice cuántos bultos son, en qué vehículo caben, cuánto cuesta mandarlo y te deja el mensaje para el cliente listo.</p>
+        <p class="tags mono">JavaScript · SheetJS</p>
+        <a class="p-link" href="fletes/" target="_blank" rel="noopener">Probar el demo →</a>
+      </div>
+    </article>
+
+    <article class="p hide" data-cat="sistema" data-tag="python → presentación">
+      <div class="p-img"><img src="img/proyectos/planeacion.jpg" alt="Portada de la presentación de la final Cruz Azul contra Chivas, 3 a 3 global" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip demo">Demo</span>
+        <h3>Planeación de partidos</h3>
+        <p>Le das un partido y arma sola su presentación completa: cómo llegaron, cada gol, los números y los penales. Pruébala con la final del Apertura 2026.</p>
+        <p class="tags mono">Python · HTML → PDF</p>
+        <a class="p-link" href="planeacion/" target="_blank" rel="noopener">Probar el demo →</a>
+      </div>
+    </article>
+
+    <article class="p hide" data-cat="3d" data-tag="three.js">
+      <div class="p-img"><img src="img/proyectos/mirador.jpg" alt="Estadio Jalisco en 3D con gradas, butacas y cancha" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">Demo en línea</span>
+        <h3>Mirador · Estadio Jalisco en 3D</h3>
+        <p>42,608 lugares y 648 palcos, cada uno con su nombre. Escoges tu asiento y ves la cancha desde ahí antes de pagar.</p>
+        <p class="tags mono">Three.js · WebGL · JavaScript</p>
+        <a class="p-link" href="mirador/" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+
+    <article class="p" data-cat="sitio 3d" data-tag="láser + canvas">
+      <div class="p-img"><img src="img/proyectos/disquito.jpg" alt="Página de Disquito: el nombre DISQUITO encendido como marquesina junto a la foto de un mini CD llavero" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">Demo en línea</span>
+        <h3>Disquito · llaveros musicales</h3>
+        <p>Tienda de una marca de llaveros con show de concierto: el disco arranca y dispara los láseres, la marca se enciende como marquesina y un disco gira con el scroll. Trae un armador con tu foto y un cotizador de eventos.</p>
+        <p class="tags mono">Canvas · JavaScript · sin librerías</p>
+        <a class="p-link" href="https://disquito.github.io/" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p hide" data-cat="3d" data-tag="three.js + svg">
+      <div class="p-img"><img src="img/proyectos/cuarto.jpg" alt="Maqueta 3D de un cuarto junto a su plano con los muebles y los caminos libres" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip live">Demo en línea</span>
+        <h3>Planificador de cuarto en 3D</h3>
+        <p>Un cuarto real a escala: arrastras los muebles en el plano y la maqueta se mueve igual. Avisa si algo choca con una puerta o si queda sin paso de 60 cm.</p>
+        <p class="tags mono">Three.js · SVG · JavaScript</p>
+        <a class="p-link" href="cuarto/" target="_blank" rel="noopener">Ir al sitio →</a>
+      </div>
+    </article>
+
+    <article class="p hide" data-cat="3d" data-tag="svg + scroll">
+      <div class="p-img"><img src="img/proyectos/ramito.jpg" alt="Portada de un estudio de uñas con dos manos sobre la mesa" loading="lazy" width="1200" height="750"></div>
+      <div class="p-body">
+        <span class="chip demo">Propuesta</span>
+        <h3>Estudio de uñas</h3>
+        <p>La portada es la mesa de trabajo: dos manos se acomodan con el scroll y cada una de las 10 uñas es un botón del menú.</p>
+        <p class="tags mono">SVG · JavaScript · Schema local</p>
+        <span class="p-note">Por publicar</span>
+      </div>
+    </article>
+
+    <article class="p p-next" data-cat="todo">
+      <div class="p-body">
+        <h3>El que sigue puede ser el tuyo.</h3>
+        <p>Cuéntame qué hace tu negocio y qué te quita tiempo. En una llamada de 20 minutos te digo si lo resuelve una página, una herramienta o las dos, y cuánto cuesta.</p>
+        <a class="btn-primary" href="https://wa.me/523312924866?text=Hola%20N%C3%A9stor%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20platicarte%20un%20proyecto" target="_blank" rel="noopener">Platicarlo por WhatsApp</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ===== SOBRE MÍ ===== -->
 <section class="about" id="sobre-mi">
-    <div class="section-label">Sobre mí</div>
-    <div class="about-grid reveal">
-        <div class="about-text">
-            <h2>Ingeniero. Árbitro. Developer.</h2>
-            <p>
-                Ingeniero en Comunicaciones y Electrónica egresado de CUCEI,
-                Universidad de Guadalajara. Cuento con certificación
-                Oracle + Alura LATAM en desarrollo front-end (326 horas).
-            </p>
-            <p>
-                Fuera del código, soy árbitro asistente profesional certificado
-                por la FMF desde 2019. Siete años tomando decisiones bajo presión.
-                Eso se nota en cómo trabajo.
-            </p>
-            <p>Inglés fluido. Guadalajara, Jalisco.</p>
-        </div>
-
-        <div class="cert-card">
-            <img src="img/certificado.jpg" alt="Certificado Oracle + Alura LATAM — Nestor Aguilar" class="cert-img">
-            <p class="cert-detail">326 horas · 6 formaciones · Oct 2023</p>
-        </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="draw">Sobre mí</h2>
+      <p>Estudié Comunicaciones y Electrónica en el CUCEI y tengo la formación de front-end de Oracle + Alura (326 horas). Aprendo haciendo: casi todo lo que ves arriba empezó como un problema mío o de alguien cerca.</p>
+      <p>También soy árbitro asistente de la Federación Mexicana de Futbol desde 2019, con más de 280 partidos. Ahí aprendí a decidir rápido, a llegar con todo resuelto y a explicar en pocas palabras. Lo mismo hago con un proyecto.</p>
+      <p>Hablo inglés.</p>
     </div>
+    <figure class="cert">
+      <img src="img/certificado.jpg" alt="Certificado Oracle Next Education + Alura LATAM de Néstor Aguilar" loading="lazy" width="531" height="422">
+      <figcaption class="mono">Oracle + Alura · 326 h · oct 2023</figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- ===== CONTACTO ===== -->
 <section class="contact" id="contacto">
-    <div class="section-label">Contacto</div>
-    <h2 class="reveal">Hablemos de tu proyecto</h2>
-    <p class="reveal">Cuéntame qué necesitas. Respondo en menos de 24 horas.</p>
-
-    <div class="contact-links reveal">
-        <a href="https://wa.me/523312924866?text=Hola%20Nestor%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20platicarte%20de%20un%20proyecto"
-           target="_blank" rel="noopener" class="btn-primary">
-            WhatsApp →
-        </a>
-        <a href="mailto:nesbcaguilar@gmail.com" class="btn-outline">
-            Enviar correo
-        </a>
-    </div>
-
-    <p class="social-links reveal">
-        <a href="https://www.linkedin.com/in/nestor-martin-a-44199a117/" target="_blank" rel="noopener">LinkedIn</a>
-        &nbsp;·&nbsp;
-        <a href="https://github.com/nespadron" target="_blank" rel="noopener">GitHub</a>
-    </p>
+  <h2 class="draw">¿Tienes algo en mente?</h2>
+  <p>Cuéntame qué necesitas por WhatsApp o por correo. Te contesto el mismo día con preguntas concretas, no con un formulario.</p>
+  <div class="cta-group">
+    <a href="https://wa.me/523312924866?text=Hola%20N%C3%A9stor%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20platicarte%20un%20proyecto" target="_blank" rel="noopener" class="btn-primary">WhatsApp · 33 1292 4866</a>
+    <a href="mailto:nesbcaguilar@gmail.com?subject=Proyecto%20web" class="btn-outline">nesbcaguilar@gmail.com</a>
+  </div>
+  <p class="social mono">
+    <a href="https://github.com/nespadron" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/nestor-martin-a-44199a117/" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
 </section>
 
 </main>
 
 <footer>
-    <p>© 2026 Nestor Aguilar · Guadalajara, México</p>
+  <img src="img/logo-n.svg" alt="" width="18" height="18">
+  <p>Néstor Aguilar · Guadalajara · 2026</p>
+  <p class="mono dim">Hecha a mano: HTML, CSS y JS, sin plantilla.</p>
 </footer>
 
-<script src="libs/gsap.min.js"></script>
-<script src="libs/ScrollTrigger.min.js"></script>
-<script src="libs/lenis.min.js"></script>
-<script src="script.js?v=2"></script>
+<script src="libs/lenis.min.js" defer></script>
+<script src="script.js?v=8" defer></script>
+<script src="agentes.js?v=4" defer></script>
 </body>
 </html>

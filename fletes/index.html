@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotizador de fletes · demo · Néstor Aguilar</title>
+<meta name="description" content="Escoges los productos y el destino, y te dice cuántos bultos son, cuánto pesan, en qué vehículo caben y cuánto cuesta mandarlo. Demo con datos de ejemplo.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#f1eee8; --card:#fffefc; --card2:#f7f3ec; --ink:#171310; --ink2:#4d443c; --mute:#7e7469; --rule:rgba(23,19,16,.13); --brand:#c8281c; --mark:#f5b301; --mark-soft:rgba(245,179,1,.2); --ok:#1f8a4c; --steel:#1e1915; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Archivo, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+.mono { font-family:'IBM Plex Mono', monospace; }
+button, input, select { font:inherit; color:inherit; }
+.aviso { background:var(--mark); text-align:center; font:600 13px Archivo; padding:8px 12px; }
+.aviso a { color:inherit; }
+.shell { width:min(1180px, 94vw); margin:0 auto; padding:20px 0 60px; }
+.mast { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; background:var(--steel); color:#f1eee8; border-radius:6px; position:relative; overflow:hidden; margin-bottom:22px; flex-wrap:wrap; }
+.mast::after { content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:repeating-linear-gradient(90deg, var(--mark) 0 18px, var(--steel) 18px 36px); }
+.mast a { display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; }
+.mast img { padding:4px; background:#000; border-radius:4px; box-sizing:content-box; }
+.mast b { font:800 18px Archivo; }
+.mast span { display:block; font:12px 'IBM Plex Mono'; color:#a69a8d; }
+.mast .tag { font:600 11px 'IBM Plex Mono'; letter-spacing:.12em; color:var(--mark); border:1px solid rgba(245,179,1,.5); padding:4px 9px; border-radius:4px; }
+.cols { display:grid; grid-template-columns:1fr 1.1fr; gap:20px; align-items:start; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:20px; box-shadow:0 1px 1px rgba(23,19,16,.04), 0 8px 24px rgba(23,19,16,.06); }
+.card + .card { margin-top:20px; }
+.eye { font:600 11px 'IBM Plex Mono'; letter-spacing:.12em; color:var(--mute); text-transform:uppercase; margin:0 0 12px; display:flex; justify-content:space-between; gap:10px; }
+h2 { font:800 20px Archivo; margin:0 0 14px; }
+.prod { display:grid; grid-template-columns:1fr auto auto; gap:8px; align-items:center; padding:10px 0; border-bottom:1px dashed var(--rule); }
+.prod:last-of-type { border-bottom:0; }
+.prod select, .dest select, .np input { width:100%; border:1px solid var(--rule); background:var(--card2); border-radius:6px; padding:10px; }
+.qty { display:flex; align-items:center; border:1px solid var(--rule); border-radius:6px; overflow:hidden; background:var(--card2); }
+.qty button { border:0; background:transparent; width:34px; height:40px; cursor:pointer; font-weight:700; }
+.qty input { width:52px; border:0; background:transparent; text-align:center; font:600 15px 'IBM Plex Mono'; -moz-appearance:textfield; }
+.qty input::-webkit-inner-spin-button { -webkit-appearance:none; }
+.x { border:0; background:transparent; cursor:pointer; color:var(--mute); font-size:18px; width:30px; }
+.cap { grid-column:1 / -1; font:12px 'IBM Plex Mono'; color:var(--mute); margin-top:-2px; }
+.add { margin-top:12px; border:1px dashed var(--rule); background:transparent; width:100%; padding:10px; border-radius:6px; cursor:pointer; font-weight:600; color:var(--ink2); }
+.add:hover { border-color:var(--brand); color:var(--brand); }
+.dest { margin-top:6px; }
+.dest small { display:block; margin-top:6px; color:var(--mute); font-size:13px; }
+details.np { margin-top:16px; }
+details.np summary { cursor:pointer; font-weight:600; color:var(--ink2); }
+.np form { display:grid; grid-template-columns:2fr repeat(4, 1fr); gap:8px; margin-top:10px; }
+.np form button { grid-column:1 / -1; }
+.np p { margin:8px 0 0; color:var(--mute); font-size:13px; }
+.btn { border:0; cursor:pointer; background:var(--brand); color:#fff; font:700 14px Archivo; padding:11px 16px; border-radius:6px; }
+.btn.alt { background:var(--steel); }
+
+.nums { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+.num { background:var(--card2); border-radius:6px; padding:12px; }
+.num b { display:block; font:700 22px 'IBM Plex Mono'; }
+.num span { font-size:12px; color:var(--mute); }
+.veh { display:grid; gap:10px; margin-top:16px; }
+.v { display:grid; grid-template-columns:150px 1fr 64px; gap:12px; align-items:center; font-size:14px; }
+.v .bar { height:12px; background:var(--card2); border-radius:6px; overflow:hidden; border:1px solid var(--rule); }
+.v .bar i { display:block; height:100%; background:var(--ok); transition:width .4s; }
+.v.no .bar i { background:var(--brand); }
+.v em { font:600 12px 'IBM Plex Mono'; font-style:normal; text-align:right; }
+.v.no em { color:var(--brand); }
+.fit { margin-top:14px; padding:12px 14px; border-radius:6px; background:var(--mark-soft); border-left:4px solid var(--mark); font-weight:600; }
+.ops { display:grid; gap:8px; }
+.op { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:12px 14px; border:1px solid var(--rule); border-radius:6px; }
+.op.best { border-color:var(--ok); box-shadow:0 0 0 1px var(--ok) inset; }
+.op b { font-weight:700; }
+.op .p { font:700 18px 'IBM Plex Mono'; text-align:right; }
+.op small { grid-column:1 / -1; color:var(--mute); font-size:12px; }
+.op .chip { display:inline-block; margin-left:8px; font:600 10px 'IBM Plex Mono'; letter-spacing:.08em; color:#fff; background:var(--ok); padding:2px 6px; border-radius:3px; vertical-align:middle; }
+.msg { width:100%; min-height:120px; border:1px solid var(--rule); background:var(--card2); border-radius:6px; padding:12px; font:14px/1.5 Archivo; resize:vertical; }
+.row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.row span { color:var(--mute); font-size:13px; }
+.vacio { color:var(--mute); }
+.pie { margin-top:26px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; color:var(--mute); font-size:13px; }
+.pie a { text-decoration:none; }
+@media (max-width: 880px) { .cols { grid-template-columns:1fr; } .nums { grid-template-columns:repeat(2, 1fr); } .v { grid-template-columns:110px 1fr 54px; } .np form { grid-template-columns:1fr 1fr; } .np form input:first-child { grid-column:1 / -1; } }
+</style>
+</head>
+<body>
+<div class="aviso">Demo con productos, medidas y tarifas de ejemplo. No guarda nada. <a href="../#trabajo">← Volver al portafolio</a></div>
+<div class="shell">
+  <div class="mast">
+    <a href="../" aria-label="Volver a Nestor.dev"><img src="../img/logo-n.svg" alt="" width="22" height="22"><div><b>Cotizador de fletes</b><span>cuánto ocupa, en qué cabe y cuánto cuesta</span></div></a>
+    <span class="tag">DEMO</span>
+  </div>
+
+  <div class="cols">
+    <div>
+      <div class="card">
+        <p class="eye"><span>1 · ¿Qué se manda?</span><span id="nprod"></span></p>
+        <div id="prods"></div>
+        <button class="add" id="add" type="button">+ Agregar otro producto</button>
+        <details class="np">
+          <summary>¿Llegó un producto nuevo? Dalo de alta aquí</summary>
+          <form id="npform">
+            <input id="np_n" placeholder="Nombre" required maxlength="40" aria-label="Nombre">
+            <input id="np_l" type="number" min="1" placeholder="Largo cm" required aria-label="Largo en centímetros">
+            <input id="np_a" type="number" min="1" placeholder="Ancho cm" required aria-label="Ancho en centímetros">
+            <input id="np_h" type="number" min="1" placeholder="Alto cm" required aria-label="Alto en centímetros">
+            <input id="np_p" type="number" min="0.1" step="0.1" placeholder="Peso kg" required aria-label="Peso en kilos">
+            <button class="btn alt">Agregar a la lista</button>
+          </form>
+          <p>En la herramienta real esto viene del Excel de medidas: se sube el archivo y la lista se actualiza sola, sin tocar el código.</p>
+        </details>
+      </div>
+      <div class="card dest">
+        <p class="eye"><span>2 · ¿A dónde?</span></p>
+        <select id="dest" aria-label="Destino"></select>
+        <small id="dest-info"></small>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <p class="eye"><span>3 · Lo que ocupa</span></p>
+        <div class="nums">
+          <div class="num"><b id="r-bultos">0</b><span>bultos</span></div>
+          <div class="num"><b id="r-peso">0 kg</b><span>peso real</span></div>
+          <div class="num"><b id="r-m3">0 m³</b><span>volumen</span></div>
+          <div class="num"><b id="r-vol">0 kg</b><span>peso volumétrico</span></div>
+        </div>
+        <div class="veh" id="veh"></div>
+        <div class="fit" id="fit"></div>
+      </div>
+      <div class="card">
+        <p class="eye"><span>4 · Cuánto cuesta mandarlo</span><span>la más barata, en verde</span></p>
+        <div class="ops" id="ops"></div>
+      </div>
+      <div class="card">
+        <p class="eye"><span>5 · El mensaje para el cliente</span></p>
+        <textarea class="msg" id="msg" aria-label="Mensaje listo para mandar"></textarea>
+        <div class="row"><span>Se escribe solo; lo puedes corregir antes de copiarlo.</span><button class="btn" id="copiar" type="button">Copiar mensaje</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pie">
+    <span>Hecho por Néstor Aguilar para una fábrica de muebles: antes se calculaba a mano con una tabla de Excel.</span>
+    <a class="btn" href="https://wa.me/523312924866?text=Hola%20N%C3%A9stor%2C%20vi%20el%20cotizador%20de%20fletes%20y%20quiero%20una%20herramienta%20as%C3%AD" target="_blank" rel="noopener">Quiero una para mi negocio</a>
+  </div>
+</div>
+
+<script>
+/* ===== datos de ejemplo: medidas de cada producto ya empacado ===== */
+const PRODUCTOS = [
+  { n: 'Silla de oficina en caja', L: 65, A: 60, H: 55, kg: 12, estiba: 1 },
+  { n: 'Silla escolar', L: 45, A: 50, H: 80, kg: 5.5, estiba: 6, sube: 9 },
+  { n: 'Mesa de comedor 1.20 m', L: 125, A: 85, H: 12, kg: 24, estiba: 1 },
+  { n: 'Pupitre individual', L: 65, A: 50, H: 75, kg: 9, estiba: 2, sube: 30 },
+  { n: 'Escritorio 1.40 m', L: 145, A: 70, H: 14, kg: 32, estiba: 1 },
+  { n: 'Banco alto (par)', L: 45, A: 45, H: 78, kg: 8, estiba: 1 },
+  { n: 'Librero de 5 repisas', L: 182, A: 42, H: 10, kg: 28, estiba: 1 }
+];
+const DESTINOS = [
+  { c: 'Guadalajara (zona metropolitana)', km: 0, riesgo: 1 }, { c: 'Tepatitlán, Jalisco', km: 80, riesgo: 1 },
+  { c: 'Aguascalientes', km: 225, riesgo: 1 }, { c: 'León, Guanajuato', km: 220, riesgo: 1.1 },
+  { c: 'Colima', km: 200, riesgo: 1.1 }, { c: 'Puerto Vallarta', km: 330, riesgo: 1.2 },
+  { c: 'Querétaro', km: 345, riesgo: 1.1 }, { c: 'Ciudad de México', km: 540, riesgo: 1.2 }
+];
+const VEHICULOS = [
+  { n: 'Camioneta chica', kg: 700, m3: 3.2, largo: 190, tarifa: 9, local: 650 },
+  { n: 'Camioneta 3.5 t', kg: 3500, m3: 16, largo: 440, tarifa: 15, local: 1400 },
+  { n: 'Camión rabón', kg: 7000, m3: 34, largo: 620, tarifa: 22, local: 2600 }
+];
+const PAQ = { base: 180, kg: 11, maxPieza: 70, maxLargo: 180 };
+
+const $ = id => document.getElementById(id);
+const pesos = n => '$' + Math.round(n).toLocaleString('es-MX');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* cuántos bultos salen: si se estiban, cada grupo crece "sube" cm por pieza */
+function bultos(p, q) {
+  const e = Math.max(1, p.estiba || 1), llenos = Math.floor(q / e), resto = q % e;
+  const alto = n => p.H + (n - 1) * (p.sube || 0);
+  const cm3 = n => p.L * p.A * alto(n);
+  return { piezas: llenos + (resto ? 1 : 0), cm3: llenos * cm3(e) + (resto ? cm3(resto) : 0), mayor: Math.max(p.L, p.A, alto(Math.min(q, e))) };
+}
+
+function opciones(sel) { return PRODUCTOS.map((p, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(p.n)}</option>`).join(''); }
+function fila(sel = 0, q = 1) {
+  const d = document.createElement('div'); d.className = 'prod';
+  d.innerHTML = `<select aria-label="Producto">${opciones(sel)}</select>
+    <div class="qty"><button type="button" data-d="-1" aria-label="Menos">−</button><input type="number" min="1" value="${q}" aria-label="Cantidad"><button type="button" data-d="1" aria-label="Más">+</button></div>
+    <button class="x" type="button" aria-label="Quitar">×</button><div class="cap"></div>`;
+  const s = d.querySelector('select'), inp = d.querySelector('input');
+  const cap = () => { const p = PRODUCTOS[s.value]; d.querySelector('.cap').textContent = `${p.L}×${p.A}×${p.H} cm · ${p.kg} kg${p.estiba > 1 ? ` · se estiban de ${p.estiba} en ${p.estiba}` : ''}`; };
+  s.onchange = () => { cap(); calc(); };
+  inp.oninput = calc;
+  d.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { inp.value = Math.max(1, (+inp.value || 1) + +b.dataset.d); calc(); });
+  d.querySelector('.x').onclick = () => { if ($('prods').children.length > 1) { d.remove(); calc(); } };
+  $('prods').appendChild(d); cap(); return d;
+}
+
+function calc() {
+  let piezas = 0, cm3 = 0, kg = 0, mayor = 0, items = [], q = 0;
+  [...$('prods').children].forEach(r => {
+    const p = PRODUCTOS[r.querySelector('select').value], n = Math.max(0, Math.round(+r.querySelector('input').value || 0));
+    if (!n) return; const b = bultos(p, n);
+    piezas += b.piezas; cm3 += b.cm3; kg += p.kg * n; mayor = Math.max(mayor, b.mayor); q += n; items.push(`${p.n.toLowerCase()} (${n})`);
+  });
+  const m3 = cm3 / 1e6, vol = cm3 / 5000, cobra = Math.max(kg, vol);
+  $('nprod').textContent = `${q} piezas`;
+  $('r-bultos').textContent = piezas; $('r-peso').textContent = kg.toFixed(1) + ' kg';
+  $('r-m3').textContent = m3.toFixed(2) + ' m³'; $('r-vol').textContent = Math.round(vol) + ' kg';
+
+  const cabe = v => kg <= v.kg && m3 <= v.m3 * .85 && mayor <= v.largo;
+  $('veh').innerHTML = VEHICULOS.map(v => { const uso = Math.max(kg / v.kg, m3 / (v.m3 * .85)), ok = cabe(v);
+    return `<div class="v ${ok ? '' : 'no'}"><span>${v.n}</span><div class="bar"><i style="width:${Math.min(100, uso * 100)}%"></i></div><em>${ok ? Math.round(uso * 100) + '%' : 'no cabe'}</em></div>`; }).join('');
+  const veh = VEHICULOS.find(cabe);
+  $('fit').textContent = veh ? `Cabe en: ${veh.n} (usa el ${Math.round(Math.max(kg / veh.kg, m3 / (veh.m3 * .85)) * 100)} % del espacio que sí se aprovecha).` : 'No cabe en un solo viaje: se parte en dos o se manda en tráiler.';
+
+  const D = DESTINOS[$('dest').value];
+  $('dest-info').textContent = D.km ? `${D.km} km desde Guadalajara · factor de riesgo de la ruta ${D.riesgo}` : 'Entrega local, sin casetas';
+  const ops = [];
+  if (veh) ops.push({ n: `${veh.n}, viaje directo`, p: D.km ? veh.tarifa * D.km * 2 * D.riesgo : veh.local, d: D.km ? `tarifa × ${D.km} km × 2 (ida y vuelta) × riesgo ${D.riesgo}` : 'tarifa fija dentro de la ciudad' });
+  const piezaMax = Math.max(...[...$('prods').children].map(r => PRODUCTOS[r.querySelector('select').value].kg * Math.min(+r.querySelector('input').value || 1, PRODUCTOS[r.querySelector('select').value].estiba)));
+  if (piezaMax <= PAQ.maxPieza && mayor <= PAQ.maxLargo && D.km) ops.push({ n: 'Paquetería', p: PAQ.base + cobra * PAQ.kg * D.riesgo, d: `cobra por el mayor entre peso real y volumétrico: ${Math.round(cobra)} kg` });
+  else if (D.km) ops.push({ n: 'Paquetería', p: null, d: piezaMax > PAQ.maxPieza ? `no la aceptan: un bulto pesa más de ${PAQ.maxPieza} kg` : `no la aceptan: un bulto mide más de ${PAQ.maxLargo} cm` });
+  if (D.km && veh) ops.push({ n: 'Consolidado (comparte camión)', p: Math.max(900, m3 * 2600 * D.riesgo), d: 'más barato en volumen chico, pero tarda 3 a 5 días' });
+  const val = ops.filter(o => o.p); const min = Math.min(...val.map(o => o.p));
+  $('ops').innerHTML = ops.map(o => `<div class="op ${o.p === min ? 'best' : ''}"><b>${esc(o.n)}${o.p === min ? '<span class="chip">LA MÁS BARATA</span>' : ''}</b><span class="p">${o.p ? pesos(o.p) : '—'}</span><small>${esc(o.d)}</small></div>`).join('') || '<p class="vacio">Agrega productos para cotizar.</p>';
+
+  const mejor = val.find(o => o.p === min);
+  $('msg').value = mejor ? `Hola, buen día. Para mandarle ${items.join(', ')} a ${D.c.split(' (')[0]} son ${piezas} bultos, ${kg.toFixed(0)} kg en total y ${m3.toFixed(2)} m³. La opción más conveniente es ${mejor.n.toLowerCase()} por ${pesos(mejor.p)}${val.length > 1 ? `; también lo podemos mandar por ${val.filter(o => o !== mejor).map(o => `${o.n.toLowerCase()} en ${pesos(o.p)}`).join(' o ')}` : ''}. Quedo atento para agendar la salida.` : '';
+}
+
+$('dest').innerHTML = DESTINOS.map((d, i) => `<option value="${i}" ${i === 2 ? 'selected' : ''}>${esc(d.c)}</option>`).join('');
+$('dest').onchange = calc;
+$('add').onclick = () => { fila(1, 6); calc(); };
+$('npform').onsubmit = e => { e.preventDefault();
+  PRODUCTOS.push({ n: $('np_n').value.trim(), L: +$('np_l').value, A: +$('np_a').value, H: +$('np_h').value, kg: +$('np_p').value, estiba: 1 });
+  [...$('prods').children].forEach(r => { const s = r.querySelector('select'), v = +s.value; s.innerHTML = opciones(v); });
+  fila(PRODUCTOS.length - 1, 1); e.target.reset(); calc(); };
+$('copiar').onclick = async () => { const b = $('copiar');
+  try { await navigator.clipboard.writeText($('msg').value); b.textContent = '¡Copiado!'; } catch { $('msg').select(); b.textContent = 'Selecciónalo y cópialo'; }
+  setTimeout(() => b.textContent = 'Copiar mensaje', 1800); };
+fila(0, 4); fila(2, 2); calc();
+</script>
+</body>
+</html>
