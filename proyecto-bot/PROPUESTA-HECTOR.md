@@ -117,5 +117,5 @@ sin complicaciones, y funcionando desde el primer día.
 
 **Nestor Aguilar**
 Desarrollador Web & Consultor Odoo
-WhatsApp: [33 1292 4866](https://wa.me/523312924866)
+[Escríbeme por WhatsApp](https://wa.me/523312924866)
 nespadron.github.io
