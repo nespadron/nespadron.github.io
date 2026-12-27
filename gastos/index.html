@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos por WhatsApp · demo · Néstor Aguilar</title>
+<meta name="description" content="Tu equipo escribe el gasto en WhatsApp y al cierre llega el corte del día, ya sumado. Pruébalo con datos de ejemplo.">
+<link rel="canonical" href="https://nespadron.github.io/gastos/">
+<meta property="og:title" content="Gastos por WhatsApp · demo">
+<meta property="og:description" content="Escribes “$200 papelería” y el corte del día se arma solo.">
+<meta property="og:image" content="https://nespadron.github.io/img/proyectos/gastos.jpg">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Spline+Sans+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#590907;--hondo:#2e0403;--crema:#f0dfc8;--arena:#e8d2b5;--salvia:#a5a79b;--papel:#fbf5ea;--tinta:#2b1411;--gris:#75594f;--s:"Bricolage Grotesque",system-ui,sans-serif;--m:"Spline Sans Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--hondo)}
+body{margin:0;min-height:100dvh;color:var(--crema);font:16px/1.5 var(--s);background:radial-gradient(900px 620px at 76% 260px,#7d1a12 0,transparent 70%),linear-gradient(170deg,var(--vino),var(--hondo) 900px);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--arena);outline-offset:3px}
+.marco{width:min(1120px,100% - 32px);margin:0 auto;padding:16px 0 48px}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
+.cab a{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;font-weight:500}
+.n{width:24px;height:24px;fill:var(--arena)}
+.cab span{font-size:14px;color:#e2c9ad}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px 64px;align-items:start;margin-top:24px}
+h1{font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0;max-width:15em;text-wrap:balance}
+.baj{margin:8px 0 24px;max-width:46ch;color:#ecd6bd}
+/* chat */
+.chat{display:flex;flex-direction:column;height:clamp(420px,100dvh - 292px,600px);border-radius:24px;overflow:hidden;background:var(--arena);color:var(--tinta);box-shadow:0 32px 64px -24px #0009}
+.chat header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#dcc3a3}
+.chat header b{display:block;line-height:1.25}.chat header small{font-size:14px;color:#5b3f35}
+.van{border:0;border-radius:999px;background:var(--vino);color:var(--crema);min-height:44px;padding:0 16px;font:500 14px var(--m);text-decoration:none;display:flex;align-items:center;white-space:nowrap}
+.hilo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:8px}
+.g{max-width:84%;padding:8px 12px;border-radius:16px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-line}
+.g b{display:block;font-size:14px;color:var(--vino)}.g time{display:block;text-align:right;font:400 12px var(--m);color:#6b5047}
+.yo{align-self:flex-end;background:var(--papel);border-bottom-right-radius:4px}.bot{align-self:flex-start;background:var(--salvia);border-bottom-left-radius:4px}.bot time{color:#33352c}
+.pie{padding:12px 16px 16px;background:#dcc3a3;display:grid;gap:12px}
+.quien{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.quien button,.ej button{min-height:40px;border-radius:999px;border:1px solid #59090740;background:none;padding:0 14px;font-size:14px}
+.quien button[aria-pressed=true]{background:var(--vino);color:var(--crema);border-color:var(--vino)}
+.ej{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.ej::-webkit-scrollbar{display:none}.ej button{white-space:nowrap;background:#f0dfc8;font-family:var(--m)}
+.esc{display:flex;gap:8px}.esc input{flex:1;min-width:0;min-height:48px;border:0;border-radius:16px;background:var(--papel);padding:0 16px}.esc button{min-height:48px;border:0;border-radius:16px;background:var(--vino);color:var(--crema);font-weight:700;padding:0 18px}
+.chat :focus-visible{outline-color:var(--vino)}
+/* impresora y ticket */
+.imp{position:relative;padding-top:20px}
+.ran{position:relative;z-index:2;height:40px;border-radius:14px;background:linear-gradient(#3a0f0c,#1b0302);box-shadow:0 12px 24px -8px #000a,inset 0 1px 0 #ffffff24}
+.ran::after{content:"";position:absolute;left:20px;right:20px;bottom:10px;height:8px;border-radius:4px;background:#0a0100;box-shadow:inset 0 2px 3px #000}
+.boca{position:relative;overflow:hidden;margin:-18px 24px 0;padding-bottom:28px}
+.tk{position:relative;background:var(--papel);color:var(--tinta);font:400 14px/1.45 var(--m);padding:36px 20px 28px;--z:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 51% repeat-x,linear-gradient(#000,#000) top/100% 51% no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 51% repeat-x,linear-gradient(#000,#000) top/100% 51% no-repeat;filter:drop-shadow(0 0 0 #000)}
+.tk.sale{animation:sale .5s steps(9)}@keyframes sale{from{transform:translateY(-34px)}to{transform:none}}
+.tk h2{font:700 16px var(--m);text-align:center;margin:0}.tk .f{text-align:center;color:var(--gris);margin:0 0 16px}
+.ln{list-style:none;margin:0;padding:8px 0;border-block:1px dashed #2b141166}
+.ln li{display:grid;grid-template-columns:44px minmax(0,1fr) auto 36px;gap:0 8px;align-items:center;min-height:44px}
+.ln li div{overflow-wrap:anywhere;line-height:1.3}.ln small{display:block;font-size:13px;color:var(--gris)}.ln time{color:var(--gris)}.ln b{font-weight:500;text-align:right}
+.ln button{width:36px;height:40px;border:0;background:none;color:var(--gris);font-size:18px;border-radius:8px}.ln button:hover{background:#5909071a;color:var(--vino)}
+.tk :focus-visible{outline-color:var(--vino);outline-offset:0}
+.ln .vac{display:block;padding:20px 0;text-align:center;color:var(--gris)}
+.sub{margin:12px 0 0;display:grid;gap:4px}.sub div,.tot{display:flex;justify-content:space-between;gap:12px}.sub dt,.sub dd{margin:0}
+.tot{margin:12px 0 0;padding-top:12px;border-top:1px dashed #2b141166;font-weight:700;font-size:22px;line-height:1.2}
+.sello{position:absolute;left:50%;bottom:72px;transform:translateX(-50%) rotate(-9deg);border:2px solid var(--vino);color:var(--vino);border-radius:6px;padding:4px 10px;font-weight:700;line-height:1.25;background:#fbf5eae6}.sello small{display:block;font-size:12px;font-weight:500}.sello[hidden]{display:none}
+.acc{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px}.acc button,.fin a{min-height:48px;border-radius:14px;padding:0 18px;border:1px solid #f0dfc859;background:none;font-weight:500}.acc .p,.fin a{background:var(--arena);color:var(--tinta);border-color:var(--arena);font-weight:700}
+.nota{padding:0 24px;margin:12px 0 0;font-size:15px;color:#e8d0b5;min-height:3em}
+.fin{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid #f0dfc833}.fin p{margin:0;max-width:62ch;color:#ecd6bd}.fin a{display:flex;align-items:center;text-decoration:none}
+@media (max-width:860px){.dos{grid-template-columns:minmax(0,1fr);gap:32px}.chat{height:560px}.boca{margin-inline:12px}.acc,.nota{padding-inline:12px}.fin a{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.tk.sale{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="marco">
+  <div class="cab"><a href="../"><svg class="n" viewBox="0 0 46 44" aria-hidden="true"><path d="M5 0h6.500L34 22.500V0h12v41zM41 44h-6.500L12 21.500V44H0V3z"/></svg>Néstor Aguilar</a><span>Demo con datos de ejemplo</span></div>
+  <main class="dos">
+    <section>
+      <h1>Avisas por WhatsApp y el corte del día se hace solo</h1>
+      <p class="baj">Cada quien escribe lo que gastó en cuanto lo gasta. Nadie persigue a nadie al cerrar la caja. Escribe uno y mira el ticket.</p>
+      <div class="chat">
+        <header><div><b>Gastos del local</b><small>Laura, Beto, tú y el bot</small></div><a class="van" href="#ticket" id="van"></a></header>
+        <div class="hilo" id="hilo" role="log" aria-label="Conversación" tabindex="0"></div>
+        <div class="pie">
+          <div class="quien" role="group" aria-label="Quién escribe">Escribe <button type="button" aria-pressed="true">Tú</button><button type="button" aria-pressed="false">Laura</button><button type="button" aria-pressed="false">Beto</button></div>
+          <div class="ej" id="ej"><button type="button">$85 garrafones</button><button type="button">gasté 1,250 en pintura</button><button type="button">corrige 95</button><button type="button">resumen</button><button type="button">borra</button></div>
+          <form class="esc" id="esc" autocomplete="off"><input id="t" maxlength="80" aria-label="Escribe un gasto" placeholder="$200 papelería" enterkeyhint="send"><button>Enviar</button></form>
+        </div>
+      </div>
+    </section>
+    <section class="imp" id="ticket" aria-label="Corte del día">
+      <div class="ran" aria-hidden="true"></div>
+      <div class="boca"><div class="tk" id="tk">
+        <h2>Corte del día</h2><p class="f" id="fecha"></p>
+        <div class="sello" id="sello" hidden>Enviado<small>8:00 PM</small></div>
+        <ul class="ln" id="ln"></ul><dl class="sub" id="sub"></dl><p class="tot"><span>Total</span><span id="tot"></span></p>
+      </div></div>
+      <div class="acc"><button type="button" class="p" id="cierra">Cerrar el día</button><button type="button" id="des" hidden>Deshacer</button><button type="button" id="otra">Empezar de nuevo</button></div>
+      <p class="nota" id="nota" role="status"></p>
+    </section>
+  </main>
+  <footer class="fin"><p>El de verdad vive en un número de WhatsApp de tu negocio y manda el corte por correo a la hora que digas. Lo que escribas aquí no se guarda ni se envía.</p><a href="https://wa.me/523312924866?text=Hola%20N%C3%A9stor%2C%20vi%20el%20demo%20de%20gastos%20por%20WhatsApp%20y%20quiero%20uno%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero uno para mi negocio</a></footer>
+</div>
+<script>
+(() => {
+  const $ = (i) => document.getElementById(i), pesos = (n) => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const INICIO = [{ h: 615, q: 'Laura', c: 'papelería', m: 200 }, { h: 750, q: 'Beto', c: 'comida con proveedores', m: 450 }, { h: 945, q: 'Laura', c: 'uber al almacén', m: 120 }];
+  let G, antes, quien = 'Tú', reloj, cerrado;
+  const hora = (h) => Math.floor(h / 60) + ':' + String(h % 60).padStart(2, '0');
+  const suma = (L) => L.reduce((s, g) => s + g.m, 0);
+  const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+  const globo = (txt, h, de) => { const g = el('div', null, 'g ' + (de ? 'yo' : 'bot')); g.append(el('b', de || 'Bot de gastos'), txt, el('time', hora(h))); $('hilo').append(g); $('hilo').scrollTop = 1e6; };
+  /* entiende "200 papelería", "$1,250 pintura", "gasté 80 en uber" */
+  const lee = (t) => { const x = t.match(/\$?\s*(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?/); if (!x) return null; const m = parseFloat(x[1].replace(/,/g, '') + (x[2] || '')); if (!(m > 0) || m > 999999) return null;
+    return { m, c: t.replace(x[0], ' ').replace(/(^|\s)(gast[eé]|gasto|pagu[eé]|pesos|en|de|para|por)(?=\s|$)/gi, ' ').replace(/\s+/g, ' ').trim() || 'sin concepto' }; };
+  const pinta = (sale) => {
+    $('ln').textContent = '';
+    if (!G.length) $('ln').append(el('li', 'Sin gastos todavía', 'vac'));
+    G.forEach((g) => { const l = el('li'), d = el('div', g.c), b = el('button', '×'); d.append(el('small', g.q)); b.type = 'button'; b.setAttribute('aria-label', 'Quitar ' + g.c); b.onclick = () => { guarda(); G = G.filter((x) => x !== g); cerrado = false; $('nota').textContent = 'Quitaste ' + g.c + '.'; pinta(); }; l.append(el('time', hora(g.h)), d, el('b', pesos(g.m)), b); $('ln').append(l); });
+    const P = {}; G.forEach((g) => { P[g.q] = (P[g.q] || 0) + g.m; });
+    $('sub').replaceChildren(...Object.entries(P).map(([q, m]) => { const d = el('div'); d.append(el('dt', q), el('dd', pesos(m))); return d; }));
+    $('tot').textContent = pesos(suma(G)); $('van').textContent = 'Van ' + pesos(suma(G)); $('sello').hidden = !cerrado; $('cierra').textContent = cerrado ? 'Seguir anotando' : 'Cerrar el día'; $('des').hidden = !antes;
+    if (sale) { $('tk').classList.remove('sale'); void $('tk').offsetWidth; $('tk').classList.add('sale'); }
+  };
+  const guarda = () => { antes = G.map((g) => ({ ...g })); };
+  const manda = (t) => {
+    t = t.trim(); if (!t) return; reloj = Math.min(reloj + 7, 1190); globo(t, reloj, quien); $('nota').textContent = '';
+    const p = t.toLowerCase(), u = G[G.length - 1], x = lee(t); let r;
+    if (/^(resumen|corte|total)\b/.test(p)) r = G.length ? 'Van ' + pesos(suma(G)) + ' en ' + G.length + (G.length === 1 ? ' gasto' : ' gastos') + ':\n' + G.map((g) => pesos(g.m) + ' ' + g.c + ', ' + g.q).join('\n') : 'Hoy no hay gastos.';
+    else if (/^(ayuda|hola)\b/.test(p)) r = 'Escríbeme el monto y en qué: $200 papelería.\nTambién entiendo: resumen, corrige 250, borra.';
+    else if (/^borra/.test(p)) { if (u) { guarda(); G.pop(); cerrado = false; r = 'Borré ' + pesos(u.m) + ' de ' + u.c + '.'; pinta(1); } else r = 'No hay nada que borrar.'; }
+    else if (/^corrige/.test(p)) { if (u && x) { guarda(); const a = u.m; G[G.length - 1] = { ...u, m: x.m }; cerrado = false; r = 'Corregido: ' + u.c + ' era ' + pesos(a) + ', quedó en ' + pesos(x.m) + '.'; pinta(1); } else r = 'Dime el monto correcto: corrige 250.'; }
+    else if (x) { guarda(); G.push({ h: reloj, q: quien, c: x.c, m: x.m }); cerrado = false; r = 'Anotado: ' + pesos(x.m) + ', ' + x.c + '. Van ' + pesos(suma(G)) + ' hoy.'; pinta(1); }
+    else r = 'No vi el monto. Escríbelo así: $200 papelería.';
+    globo(r, reloj);
+  };
+  const empieza = () => { G = INICIO.map((g) => ({ ...g })); antes = null; cerrado = false; reloj = 980; $('hilo').textContent = ''; let s = 0; G.forEach((g) => { s += g.m; globo(pesos(g.m) + ' ' + g.c, g.h, g.q); globo('Anotado: ' + pesos(g.m) + ', ' + g.c + '. Van ' + pesos(s) + ' hoy.', g.h); }); $('nota').textContent = ''; pinta(1); };
+  $('esc').addEventListener('submit', (e) => { e.preventDefault(); manda($('t').value); $('t').value = ''; });
+  $('ej').addEventListener('click', (e) => { if (e.target.matches('button')) manda(e.target.textContent); });
+  document.querySelectorAll('.quien button').forEach((b) => b.addEventListener('click', () => { quien = b.textContent; document.querySelectorAll('.quien button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
+  $('cierra').addEventListener('click', () => { cerrado = !cerrado; $('nota').textContent = cerrado ? 'A las 8 de la noche este corte le llega por correo a quien lleva la caja.' : ''; pinta(1); });
+  $('des').addEventListener('click', () => { if (antes) { G = antes; antes = null; cerrado = false; $('nota').textContent = 'Listo, quedó como estaba.'; pinta(1); } });
+  $('otra').addEventListener('click', empieza);
+  $('fecha').textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+  empieza();
+})();
+</script>
+</body>
+</html>
