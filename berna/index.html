@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Berna, barbero</title>
+<meta name="claude:search" content="Página de una barbería con citas en línea: se escoge servicio, día y hora libre, y queda apartada sin descargar nada. Trae la agenda que ve el barbero, con horario, precios y citas. Fondo oscuro con un poste de barbería de vidrio que gira y baja con el scroll. También: barber shop, reservas, agenda de cortes.">
+<meta name="description" content="Aparta tu corte con Berna desde el celular: escoge servicio, día y hora libre. Sin descargar nada.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Berna, barbero"><meta property="og:description" content="Aparta tu corte desde el celular."><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:image" content="https://nespadron.github.io/berna/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="citas.css">
+<style>
+:root{color-scheme:dark;--n:#120c0d;--claro:#f6efe6;--gris:#c9bbb4;--rojo:#d3222f;--c-fondo:#f6efe6;--c-tinta:#1d1315;--c-suave:#65565a;--c-linea:#cfc0b4;--c-caja:#fffaf3;--c-fuerte:#1d1315;--c-sobre:#fffaf3;--c-rojo:#b0182a;--c-radio:12px;--col:min(1120px,100%)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--n);color:var(--claro);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#poste{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.sin #poste{left:auto;right:0;width:40px;background:repeating-linear-gradient(-45deg,#d3222f 0 24px,#fff 24px 40px,#1d4fa3 40px 64px,#fff 64px 80px)}
+.f{padding:64px 88px 64px max(5vw,16px)}.f>div{max-width:var(--col);margin:auto}
+h1,h2{text-wrap:balance;margin:0;font-weight:600}h1{font-size:40px;line-height:1.08;max-width:12em}h2{font-size:32px;line-height:1.15;margin-bottom:24px}
+p{margin:0;text-wrap:pretty}.g{color:var(--gris);max-width:44ch}a{color:inherit}
+.hero{min-height:100svh;display:grid;align-content:center;padding-block:32px 96px}
+.firma{font:400 88px/1 Yellowtail,cursive;color:#fff;margin:0 0 16px -4px;text-shadow:0 0 24px rgba(255,90,90,.45)}
+.hero .g{margin:16px 0 24px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 24px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid rgba(246,239,230,.4);background:rgba(18,12,13,.72);color:var(--claro);font-family:inherit;font-size:16px;cursor:pointer}
+.b.p{background:var(--claro);border-color:var(--claro);color:#1d1315}.b:active{transform:scale(.97)}.b:focus-visible,.menu button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ff7b83;outline-offset:3px}
+.ya{margin-top:32px}.ya p{font-weight:600;margin-bottom:8px}.ya div{display:flex;flex-wrap:wrap;gap:8px}.ya .b{min-height:48px;padding:8px 16px;font-variant-numeric:tabular-nums}
+.menu{list-style:none;margin:0;padding:0;max-width:680px}
+.menu button{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;background:none;border:0;border-top:1px solid rgba(246,239,230,.22);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.menu svg{width:56px;height:56px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.menu path,.menu circle{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.2,0,0,1)}.menu.antes path,.menu.antes circle{stroke-dashoffset:1}
+.menu b{display:block;font-weight:600;font-size:20px;line-height:1.2}.menu span{color:var(--gris);font-size:14px}.menu i{font-style:normal;font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+@media(hover:hover){.menu button:hover b{text-decoration:underline;text-underline-offset:4px}.b:hover{border-color:#fff}}
+.hoja{background:var(--c-fondo);color:var(--c-tinta);border-radius:20px;padding:24px 16px;max-width:680px}.hoja h2{color:inherit}
+.fotos{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:680px}.fotos div{aspect-ratio:3/4;border:1px dashed rgba(246,239,230,.5);border-radius:12px;display:grid;place-items:center;text-align:center;padding:8px;background:rgba(18,12,13,.72);font-size:14px;color:var(--gris)}
+details{border-top:1px solid rgba(246,239,230,.22);max-width:680px}summary{padding:16px 0;font-weight:600;cursor:pointer;min-height:56px}details p{padding-bottom:16px}
+.don{display:grid;gap:32px;max-width:680px}.don table{border-collapse:collapse;width:100%}.don td{padding:8px 0;border-top:1px solid rgba(246,239,230,.22);vertical-align:top}.don td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding:32px 88px 120px max(5vw,16px);font-size:14px;color:var(--gris)}footer svg{width:24px;height:24px;color:var(--gris)}
+footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;padding:12px 0;cursor:pointer}
+.fija{position:fixed;z-index:5;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;transition:translate .25s,visibility .25s}.fija.baja{translate:0 120px;visibility:hidden}.fija .b{min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.5);padding:8px}.fija .b:not(.p){background:#1d1315}
+dialog{border:0;padding:0;background:var(--c-fondo);color:var(--c-tinta);width:min(560px,calc(100% - 32px));border-radius:20px;color-scheme:light}dialog::backdrop{background:rgba(0,0,0,.7)}dialog>div{padding:24px}dialog p{margin-bottom:12px}dialog .b{background:none;border-color:var(--c-tinta);color:var(--c-tinta)}
+#agenda{width:100%;max-width:none;height:100%;max-height:none;border-radius:0}#agenda .top{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:960px;margin:0 auto 24px}#agenda .top b{font-size:20px}#agenda .top .b{min-height:44px;padding:4px 16px}
+@media(min-width:900px){.fija{display:none}.f,footer{padding-right:38vw}.f{padding-block:96px}.hoja{padding:32px}footer{padding-bottom:48px}}
+@media(max-width:400px){h1{font-size:32px}.f{padding-right:64px}}
+@media(max-width:899px){#apartar{padding-right:max(5vw,16px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<canvas id="poste" aria-hidden="true"></canvas>
+<main>
+<section class="f hero"><div>
+<p class="firma">Berna</p>
+<h1>Aparta tu corte y llega directo a la silla</h1>
+<p class="g">Escoge la hora desde tu celular. Sin llamar, sin descargar nada.</p>
+<a class="b p" href="#apartar">Apartar mi hora</a>
+<div class="ya" id="ya" hidden><p>Lo más pronto que hay</p><div></div></div>
+</div></section>
+
+<section class="f" id="servicios"><div><h2>Lo que hace</h2><ul class="menu antes" id="menu"></ul><p class="g" style="margin-top:16px;font-size:14px">Servicios y precios de ejemplo. Berna pone los suyos.</p></div></section>
+
+<section class="f" id="apartar"><div><div class="hoja"><h2>Aparta tu hora</h2><div class="citas" id="citas"></div></div></div></section>
+
+<section class="f"><div><h2>Sus cortes</h2><div class="fotos"><div>Aquí va una foto de un degradado</div><div>Aquí va una de barba</div><div>Aquí va el local</div></div></div></section>
+
+<section class="f"><div><h2>Antes de venir</h2>
+<details><summary>¿Tengo que descargar algo?</summary><p class="g">No. Apartas desde esta página y listo.</p></details>
+<details><summary>¿Y si no puedo llegar?</summary><p class="g">Abre esta página en el mismo celular y toca «Ver mi cita apartada». Ahí la cambias de hora o la cancelas, y la hora queda libre para alguien más.</p></details>
+<details><summary>¿Se paga aquí?</summary><p class="g">No. Pagas en la barbería.</p></details>
+<details><summary>¿Puedo apartar para mi hijo también?</summary><p class="g">Sí. Con el mismo teléfono puedes tener dos citas apartadas.</p></details>
+<details><summary>¿Por qué me piden el teléfono?</summary><p class="g">Para recordarte tu cita por WhatsApp. No se usa para nada más.</p></details></div></section>
+
+<section class="f" id="donde"><div class="don"><div><h2>Dónde y a qué hora</h2><p class="g">Aquí van la dirección, el mapa y cómo llegar.</p></div><table><tbody id="hor"></tbody></table><a class="b" id="wa1" target="_blank" rel="noopener">Escribirle por WhatsApp</a></div></section>
+</main>
+<footer><svg viewBox="0 0 46 44" role="img" aria-label="Hecha por N"><path fill="currentColor" d="M5 0h6.500L34 22.500V0h12v41zM41 44h-6.500L12 21.500V44H0V3z"/></svg><button type="button" data-abre="aviso">Aviso de privacidad</button><button type="button" data-abre="agenda" id="soy">Soy Berna: ver mi agenda</button></footer>
+<div class="fija" id="fija"><a class="b p" href="#apartar">Apartar hora</a><a class="b" id="wa2" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<dialog id="aviso" aria-labelledby="av"><div><h2 id="av">Aviso de privacidad</h2><p><b>Quién cuida tus datos:</b> Berna. El nombre completo y el domicilio se ponen antes de publicar.</p><p><b>Qué se guarda:</b> tu nombre, tu teléfono y tu cita.</p><p><b>Para qué:</b> apartar tu hora y recordártela. No se venden ni se comparten con nadie.</p><p><b>Tus derechos:</b> puedes pedir verlos, corregirlos o borrarlos escribiéndole por WhatsApp.</p><button class="b" type="button" data-cierra>Cerrar</button></div></dialog>
+<dialog id="agenda" aria-label="Agenda de Berna"><div><div class="top"><b>Agenda de Berna</b><button class="b" type="button" data-cierra>Cerrar</button></div><div class="panel" id="panel"></div></div></dialog>
+
+<script src="config.js"></script><script src="citas.js"></script>
+<script>{
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// El poste: un solo cilindro de vidrio que recorre la página. Arriba tiene su domo y abajo su base.
+{const cv=$('poste'),gl=cv.getContext('webgl2',{antialias:false,powerPreference:'low-power'});
+const vs='#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}',fs=`#version 300 es
+precision highp float;out vec4 o;uniform vec2 R;uniform float S,T,X,W,A,B,D;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec3 cromo(float x,float y){float a=asin(clamp(x,-1.,1.));float e=sin(a*3.1+y*.25)*.5+.5;vec3 c=mix(vec3(.05,.045,.05),vec3(.62,.6,.6),smoothstep(.25,.95,e));c+=vec3(1.,.97,.93)*pow(max(0.,cos(a+.62)),40.)*.9;c+=vec3(.5,.14,.13)*pow(max(0.,-x),4.)*.5;return c*(.35+.65*cos(a*.95));}
+void main(){vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D;vec2 V=R/D;float y=f.y+S;
+float x=(f.x-X)/W,d=abs(f.x-X)-W;
+float dentro=smoothstep(A-W*2.,A+W*2.,y)*smoothstep(B+W*2.,B-W*2.,y);
+float g=exp(-max(d,0.)/(W*2.1)),g2=exp(-max(d,0.)/(W*7.));
+float ola=sin(y/(W*2.4)*6.2831*.5-T*2.);
+vec3 luz=mix(vec3(.85,.12,.13),vec3(.16,.3,.72),.5+.5*ola);
+vec3 c=vec3(.062,.04,.043);c+=(luz*g*.34+vec3(.42,.16,.14)*g2*.3)*dentro;
+c*=1.-.35*smoothstep(.55,1.15,length((f-vec2(X,V.y*.5))/V));
+float px=1./D;
+// vidrio
+if(y>A&&y<B&&abs(x)<1.){float a=asin(x);float s=y/(W*3.1)+a/3.14159+T*.32;float k=fract(s),w=fwidth(y/(W*3.1)+a/3.14159)*1.2;
+ vec3 r=vec3(.86,.1,.13),b=vec3(.1,.27,.63),n=vec3(1.,.965,.92);
+ vec3 q=mix(n,r,smoothstep(0.,w,k)*smoothstep(.3+w,.3,k));q=mix(q,b,smoothstep(.5,.5+w,k)*smoothstep(.8+w,.8,k));
+ float l=cos(a);q*=.3+.85*l;q+=vec3(1.,.5,.4)*.05*l;
+ q+=vec3(1.)*(smoothstep(.07,.0,abs(x+.56))*.5+smoothstep(.02,.0,abs(x+.4))*.35+smoothstep(.035,.0,abs(x-.74))*.32);
+ q+=vec3(.5,.55,.7)*pow(1.-l,4.)*.5;
+ q*=.55+.45*smoothstep(0.,W*.9,min(y-A,B-y));
+ c=mix(c,q,smoothstep(1.,1.-1.5*px/W*D*.66,abs(x)));}
+// tapas de metal
+for(int i=0;i<2;i++){float t=i==0?A-y:y-B;float w=0.;
+ if(t>-W*.16&&t<W*.16)w=1.22;else if(t>=W*.16&&t<W*.28)w=1.08;else if(t>=W*.28&&t<W*.62)w=1.34;else if(t>=W*.62&&t<W*.72)w=1.14;
+ else if(t>=W*.72){float z=(t-W*.72)/W;if(z<1.){w=i==0?1.1*sqrt(1.-z*z):1.1*(1.-z*.35);}float bz=(z-1.12)/.2;if(i==0&&abs(bz)<1.)w=max(w,.2*sqrt(1.-bz*bz));if(i==1&&z>=1.&&z<1.25)w=1.5;}
+ if(w>0.&&abs(x)<w){vec3 m=cromo(x/w,t/W*3.);m*=.92+.08*sin(t/W*18.);c=mix(c,m,smoothstep(w,w-.03,abs(x)));}}
+c+=(h(gl_FragCoord.xy)-.5)*.014;o=vec4(c,1.);}`;
+const mk=(t,s)=>{const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(q));return q};
+try{if(!gl)throw Error('sin webgl2');const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,vs));gl.attachShader(P,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);gl.useProgram(P);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(P,n),u=Object.fromEntries('R S T X W A B D'.split(' ').map(n=>[n,U(n)]));let giro=0,ant=0,ys=scrollY,prev=0,aw=0,ah=0,d=1;
+const mide=()=>{d=Math.min(devicePixelRatio||1,1.5);aw=cv.clientWidth;ah=cv.clientHeight;cv.width=aw*d;cv.height=ah*d;gl.viewport(0,0,cv.width,cv.height)};
+const pinta=t=>{requestAnimationFrame(pinta);if(document.hidden||$('agenda').open||t-ant<30)return;const dt=Math.min(.1,(t-ant)/1000);ant=t;
+ const y=scrollY;if(quieto&&y===prev&&aw===cv.clientWidth&&giro)return;if(aw!==cv.clientWidth||ah!==cv.clientHeight)mide();
+ ys+=(y-ys)*(quieto?1:.35);giro+=quieto?.0001:dt*.9+Math.abs(y-prev)*.0012;prev=y;
+ const H=document.documentElement.scrollHeight,g=aw>=900,w=g?Math.min(92,aw*.07):aw<401?19:24,x=g?aw*.8:aw-w*1.5-6;
+ gl.uniform2f(u.R,cv.width,cv.height);gl.uniform1f(u.D,d);gl.uniform1f(u.S,ys);gl.uniform1f(u.T,giro);gl.uniform1f(u.X,x);gl.uniform1f(u.W,w);gl.uniform1f(u.A,g?ah*.26:150);gl.uniform1f(u.B,H-(g?w*2.6:150));gl.drawArrays(gl.TRIANGLES,0,3)};
+mide();requestAnimationFrame(pinta);window.__poste=1}catch(e){console.warn(e.message);document.body.classList.add('sin')}}
+
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L='pathLength="1"',IC={tijeras:`<circle ${L} cx="15" cy="42" r="6"/><circle ${L} cx="41" cy="42" r="6"/><path ${L} d="M18.500 37 38 8M37.500 37 18 8"/><path ${L} d="M28 23v.1"/>`,
+navaja:`<path ${L} d="M8 30 36 10c4-2 8 0 9 4L20 34z"/><path ${L} d="M14 32 34 46c4 2 9-1 9-5L20 34"/><path ${L} d="M8 30c-3 2-4 4-2 6s5 1 8-4"/>`,
+maquina:`<path ${L} d="M19 18h18l2 8-4 22a3 3 0 0 1-3 2h-8a3 3 0 0 1-3-2l-4-22z"/><path ${L} d="M19 18v-5h18v5"/><path ${L} d="M21 13V8M25 13V8M28 13V8M31 13V8M35 13V8"/><path ${L} d="M28 28v8"/>`,
+peine:`<path ${L} d="M8 18h40v8H8z"/><path ${L} d="M12 26v14M17 26v14M22 26v14M27 26v14M32 26v14M37 26v14M42 26v14M46 26v14"/>`};
+const ic=n=>/barba/i.test(n)?(/corte/i.test(n)?'tijeras':'navaja'):/niñ/i.test(n)?'peine':'maquina';
+const DS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];let app;
+const llena=async()=>{const N=await Citas.negocio();
+$('menu').innerHTML=N.servicios.map(s=>`<li><button type="button" data-s="${esc(s.id)}"><svg viewBox="0 0 56 56" aria-hidden="true">${IC[ic(s.nombre)]}</svg><span style="color:inherit;font-size:16px"><b>${esc(s.nombre)}</b><span>${s.minutos} minutos</span></span><i>${Citas.pesos(s.precio)}</i></button></li>`).join('');
+$('hor').innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=N.horario.filter(x=>x.dia===d);return`<tr><td>${DS[d]}</td><td>${h.map(x=>`${Citas.a12(x.abre)} a ${Citas.a12(x.cierra)}`).join('<br>')||'Cerrado'}</td></tr>`}).join('');
+for(const i of['wa1','wa2'])$(i).href=Citas.wa(N.whatsapp,`Hola ${N.nombre}, quiero un corte. ¿Qué hora tienes?`);
+if(N.servicios[0]){const l=(await Citas.libres(N.servicios[0].id,Citas.dia(Date.now()),7)),v=[];for(const x of l)if(!v.length||new Date(x)-new Date(v.at(-1))>=36e5){v.push(x);if(v.length===3)break}
+$('ya').hidden=!v.length;$('ya').lastElementChild.innerHTML=v.map(x=>`<button class="b" type="button" data-h="${x}">${Citas.nomDia(Citas.dia(x))} ${Citas.hora(x)}</button>`).join('');$('ya').dataset.s=N.servicios[0].id}};
+Citas.cliente($('citas')).then(a=>app=a);llena().catch(()=>{});addEventListener('citas',()=>llena());
+const va=()=>$('apartar').scrollIntoView({behavior:quieto?'auto':'smooth'});
+$('menu').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&app){app.ir(b.dataset.s);va()}};
+$('ya').onclick=e=>{const b=e.target.closest('[data-h]');if(b&&app){app.ir($('ya').dataset.s,b.dataset.h);va()}};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('menu').classList.remove('antes');o.disconnect()}},{threshold:.15}).observe($('menu'));if(quieto)$('menu').classList.remove('antes');
+new IntersectionObserver(e=>$('fija').classList.toggle('baja',e[0].isIntersecting),{rootMargin:'-30% 0px -20% 0px'}).observe($('apartar'));
+let pan;document.addEventListener('click',e=>{const a=e.target.closest('[data-abre]');if(a){if(a.dataset.abre==='agenda'&&Citas.VIVO)return location.href='panel.html';$(a.dataset.abre).showModal();if(a.dataset.abre==='agenda'){if(pan)pan.ver();else Citas.panel($('panel')).then(p=>pan=p)}}
+const c=e.target.closest('dialog [data-cierra]:not([data-cierra="0"]):not([data-cierra="1"])');if(c)c.closest('dialog').close()});
+}</script></body></html>
