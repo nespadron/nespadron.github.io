@@ -102,7 +102,7 @@ const Piezas = (() => {
           if (k === 'STEP' && dado && eti === null) { paso++; dado = false; }
           else if (k === '!PASO') { if (P.length) paso++; eti = /^\d+$/.test(t[2]) ? +t[2] : t.slice(2).join(' '); pag = +t[3] || 0; if (typeof eti === 'string') pag = 0; }
           else if (k === '!CAP') meta.caps.push([l.replace(/^0\s+!CAP\s+/i, ''), P.length ? paso + 1 : paso]);
-          else if (k === '!NOMBRE') meta.nombre = t.slice(2).join(' '); else if (k === '!SET') meta.set = t[2]; else if (k === '!GIRAR') meta.girar = +t[2]; else if (k === '!REMATE') meta.remate = +t[2]; else if (k === '!BRILLA') meta.brilla = +t[2];
+          else if (k === '!NOMBRE') meta.nombre = t.slice(2).join(' '); else if (k === '!SET') meta.set = t[2]; else if (k === '!GIRAR') meta.girar = +t[2]; else if (k === '!REMATE') meta.remate = +t[2]; else if (k === '!BRILLA') meta.brilla = +t[2]; else if (k === '!NOCHE') meta.noche = t[2]; else if (k === '!PIEZAS') meta.piezas = +t[2]; else if (k === '!LUZ') meta.luz = +t[2];
         }
       }
     };

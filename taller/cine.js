@@ -123,9 +123,11 @@ async function estampas(ruta) { try { const L = await (await fetch(ruta)).json()
   function tamano(w, h) { if (w === W && h === H) return; W = w; H = h; R.setSize(w, h, false); for (const x of [rt, suma, borde]) x && x.dispose(); const hf = T.HalfFloatType, o = { minFilter: T.LinearFilter, magFilter: T.LinearFilter, type: hf }; rt = [1, 4].map(s => new T.WebGLRenderTarget(w, h, { ...o, samples: s === 1 ? 0 : 4 })); rt.dispose = () => rt.forEach?.(x => x.dispose()); suma = new T.WebGLRenderTarget(w, h, { ...o, type: R.extensions.has('EXT_float_blend') && R.extensions.has('EXT_color_buffer_float') && R.extensions.has('OES_texture_float_linear') ? T.FloatType : hf, depthBuffer: false }); borde = new T.WebGLRenderTarget(w, h, { minFilter: T.NearestFilter, magFilter: T.NearestFilter }); claveBorde = ''; }
   const mezcla = (a, b, n) => new T.Color(a).lerp(new T.Color(b), n), hal = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
   // t en segundos; muestras = pasadas de luz que se promedian; sigue = agregar pasadas a lo ya pintado
+  let claro = 0;
   function cuadro(t, muestras = 1, sigue = 0) {
     const P = plan; if (!P) return; const c = cfg; let ta = t; if (c.stop && t < P.TA) ta = Math.floor(t * 12 + 1e-6) / 12;
     if (!sigue) acomoda(ta); const q = toma(ta), C = q.orto ? orto : cam, no = c.noche ? su(cl((t - P.TA - .4) / Math.min(1.6, P.fin * .4))) : 0;
+    { const f = new T.Color(c.fondo), l = .3 * f.r + .59 * f.g + .11 * f.b; claro = q.orto || l < .35 ? 0 : 1 - no; } // qué tan de día está, para la tinta del letrero
     if (q.orto) { orto.top = q.al / 2; orto.bottom = -q.al / 2; orto.left = -q.al / 2 * W / H; orto.right = -orto.left; } else { cam.fov = q.fov; cam.aspect = W / H; } C.position.copy(q.mira).addScaledVector(q.dir, q.d); C.lookAt(q.mira); C.near = Math.max(.3, q.d - 200); C.far = q.d + 700; C.updateProjectionMatrix();
     const der = V().crossVectors(UP, q.dir).normalize(), arr = V().crossVectors(q.dir, der), pos = C.position.clone();
     piso.visible = false;
@@ -147,5 +149,5 @@ async function estampas(ruta) { try { const L = await (await fetch(ruta)).json()
     C.clearViewOffset(); const u = pinta.uniforms; u.a.value = suma.texture; u.b.value = borde.texture; u.n.value = sigue + muestras; u.pl.value = q.orto ? 1 : 0; u.px.value.set(1 / W, 1 / H); u.stud.value = H / (q.al || 40); const rgb = (v, h) => { const n = parseInt(h.slice(1), 16); v.set((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); }; rgb(u.papel.value, c.papel); rgb(u.tinta.value, c.tinta); u.ex.value = 1.5; u.gr.value = cl(Math.round(Math.min(W, H) / 540), 1, 3); qm.material = pinta; R.setRenderTarget(null); R.render(qe, qc);
   }
   const pasoEn = t => { if (!plan) return null; let r = plan.pasos[0]; for (const p of plan.pasos) if (p.t <= t + 1e-4) r = p; else break; return r; };
-  const api = { lienzo, arranca, pon, estampas, guion, cuadro, tamano, pasoEn, get plan() { return plan; }, get meta() { return meta; }, colores: () => [...new Set(O.map(o => o.c))], get info() { return R.info; } }; return api;
+  const api = { lienzo, arranca, pon, estampas, guion, cuadro, tamano, pasoEn, get plan() { return plan; }, get meta() { return meta; }, get claro() { return claro; }, colores: () => [...new Set(O.map(o => o.c))], get info() { return R.info; } }; return api;
 })();
