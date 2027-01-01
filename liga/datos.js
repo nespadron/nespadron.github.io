@@ -17,25 +17,26 @@ const EQUIPOS = {
   REF: { nombre: "Reffinos",               logo: "reffinos.jpg", color: "#d64545" }
 };
 
+// Jugadores inventados para el portafolio. Marcadores y equipos, los de la liga.
 // goles: [equipo, "#dorsal Nombre", cantidad]
 // amarillas / rojas: [equipo, "#dorsal Nombre"]
 const JORNADAS = [
   { num: "1", fecha: "2026-10-22", descansa: "BAC", partidos: [
     { cancha: 1, local: "MIL", visita: "REF", gl: 3, gv: 0,
-      goles: [], amarillas: [["MIL", "Rodríguez Deras Marco Claudio"]], rojas: [] },
+      goles: [], amarillas: [["MIL", "Tadeo Rivas"]], rojas: [] },
     { cancha: 2, local: "LEN", visita: "LQN", gl: 4, gv: 1,
       goles: [],
-      amarillas: [["LEN", "Nozully Yunue Ulloa Del Hoyo"], ["LEN", "Rodríguez Teodoro Luis Alberto"], ["LEN", "Zepeda Villalobos Diego Emmanuel"]],
-      rojas: [["LEN", "Zepeda Villalobos Diego Emmanuel"]] }
+      amarillas: [["LEN", "Bruno Casillas"], ["LEN", "Iker Solano"], ["LEN", "Mateo Arce"]],
+      rojas: [["LEN", "Mateo Arce"]] }
   ]},
   { num: "2", fecha: "2026-10-29", descansa: "LQN", partidos: [
     { cancha: 1, local: "BAC", visita: "MIL", gl: 1, gv: 1,
-      goles: [["BAC", "#11 Armando Galeana", 1], ["MIL", "#2 Taver", 1]],
-      amarillas: [["BAC", "#7 Axelle"], ["BAC", "#99 Castañón"], ["BAC", "#30 Vilchis"], ["BAC", "#26 Uriel"], ["BAC", "#1 Toledano"]],
-      rojas: [["BAC", "#22 Fernando Bruja"], ["MIL", "#33 Abel"]] },
+      goles: [["BAC", "#11 Nicolás Vega", 1], ["MIL", "#2 Emilio Duarte", 1]],
+      amarillas: [["BAC", "#7 Gael Montes"], ["BAC", "#99 Leo Barrera"], ["BAC", "#30 Santino Cruz"], ["BAC", "#26 Dante Ochoa"], ["BAC", "#1 Joel Serrano"]],
+      rojas: [["BAC", "#22 Ciro Navarro"], ["MIL", "#33 Aarón Luna"]] },
     { cancha: 2, local: "REF", visita: "LEN", gl: 0, gv: 1,
-      goles: [["LEN", "#69 Gabo", 1]],
-      amarillas: [["REF", "#12 Barbara"], ["LEN", "#69 Gabo"], ["LEN", "#7 Darién"]], rojas: [] }
+      goles: [["LEN", "#69 Omar Peña", 1]],
+      amarillas: [["REF", "#12 Saúl Medina"], ["LEN", "#69 Omar Peña"], ["LEN", "#7 Ian Robles"]], rojas: [] }
   ]},
   // Jornadas 3 y 4: sin imagen. Los marcadores salen de restar las jornadas 1, 2 y 5
   // a la tabla oficial de la J5 (cuadran los 5 equipos). Qué partido fue en qué jornada
@@ -50,12 +51,12 @@ const JORNADAS = [
   ]},
   { num: "5", fecha: "2026-11-19", descansa: "LEN", partidos: [
     { cancha: 1, local: "BAC", visita: "REF", gl: 2, gv: 0,
-      goles: [["BAC", "#11 Armando Galeana", 1], ["BAC", "#27 Felipe Villafuerte", 1]],
-      amarillas: [["BAC", "#22 Fernando Santiago"], ["BAC", "#19 Mar Rodríguez"]],
-      rojas: [["BAC", "#30 Vilchis"]] },
+      goles: [["BAC", "#11 Nicolás Vega", 1], ["BAC", "#27 Hugo Tapia", 1]],
+      amarillas: [["BAC", "#22 Eric Salas"], ["BAC", "#19 Noé Campos"]],
+      rojas: [["BAC", "#30 Santino Cruz"]] },
     { cancha: 2, local: "MIL", visita: "LQN", gl: 6, gv: 4,
-      goles: [["MIL", "#10 Marcos Acosta", 1], ["MIL", "#7 Aletia", 1], ["MIL", "#8 Alexis Hernández", 4],
-              ["LQN", "#18 Ricardo Ruiz", 1], ["LQN", "#92 Francisco Bahena", 2], ["LQN", "#22 Aldair Mejía", 1]],
+      goles: [["MIL", "#10 Abril Soto", 1], ["MIL", "#7 Renata Gil", 1], ["MIL", "#8 Teo Márquez", 4],
+              ["LQN", "#18 Elías Franco", 1], ["LQN", "#92 Rubén Lara", 2], ["LQN", "#22 Pablo Nieto", 1]],
       amarillas: [], rojas: [] }
   ]}
 ];
