@@ -1,63 +1,59 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portal de alumnas · demo</title>
-<meta name="description" content="Demo de un portal para una academia de danza: la maestra da de alta alumnas, registra pagos y sube tareas; cada familia entra con su cuenta y ve solo lo de su hija. Datos de ejemplo.">
-<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Portal de alumnas · demo · Néstor Aguilar</title>
+<meta name="description" content="Demo de un portal para una academia de danza: cada alumna tiene su casillero. La maestra registra pagos y sube tareas; cada familia entra con su cuenta y ve solo lo de su hija. Datos de ejemplo.">
+<meta name="theme-color" content="#2b1a16"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#1b1715);--card:light-dark(#fffaf4,#26201d);--ink:light-dark(#2b211d,#efe4d8);--mut:light-dark(#6f6259,#b5a89c);--sal:light-dark(#A5A79B,#7d806f);--cre:light-dark(#E8D2B5,#3a302a);--vino:light-dark(#590907,#d9827d);--ok:light-dark(#4f6b45,#9fc28f);--line:light-dark(#e2d3c1,#3b322c)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:32px}h3{font-size:22px}
-.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:auto}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);background:var(--cre)}
-.nav b{font-family:"Cormorant Garamond",serif;font-size:22px}
-button,.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--vino);background:transparent;color:var(--vino);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.p{background:var(--vino)!important;color:var(--card)!important}
-:focus-visible{outline:3px solid var(--sal);outline-offset:2px}
-.hero{background:var(--cre);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero p{color:var(--mut);max-width:52ch}.pic{width:100%;max-width:420px;justify-self:end}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.card,.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.card{display:flex;flex-direction:column;gap:6px;min-height:170px}.g{color:var(--mut);font-size:14px}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gal div{aspect-ratio:3/4;border-radius:14px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-ul.l{list-style:none;padding:0;margin:10px 0 0}ul.l li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.n{white-space:nowrap;font-variant-numeric:tabular-nums}
-input,select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
-form.f{display:grid;gap:12px}form.f label{display:grid;gap:4px;font-size:14px;font-weight:500}
-.login{max-width:420px;margin:auto}
-.msg{font-size:14px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--sal) 22%,transparent)}.msg.err{background:color-mix(in srgb,var(--vino) 14%,transparent);color:var(--vino)}
-.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.tag.debe{background:color-mix(in srgb,var(--vino) 14%,transparent);color:var(--vino)}
-.acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}.acts button{min-height:40px;font-size:14px;padding:0 14px}
-.who{font-size:14px;color:var(--mut)}
-dialog{border:0;border-radius:20px;padding:24px;width:min(440px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0006}
-.demo{background:var(--sal);color:#fff;font-size:14px;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.demo a{color:#fff}.demo button{min-height:36px;font-size:14px;padding:0 14px;border-color:#fff;color:#fff}
-footer{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer svg{width:22px;height:22px;color:var(--sal)}footer a{color:inherit}
-[hidden]{display:none!important}
-@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.pic{justify-self:start;max-width:300px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{--pared:#efe3d3;--cal:#fbf5ec;--vino:#590907;--tinta:#2b1a16;--gris:#6b5850;--salvia:#a5a79b;--salv2:#4c5143;--crema:#e8d2b5;--mad:#b4783f;--mad2:#7c4b22;--oro:#c9a24f;--ser:"Bodoni Moda",Didot,Georgia,serif}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--pared);color:var(--tinta);font:400 16px/24px Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,h3{font-family:var(--ser);font-weight:600;text-wrap:balance}h1{font-size:44px;line-height:48px}h2{font-size:28px;line-height:36px}h3{font-size:20px;line-height:24px}a{color:inherit}
+button,.btn{font:600 16px/24px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 20px;border:0;border-radius:4px;background:#fff8;color:var(--vino);box-shadow:inset 0 0 0 1px #59090766;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:#fff}.p{background:var(--vino);color:#fff8ee;box-shadow:none}.p:hover{background:#3f0504}:focus-visible{outline:3px solid var(--vino);outline-offset:3px}
+[hidden]{display:none!important}.wrap{max-width:1136px;margin:auto}
+.demo{background:var(--tinta);color:#f2e3d2;font-size:14px;padding:4px 24px;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.demo span{margin-right:auto}.demo a{display:inline-flex;align-items:center;min-height:44px}.demo button{background:none;box-shadow:none;color:inherit;font-size:14px;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+/* ---- el salón ---- */
+.salon{position:relative;overflow:hidden;background:linear-gradient(#f5ebdd,#e6d6c2 448px);isolation:isolate}
+.duela{position:absolute;inset:448px 0 0;background:linear-gradient(#0003,#0000 64px),repeating-linear-gradient(90deg,#0000 0 78px,#5a331533 78px 80px),linear-gradient(#a86c37,#c98f55);z-index:-2}.duela::before{content:"";position:absolute;inset:0 0 auto;height:16px;background:#f7efe3;box-shadow:0 2px 4px #0004}
+.espejo{position:absolute;left:50%;top:80px;width:min(1200px,100% - 32px);height:336px;transform:translateX(-50%);z-index:-1;border:12px solid var(--mad);border-image:linear-gradient(135deg,#c98d50,#7c4b22 50%,#b97c42) 1;box-shadow:0 12px 24px #3c1e0a44;background:linear-gradient(112deg,#fff0 30%,#fffb 31% 37%,#fff0 38% 42%,#fff8 43% 45%,#fff0 46%),linear-gradient(90deg,#0000 33.2%,#78888a88 33.3% 33.5%,#0000 33.6% 66.4%,#78888a88 66.5% 66.7%,#0000 66.8%),radial-gradient(60% 90% at 78% 20%,#fff8e6,#0000),linear-gradient(#cfdbd8,#e4e3d8 62%,#c2986c 62.3%,#b98a5a)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1184px;margin:auto;padding:16px 24px;height:80px}.nav b{font:600 20px/24px var(--ser)}.nav b i{color:var(--vino);font-style:normal}
+.hero{max-width:1184px;margin:auto;padding:40px 48px 0;height:200px;display:flex;justify-content:space-between;gap:32px}.hero h1{color:var(--vino)}.hero p{max-width:32ch;margin-top:8px}
+.barra{position:relative;max-width:1184px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);height:320px}
+.barra::before{content:"";position:absolute;left:-50vw;right:-50vw;top:40px;height:16px;border-radius:8px;background:linear-gradient(#e6b27b,#b4783f 45%,#7c4b22);box-shadow:0 8px 8px #3c1e0a33}
+.par{position:relative;background:none!important;box-shadow:none;padding:0;min-height:0;height:320px;display:flex;flex-direction:column;justify-content:flex-start;color:var(--tinta);border-radius:8px}
+.par svg{display:block;margin:8px auto 0;height:264px;width:auto;transform-origin:50% 48px;transition:transform .5s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(8px 12px 8px #3c1e0a44);overflow:visible}.par:nth-child(1) svg{height:216px;transform-origin:50% 40px;margin-top:14px}.par:nth-child(2) svg{height:240px;margin-top:11px}.par:hover svg{transform:rotate(4deg)}.par[aria-pressed=true] svg{transform:rotate(0) scale(1.1)}
+.par span{position:absolute;left:0;right:0;bottom:0;font:600 20px/24px var(--ser);color:#fff6ea;padding-bottom:12px}.par[aria-pressed=true] span::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:4px;margin-left:-32px;background:#fff6ea}
+.clase{max-width:1184px;margin:auto;padding:24px 48px 40px;color:#2c1607;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:24px;align-items:center}.clase div{font-weight:600}.clase small{display:block;font-size:14px;line-height:20px;font-weight:400}
+/* ---- la zapatera ---- */
+.band{padding:56px 24px}.cruza{display:grid;grid-template-columns:336px minmax(0,1fr);gap:48px;align-items:center}.cruza p{margin:12px 0 20px;color:var(--gris)}.filas{display:flex;gap:12px;flex-wrap:wrap}
+.mueble{background:repeating-linear-gradient(0deg,#00000008 0 1px,#0000 1px 7px),linear-gradient(135deg,#c48a50,#a5692f);border-radius:4px;padding:12px;box-shadow:0 24px 40px #3c1e0a44,inset 0 2px 0 #ffffff55;display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:12px}.mueble.v{grid-template-columns:repeat(4,1fr)}
+.hueco{position:relative;display:flex;flex-direction:column;background:radial-gradient(90% 60% at 50% 72%,#8b5a30,#4a2a12 90%);box-shadow:inset 0 16px 16px #2009,inset 8px 0 12px #2006,inset -4px 0 8px #2004}
+.hueco svg{height:168px;width:auto;margin:12px auto -4px;filter:drop-shadow(0 12px 8px #1a0b02aa);overflow:visible}.v .hueco svg{height:120px}
+.placa{position:relative;background:linear-gradient(#f8f0e2,#eadbc3);padding:12px 16px 16px;display:grid;gap:4px;flex:1;align-content:start;box-shadow:0 -4px 0 #a5692f}.v .placa{padding:8px;text-align:center}.g{color:var(--gris);font-size:14px;line-height:20px;overflow-wrap:anywhere}
+.est{font-weight:600;color:var(--salv2)}.est.debe{color:#8c1210}.placa button{margin-top:8px;align-self:end}
+/* ---- lo de la familia ---- */
+.mia{display:grid;grid-template-columns:288px minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:40px}.mia .mueble{grid-template-columns:1fr}.mia .hueco svg{height:216px}
+.hoja{background:var(--cal);padding:24px;box-shadow:0 12px 24px #3c1e0a2b;position:relative}.talon{border-left:2px dashed #59090755;margin-left:0;background:radial-gradient(circle at 0 50%,var(--pared) 7px,#0000 8px) 0 0/16px 24px repeat-y,var(--cal);padding-left:32px;border:0}.tarea::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:28px;margin-left:-48px;background:#a5a79bbb;transform:rotate(-2deg)}
+.l li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #59090722}.l li:last-child{border:0}.l small{display:block;font-size:14px;line-height:20px;color:var(--gris)}.n{white-space:nowrap;font-weight:600}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}.cuenta{display:flex;gap:8px 32px;flex-wrap:wrap;margin-bottom:20px}.cuenta b{font-size:20px}
+/* ---- formularios ---- */
+input,select{font:inherit;min-height:48px;padding:0 12px;border:0;border-bottom:2px solid var(--vino);background:#fff;color:var(--tinta);width:100%;border-radius:4px 4px 0 0}input[type=file]{padding:12px}form.f{display:grid;gap:16px}form.f label{display:grid;gap:4px;font-size:14px;line-height:20px;font-weight:600}form.f input,form.f select{font-size:16px}
+.login{max-width:432px;margin:auto;padding:32px;background:var(--cal);box-shadow:0 24px 48px #3c1e0a33;border-top:8px solid var(--vino)}.login h2{margin-bottom:8px}.login form{margin:20px 0 8px}.login a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}.msg{font-size:14px;line-height:20px;padding:12px;background:#a5a79b44}.msg.err{background:#59090718;color:var(--vino)}
+dialog{border:0;border-top:8px solid var(--vino);padding:24px;width:min(440px,calc(100vw - 32px));background:var(--cal);color:var(--tinta);box-shadow:0 32px 64px #0006}dialog::backdrop{background:#2b1a16aa}.fin{display:flex;gap:8px;justify-content:flex-end}
+footer.band{background:var(--tinta);color:#dcc8b5;font-size:14px;padding:20px 24px;display:flex;align-items:center;gap:12px}footer svg{width:24px;height:24px;color:var(--crema)}footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:900px){.cruza,.mia{grid-template-columns:minmax(0,1fr)}.mia{gap:24px}.mueble.v{grid-template-columns:1fr 1fr}.clase{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){h1{font-size:28px;line-height:32px}h2{font-size:20px;line-height:28px}.demo{padding:4px 16px;gap:0 20px}.demo span{width:100%;margin:0;padding-top:8px}.nav{padding:16px}.hero{padding:32px 44px 0}.hero .btn{display:none}.barra{height:320px}.par svg{height:216px;margin-top:14px}.par:nth-child(1) svg{height:168px;transform-origin:50% 32px;margin-top:22px}.par:nth-child(2) svg{height:192px;margin-top:18px}.par span{font-size:16px}.clase{padding:20px 24px 32px;gap:16px}.clase .btn{grid-column:1/-1}.band{padding:40px 16px}#cuerpo>.mueble{grid-template-columns:1fr 1fr;padding:8px;gap:8px;margin:0 -8px}#cuerpo>.mueble .placa{padding:12px 8px}#cuerpo>.mueble svg{height:128px}.placa button{padding:8px;font-size:14px}.login{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div class="demo"><a href="../">← Portafolio</a><span>Demo con academia, alumnas y montos de ejemplo. Lo que agregues se queda solo en tu navegador.</span><button data-q="maestra">Entrar como maestra</button><button data-q="familia">Entrar como mamá</button></div>
-<div class="nav"><b>Estudio de Danza Plié</b><span id="navR"></span></div>
-
-<main id="v-inicio">
-<section class="band hero"><div><h1>Estudio de Danza Plié</h1><p>Clases de ballet para niñas y jóvenes en Guadalajara. Técnica, disciplina y festival de fin de curso.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="#clases">Ver clases y horarios</a><span class="btn">WhatsApp de la academia</span></div></div>
-<svg class="pic" viewBox="0 0 380 230" aria-label="Zapatillas de punta"><defs><linearGradient id="z" x1="0" x2="1"><stop offset="0" stop-color="#e9b9ae"/><stop offset="1" stop-color="#c98e84"/></linearGradient><g id="sh"><ellipse cx="0" cy="62" rx="70" ry="9" fill="#0002"/><path d="M-62 30c0-30 30-46 70-42 34 3 56 20 56 40 0 22-26 30-66 30-40 0-60-8-60-28z" fill="url(#z)"/><path d="M-40 18c10-18 50-22 70-6-18 8-50 12-70 6z" fill="#f6dcd4"/></g></defs><path d="M120 40C160 10 220 10 260 50S300 140 250 170" stroke="#590907" stroke-width="2.5" fill="none" opacity=".55"/><path d="M150 46c-30 40-10 100 40 120" stroke="#A5A79B" stroke-width="2.5" fill="none"/><use href="#sh" transform="translate(140 128) rotate(-12)"/><use href="#sh" transform="translate(250 142) rotate(8) scale(-1 1)"/></svg></section>
-<section class="band" id="clases"><div class="wrap"><h2>Clases y horarios</h2><div class="grid" style="margin-top:16px">
-<div class="card"><h3>Baby ballet</h3><p class="g">3 a 5 años · lunes y miércoles 16:00</p><span class="tag">$550 al mes</span></div>
-<div class="card"><h3>Infantil</h3><p class="g">6 a 10 años · martes y jueves 17:00</p><span class="tag">$650 al mes</span></div>
-<div class="card"><h3>Juvenil</h3><p class="g">11 a 16 años · lunes, miércoles y viernes 18:00</p><span class="tag">$750 al mes</span></div></div>
-<p class="g" style="margin-top:10px">Horarios y precios de ejemplo.</p></div></section>
-<section class="band"><div class="wrap"><h2>Galería</h2><div class="gal" style="margin-top:16px"><div style="background:linear-gradient(160deg,#E8D2B5,#c98e84)"></div><div style="background:linear-gradient(160deg,#A5A79B,#E8D2B5)"></div><div style="background:linear-gradient(160deg,#590907,#c98e84)"></div><div style="background:linear-gradient(160deg,#E8D2B5,#A5A79B)"></div></div><p class="g">Aquí van las fotos de las clases.</p></div></section>
-<section class="band"><div class="wrap cols"><div class="box"><h2>Cómo llegar</h2><p>Dirección de ejemplo, Guadalajara, Jalisco.</p><p class="g">En la página real va el mapa de Google con el botón "Cómo llegar".</p></div>
-<div class="box"><h2>Portal de alumnas</h2><p>Mamás, papás y maestra: entren para ver pagos y tareas.</p><a class="btn p" href="#entrar">Iniciar sesión</a></div></div></section>
-</main>
-
-<main id="v-entrar" class="band" hidden><div class="login box">
-<div id="pLogin"><h2>Iniciar sesión</h2><p class="g">Portal de alumnas · cuentas de prueba: <b>maestra@estudioplie.mx</b> / Plie2026 · <b>mariana@correo.com</b> / Valentina1</p>
+<div class="demo"><a href="../">Portafolio</a><span>Demo con alumnas y montos inventados</span><button data-q="maestra">Entrar como maestra</button><button data-q="familia">Entrar como mamá</button></div>
+<main id="v-inicio"><section class="salon" id="clases"><div class="espejo" aria-hidden="true"></div><div class="duela" aria-hidden="true"></div>
+<div class="nav"><b>Estudio de Danza <i>Plié</i></b><span id="navR"></span></div>
+<div class="hero"><div><h1>Ballet para niñas y jóvenes</h1><p>Toca unas zapatillas para ver su grupo, su horario y cuánto cuesta.</p></div></div>
+<div class="barra" id="barra" role="group" aria-label="Grupos"></div><div class="clase" id="clase" aria-live="polite"></div></section>
+<section class="band"><div class="wrap cruza"><div><h2>Cada alumna tiene su casillero</h2><p>Con el moño atado, el mes está pagado. Con los listones sueltos, falta. La maestra ve todos; cada familia abre solo el suyo.</p><div class="filas"><button class="p" data-q="maestra">Entrar como maestra</button><button data-q="familia">Entrar como mamá</button></div></div><div class="mueble v" id="muestra"></div></div></section></main>
+<main id="v-entrar" class="band" hidden><div class="login">
+<div id="pLogin"><h2>Iniciar sesión</h2><p class="g">Cuentas de prueba:<br><b>maestra@estudioplie.mx</b> con Plie2026<br><b>mariana@correo.com</b> con Valentina1</p>
 <form class="f" id="fL"><label>Correo <input id="lc" name="c" type="email" autocomplete="username" required></label><label>Contraseña <input id="lp" name="p" type="password" autocomplete="current-password" required></label><div id="eL"></div><button class="p">Entrar</button></form>
 <p style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px"><a href="#" id="aInv">¿Te invitaron? Crea tu contraseña</a><a href="#" id="aOlv">Olvidé mi contraseña</a></p></div>
 <div id="pInv" hidden><h2>Crea tu contraseña</h2><p class="g">Usa el correo con el que la maestra te dio de alta.</p>
@@ -66,41 +62,55 @@ footer{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;
 </div></main>
 
 <main id="v-app" class="band" hidden><div class="wrap">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px"><div><h2 id="tApp"></h2><div class="who" id="wApp"></div></div><div id="aApp" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+<div class="cab"><div><h2 id="tApp"></h2><div class="g" id="wApp"></div></div><div id="aApp" class="filas"></div></div>
 <div id="cuerpo"></div></div></main>
 
-<dialog id="dN"><form class="f" id="fN"><h3>Nueva alumna</h3><label>Nombre <input name="n" required></label><label>Grupo <select name="g"><option>Baby ballet</option><option>Infantil</option><option>Juvenil</option></select></label><label>Mamá o papá <input name="t" required></label><label>Correo de mamá o papá <input name="c" type="email" required></label><label>Mensualidad <input name="m" type="number" value="650" required></label><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-c>Cancelar</button><button class="p">Guardar e invitar</button></div></form></dialog>
-<dialog id="dP"><form class="f" id="fP"><h3 id="pT">Registrar pago</h3><label>Concepto <select name="c"><option>Mensualidad diciembre</option><option>Vestuario festival</option></select></label><label>Monto <input name="m" type="number" required></label><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-c>Cancelar</button><button class="p">Guardar</button></div></form></dialog>
-<dialog id="dT"><form class="f" id="fT"><h3>Subir tarea</h3><label>Grupo <select name="g"><option>Baby ballet</option><option>Infantil</option><option>Juvenil</option></select></label><label>Tarea <input name="x" required></label><label>Archivo (opcional) <input name="a" type="file"></label><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-c>Cancelar</button><button class="p">Subir</button></div></form></dialog>
+<dialog id="dN"><form class="f" id="fN"><h3>Nueva alumna</h3><label>Nombre <input name="n" required></label><label>Grupo <select name="g"><option>Baby ballet</option><option>Infantil</option><option>Juvenil</option></select></label><label>Mamá o papá <input name="t" required></label><label>Correo de mamá o papá <input name="c" type="email" required></label><label>Mensualidad <input name="m" type="number" value="650" required></label><div class="fin"><button type="button" data-c>Cancelar</button><button class="p">Guardar e invitar</button></div></form></dialog>
+<dialog id="dP"><form class="f" id="fP"><h3 id="pT">Registrar pago</h3><label>Concepto <select name="c"><option id="opM"></option><option>Vestuario festival</option></select></label><label>Monto <input name="m" type="number" required></label><div class="fin"><button type="button" data-c>Cancelar</button><button class="p">Guardar</button></div></form></dialog>
+<dialog id="dT"><form class="f" id="fT"><h3>Subir tarea</h3><label>Grupo <select name="g"><option>Baby ballet</option><option>Infantil</option><option>Juvenil</option></select></label><label>Tarea <input name="x" required></label><label>Archivo (opcional) <input name="a" type="file"></label><div class="fin"><button type="button" data-c>Cancelar</button><button class="p">Subir</button></div></form></dialog>
 <dialog id="dM"><p id="mTxt"></p><div style="text-align:right"><button class="p" data-c>Entendido</button></div></dialog>
 
-<footer class="band"><svg viewBox="0 0 46 44" aria-hidden="true"><polygon fill="currentColor" points="5,0 11.5,0 34,22.5 34,0 46,0 46,41"/><polygon fill="currentColor" points="41,44 34.5,44 12,21.5 12,44 0,44 0,3"/></svg><span>Demo hecha por Néstor Aguilar · <a href="../">volver al portafolio</a></span></footer>
+<footer class="band"><svg viewBox="0 0 46 44" aria-hidden="true"><polygon fill="currentColor" points="5,0 11.5,0 34,22.5 34,0 46,0 46,41"/><polygon fill="currentColor" points="41,44 34.5,44 12,21.5 12,44 0,44 0,3"/></svg><span>Hecho por Néstor Aguilar. <a href="../">Volver al portafolio</a></span></footer>
 
 <script>{
-const $=s=>document.querySelector(s),K='plie-demo-v1';
+const $=s=>document.querySelector(s),K='plie-demo-v2';
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const peso=n=>'$'+Number(n).toLocaleString('es-MX'),hoy=()=>new Date().toLocaleDateString('es-MX',{day:'numeric',month:'short'});
+const dia=n=>new Date(Date.now()-n*864e5).toLocaleDateString('es-MX',{day:'numeric',month:'short'}),MES=new Date().toLocaleDateString('es-MX',{month:'long'}),CM='Mensualidad '+MES;
 const base={us:[{c:'maestra@estudioplie.mx',p:'Plie2026',rol:'maestra',n:'Maestra'},{c:'mariana@correo.com',p:'Valentina1',rol:'familia',n:'Mariana López'},{c:'laura@correo.com',p:'Camila1',rol:'familia',n:'Laura Ortega'}],
 al:[{id:1,n:'Valentina Ruiz',g:'Infantil',t:'Mariana López',c:'mariana@correo.com',m:650},{id:2,n:'Regina Torres',g:'Juvenil',t:'Claudia Torres',c:'claudia@correo.com',m:750},{id:3,n:'Sofía Méndez',g:'Baby ballet',t:'Ana Méndez',c:'ana@correo.com',m:550},{id:4,n:'Camila Ortega',g:'Infantil',t:'Laura Ortega',c:'laura@correo.com',m:650}],
-pa:[{a:1,c:'Mensualidad diciembre',m:650,f:'1 dic'},{a:2,c:'Mensualidad diciembre',m:750,f:'2 dic'},{a:2,c:'Vestuario festival',m:480,f:'2 dic'}],
-ta:[{g:'Infantil',x:'Practicar pliés en primera y segunda, 3 series',f:'1 dic'},{g:'Juvenil',x:'Video de la coreografía del festival, minuto 1 a 2',f:'30 nov'},{g:'Baby ballet',x:'Puntas y talones con la canción de clase',f:'29 nov'}]};
+pa:[{a:1,c:CM,m:650,f:hoy()},{a:2,c:CM,m:750,f:hoy()},{a:2,c:'Vestuario festival',m:480,f:hoy()}],
+ta:[{g:'Infantil',x:'Practicar pliés en primera y segunda, 3 series',f:dia(2)},{g:'Juvenil',x:'Video de la coreografía del festival, minuto 1 a 2',f:dia(3)},{g:'Baby ballet',x:'Puntas y talones con la canción de clase',f:dia(4)}]};
 let D=JSON.parse(JSON.stringify(base)),yo=null,act=null;
 try{const s=localStorage.getItem(K);if(s)D=JSON.parse(s)}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
 try{const u=sessionStorage.getItem(K+'u');if(u)yo=D.us.find(x=>x.c===u)||null}catch(e){}
-const aviso=t=>{$('#mTxt').textContent=t;$('#dM').showModal()};
-const pagado=a=>D.pa.some(p=>p.a===a.id&&p.c.startsWith('Mensualidad'));
+$('#opM').textContent=CM;const aviso=t=>{$('#mTxt').textContent=t;$('#dM').showModal()};
+const pagado=a=>D.pa.some(p=>p.a===a.id&&p.c===CM);
 /* En la versión real esto lo hace la base de datos (RLS): la familia solo recibe sus filas */
 const misAl=()=>yo.rol==='maestra'?D.al:D.al.filter(a=>a.c===yo.c);
-function maestra(){$('#tApp').textContent='Panel de la maestra';$('#wApp').textContent='Sesión: '+yo.c+' · ve a todas las alumnas';
-$('#aApp').innerHTML='<button id="bT">Subir tarea</button><button class="p" id="bN">+ Nueva alumna</button><button id="bS">Cerrar sesión</button>';
-$('#cuerpo').innerHTML='<div class="grid">'+misAl().map(a=>`<div class="card"><h3>${esc(a.n)}</h3><div class="g">${esc(a.g)} · ${esc(a.t)}<br>${esc(a.c)}</div><span class="tag ${pagado(a)?'':'debe'}">${pagado(a)?'Diciembre pagado':'Debe diciembre · '+peso(a.m)}</span>${D.us.some(u=>u.c===a.c)?'':'<span class="g">Invitación enviada, sin contraseña aún</span>'}<div class="acts"><button data-p="${a.id}">Registrar pago</button></div></div>`).join('')+'</div>';
+
+/* Zapatillas vistas de frente, con la punta hacia abajo. Un solo dibujo para la barra y los casilleros. */
+const TON={'Baby ballet':['#f6c9c0','#e39a90','#fbe4dd'],'Infantil':['#eab49f','#c67c66','#f7d9cb'],'Juvenil':['#e3a396','#a9564b','#f8d3c9']};let nz=0;
+function zapas(g,modo){const[a,b,c]=TON[g]||TON.Infantil,i='z'+nz++,punta=g==='Juvenil',pie=punta?'M32 84C17 84 11 112 12 148C13 188 20 226 23 238Q33 244 43 238C48 224 55 188 55 150C55 110 47 84 32 84Z':'M32 84C17 84 11 112 12 148C13 190 20 230 33 236C46 230 55 190 55 150C55 110 47 84 32 84Z';
+const z=`<path d="${pie}" fill="url(#${i})"/><path d="M33 94C22 94 19 116 20 142C21 164 26 172 34 172C42 172 48 162 48 142C48 114 43 94 33 94Z" fill="#6d3a30"/><path d="M33 100C25 100 23 118 24 140C25 156 28 162 34 162C40 162 44 154 44 140C44 116 40 100 33 100Z" fill="${c}"/><path d="M19 130Q34 138 49 129L49 139Q34 148 20 140Z" fill="${a}" stroke="${b}" stroke-width=".8"/><path d="M33 94C22 94 19 116 20 142C21 164 26 172 34 172C42 172 48 162 48 142C48 114 43 94 33 94Z" fill="none" stroke="${b}" stroke-width="2"/>${punta?`<path d="M22 222Q33 228 45 221M30 176Q34 180 38 176" stroke="${b}" fill="none" stroke-width="1.6"/>`:`<path d="M33 234L31 216M28 231L26 217M38 231L38 217M33 176l-3 7m3-7l4 7" stroke="${b}" fill="none" stroke-width="1.4"/>`}<path d="M17 116C14 150 20 196 26 220" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const mono=`<path d="M66 82C48 58 30 66 36 78C40 88 56 86 66 82C76 86 94 88 98 78C102 66 84 58 66 82Z" fill="${a}" stroke="${b}" stroke-width="1.6"/><path d="M62 84C56 100 54 112 46 122L56 120L60 126C64 112 66 98 66 86C68 98 72 112 76 124L81 118L90 120C80 110 76 98 70 84Z" fill="${a}" stroke="${b}" stroke-width="1.4"/><rect x="60" y="76" width="12" height="12" rx="4" fill="${b}"/>`;
+const suelto=`<path d="M24 100C4 120 -6 150 6 180S-4 224 4 246" stroke="${b}" stroke-width="7" fill="none"/><path d="M24 100C4 120 -6 150 6 180S-4 224 4 246" stroke="${a}" stroke-width="5" fill="none"/><path d="M110 100C130 124 140 148 128 178S138 220 130 250" stroke="${b}" stroke-width="7" fill="none"/><path d="M110 100C130 124 140 148 128 178S138 220 130 250" stroke="${a}" stroke-width="5" fill="none"/>`;
+const cuelga=`<path d="M34 96C36 70 56 54 58 34M98 96C96 70 76 54 74 34" stroke="${b}" stroke-width="8" fill="none"/><path d="M34 96C36 70 56 54 58 34M98 96C96 70 76 54 74 34" stroke="${a}" stroke-width="6" fill="none"/><path d="M52 32Q66 24 80 32L80 54Q66 46 52 54Z" fill="${a}" stroke="${b}" stroke-width="1.4"/>`;
+return `<svg viewBox="0 ${modo==='barra'?0:56} 132 ${modo==='barra'?250:188}" aria-hidden="true"><defs><linearGradient id="${i}" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset=".35" stop-color="${c}"/><stop offset=".7" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${modo==='suelto'?suelto:''}<g>${z}</g><g transform="translate(132) scale(-1 1)">${z}</g>${modo==='barra'?cuelga:modo==='atado'?mono:''}</svg>`}
+const CL={'Baby ballet':['3 a 5 años','Lunes y miércoles','16:00',550],'Infantil':['6 a 10 años','Martes y jueves','17:00',650],'Juvenil':['11 a 16 años','Lunes, miércoles y viernes','18:00',750]};
+function clase(g){document.querySelectorAll('.par').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));const[e,d,h,m]=CL[g];$('#clase').innerHTML=`<div><small>${g}</small>${e}</div><div><small>${d}</small>${h}</div><div><small>Precio de ejemplo</small>${peso(m)} al mes</div><a class="btn p" href="#entrar">Entrar al portal</a>`}
+$('#barra').innerHTML=Object.keys(CL).map(g=>`<button class="par" type="button" data-g="${g}">${zapas(g,'barra')}<span>${g}</span></button>`).join('');$('#barra').onclick=e=>{const b=e.target.closest('.par');if(b)clase(b.dataset.g)};
+const hueco=(a,x='')=>`<div class="hueco">${zapas(a.g,pagado(a)?'atado':'suelto')}<div class="placa"><h3>${esc(a.n)}</h3>${x}</div></div>`;
+function maestra(){const A=misAl(),deben=A.filter(a=>!pagado(a));$('#tApp').textContent='Los casilleros del salón';$('#wApp').textContent='Maestra, tú ves a todas las alumnas';
+$('#aApp').innerHTML='<button id="bT">Subir tarea</button><button class="p" id="bN">Nueva alumna</button><button id="bS">Salir</button>';
+$('#cuerpo').innerHTML=`<p class="cuenta"><span><b>${A.length-deben.length} de ${A.length}</b> ya pagaron ${MES}</span>${deben.length?`<span>Faltan <b>${peso(deben.reduce((s,a)=>s+a.m,0))}</b> por cobrar</span>`:''}</p><div class="mueble">`+A.map(a=>hueco(a,`<div class="g">${esc(a.g)}, hija de ${esc(a.t)}</div><div class="est ${pagado(a)?'':'debe'}">${pagado(a)?'Pagó '+MES:'Debe '+peso(a.m)}</div>${D.us.some(u=>u.c===a.c)?'':'<div class="g">Invitación enviada</div>'}<button data-p="${a.id}">Registrar pago</button>`)).join('')+'</div>';
 $('#bN').onclick=()=>$('#dN').showModal();$('#bT').onclick=()=>$('#dT').showModal();$('#bS').onclick=salir;}
-function familia(){const mias=misAl();$('#tApp').textContent='Hola, '+yo.n;$('#wApp').textContent='Sesión: '+yo.c+' · solo ves lo de tu familia';
-$('#aApp').innerHTML='<button id="bS">Cerrar sesión</button>';
+function familia(){const mias=misAl();$('#tApp').textContent='Hola, '+yo.n.split(' ')[0];$('#wApp').textContent='Aquí solo ves lo de tu familia';
+$('#aApp').innerHTML='<button id="bS">Salir</button>';
 $('#cuerpo').innerHTML=mias.length?mias.map(a=>{const p=D.pa.filter(x=>x.a===a.id),t=D.ta.filter(x=>x.g===a.g);
-return `<div class="cols" style="margin-bottom:20px"><div class="box"><h3>${esc(a.n)} · ${esc(a.g)}</h3><span class="tag ${pagado(a)?'':'debe'}" style="margin-top:8px;display:inline-block">${pagado(a)?'Diciembre pagado':'Debe diciembre · '+peso(a.m)}</span><ul class="l">${p.map(x=>`<li><span>${esc(x.c)} · ${esc(x.f)}</span><span class="n">${peso(x.m)}</span></li>`).join('')||'<li>Sin pagos registrados</li>'}</ul></div>
-<div class="box"><h3>Tareas de ${esc(a.g)}</h3><ul class="l">${t.map(x=>`<li><span>${esc(x.x)}${x.a?' · '+esc(x.a):''}</span><span class="n">${esc(x.f)}</span></li>`).join('')||'<li>Sin tareas</li>'}</ul></div></div>`}).join(''):'<p>No hay alumnas ligadas a tu correo.</p>';
+return `<div class="mia"><div class="mueble">${hueco(a,`<div class="g">Grupo ${esc(a.g)}</div><div class="est ${pagado(a)?'':'debe'}">${pagado(a)?'Listo, '+MES+' está pagado':'Debes '+MES+': '+peso(a.m)}</div>`)}</div><div class="hoja talon"><h3>Pagos</h3><ul class="l">${p.map(x=>`<li><span>${esc(x.c)}<small>${esc(x.f)}</small></span><span class="n">${peso(x.m)}</span></li>`).join('')||'<li>Todavía no hay pagos.</li>'}</ul></div>
+<div class="hoja tarea"><h3>Para practicar en casa</h3><ul class="l">${t.map(x=>`<li><span>${esc(x.x)}<small>${esc(x.f)}${x.a?', '+esc(x.a):''}</small></span></li>`).join('')||'<li>Sin tareas esta semana.</li>'}</ul></div></div>`}).join(''):'<p>No hay alumnas ligadas a tu correo.</p>';
 $('#bS').onclick=salir;}
 function salir(){yo=null;try{sessionStorage.removeItem(K+'u')}catch(e){}location.hash='inicio';}
 function nav(){$('#navR').innerHTML=yo?`<a class="btn" href="#app">Mi portal</a>`:`<a class="btn p" href="#entrar">Iniciar sesión</a>`;}
@@ -125,5 +135,6 @@ $('#fN').onsubmit=e=>{e.preventDefault();const f=e.target,c=f.c.value.trim().toL
 aviso('Listo. Se le enviaría una invitación a '+c+'. Para probarlo: cierra sesión, entra a "¿Te invitaron? Crea tu contraseña" con ese correo y verás solo a esta alumna.');};
 $('#fP').onsubmit=e=>{e.preventDefault();D.pa.push({a:act,c:e.target.c.value,m:+e.target.m.value,f:hoy()});save();$('#dP').close();maestra();};
 $('#fT').onsubmit=e=>{e.preventDefault();const f=e.target;D.ta.unshift({g:f.g.value,x:f.x.value.trim(),a:f.a.files[0]?.name||'',f:hoy()});save();f.reset();$('#dT').close();aviso('Tarea publicada para el grupo '+f.g.value+'. Las mamás de ese grupo ya la ven.');};
+clase('Infantil');$('#muestra').innerHTML=base.al.map(a=>hueco(a)).join('');
 ver();
 }</script></body></html>
