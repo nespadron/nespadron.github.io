@@ -5,6 +5,7 @@
 //  2. EXPLORAR  — la persona gira, filtra, escoge lugares y ve la cancha desde su asiento.
 import * as THREE from 'three';
 import { crearMotor } from './motor.js';
+import { curtir } from './realismo.js';
 import { construirJalisco, limitarCamara, geoPersona, enContorno } from './espacio-jalisco.js';
 import { consultar, ESTADOS, pesos } from './datos.js';
 
@@ -17,7 +18,11 @@ const motor = crearMotor($('#lienzo'));
 const J = construirJalisco({ ligero: movil });
 motor.escena.add(J.plano, J.solido, J.techo, J.lugares, J.luces, J.partido);
 // Alrededores reales (OpenStreetMap); si el archivo no llega, se arma la ciudad genérica.
-fetch('./datos/entorno.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => J.armarAlrededores(d));
+fetch('./datos/entorno.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { J.armarAlrededores(d); for (const m of J.mats.solidos) curtir(m, m.userData.tipo ?? 'obra', movil); motor.sombrear(); });
+for (const m of J.mats.solidos) curtir(m, m.userData.tipo ?? 'obra', movil);
+for (const m of J.mats.techo) curtir(m, 'techo', movil);
+if (movil) J.partido.traverse((o) => { o.castShadow = false; }); // las sombras del celular están fijas: los que corren no dejan la suya tirada
+for (const m of J.mats.lineas) m.toneMapped = false; // el plano conserva su azul exacto
 const rejilla = new THREE.GridHelper(1800, 90, 0x1558c9, 0x0c1c3d);
 rejilla.position.y = -0.7; rejilla.material.transparent = true; rejilla.material.opacity = 0.4; motor.escena.add(rejilla);
 
@@ -72,7 +77,7 @@ const uTiempo = { value: 0 }, uFiesta = { value: 0 }, aficion = [];
       float salto = max(0.0, sin(uTiempo * (1.6 + fract(fase * 3.1) * 2.6) + fase));
       transformed.y += salto * (0.03 + 0.05 * step(5.5, fase) + uFiesta * 0.42);`);
   };
-  J.mats.lugares.push(matA);
+  J.mats.lugares.push(matA); for (const m of J.mats.lugares) curtir(m, 'lugar', movil);
   const o = new THREE.Object3D();
   for (const m of J.mallas) {
     if (m.userData.nivel === 'PALCO') continue;
@@ -123,6 +128,7 @@ function revelar() {
   J.luces.visible = J.luces.userData.on && solido > 0.6; J.partido.visible = solido > 0.6;
   opacidad(J.mats.lugares, lugares); J.lugares.visible = lugares > 0.01;
   opacidad(J.mats.techo, techo * techoAhora); J.techo.visible = techo * techoAhora > 0.01;
+  const sombra = (J.solido.visible ? 1 : 0) + (J.techo.visible ? 2 : 0); if (sombra !== revelar.s) { revelar.s = sombra; motor.sombrear(); }
 }
 
 const pin = $('#pin'), tarjetas = $$('.tarjeta'), pasos = $$('.riel button');
@@ -265,16 +271,18 @@ grupo('[data-nivel]', (b) => {
 });
 
 // ---------- Horario: la luz real según la hora de Guadalajara, o la que escojas ----------
-function horaGDL() { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':'); return +p[0] + p[1] / 60; }
+const horaFija = parseFloat(new URLSearchParams(location.search).get('hora')); // ?hora=17.5 para verlo a otra hora
+function horaGDL() { if (horaFija >= 0) return horaFija; const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':'); return +p[0] + p[1] / 60; }
 const porHora = () => { const h = horaGDL(); return h >= 7.4 && h < 16.9 ? 'dia' : h >= 16.9 && h < 18.4 ? 'tarde' : 'noche'; }; // en noviembre el sol se mete ~18:05
 let horarioElegido = 'ahora';
 // v0.5: sin botones. La luz es la de la hora real; cada minuto se revisa.
-function ponerHorario() { const real = porHora(); if (real === horarioElegido) return; horarioElegido = real; motor.horario(real); J.ponerNoche(real === 'noche'); }
+function ponerHorario() { const real = porHora(), h = horaGDL(), clave = real + Math.floor(h * 6); if (clave === horarioElegido) return; horarioElegido = clave; motor.horario(real, h); J.ponerNoche(real === 'noche'); } // cada 10 min el sol se mueve a donde anda
 horarioElegido = ''; ponerHorario(); setInterval(ponerHorario, 60000);
 
 // ---------- Panel de celular: se pliega para ver el estadio ----------
 const panel = $('.panel');
 function plegar(si) { panel.classList.toggle('plegado', si); $('#manija').setAttribute('aria-expanded', String(!si)); }
+if (movil) plegar(true); // v0.8: primero se ve el estadio; el panel se abre al tocarlo
 $('#manija').addEventListener('click', () => plegar(!panel.classList.contains('plegado')));
 grupo('[data-color]', (b) => { E.color = b.dataset.color; document.body.dataset.color = E.color; pintarTodo(); });
 $('#techo').addEventListener('click', (e) => { E.techo = !E.techo; e.currentTarget.classList.toggle('activo', E.techo); e.currentTarget.setAttribute('aria-pressed', E.techo); });
@@ -292,7 +300,7 @@ let corrimiento = 0, subida = 0;
 function encuadrar(k) {
   const meta = E.modo === 'explorar' && !movil ? 183 : 0;
   const w = motor.lienzo.clientWidth, h = motor.lienzo.clientHeight;
-  const metaY = movil ? (E.modo === 'explorar' ? h * 0.2 : E.modo === 'historia' ? h * 0.13 : 0) : 0; // en celular, lo que tapa es la parte de abajo
+  const metaY = movil ? (E.modo === 'explorar' ? h * (panel.classList.contains('plegado') ? 0.02 : 0.2) : E.modo === 'historia' ? h * 0.13 : 0) : 0; // en celular, lo que tapa es la parte de abajo
   corrimiento += (meta - corrimiento) * k; subida += (metaY - subida) * k;
   if (Math.abs(corrimiento) < 0.5 && Math.abs(subida) < 0.5) motor.camara.clearViewOffset(); else motor.camara.setViewOffset(w, h, corrimiento, subida, w, h);
 }
@@ -313,7 +321,7 @@ function cuadro() {
   if (pendiente) { ponerHover(motor.lugarEn(pendiente.clientX, pendiente.clientY, visibles()), pendiente); pendiente = null; }
   encuadrar(k);
   revelar();
-  motor.render.render(motor.escena, motor.camara);
+  motor.render.render(motor.escena, motor.camara); motor.cuidar(ahora);
 }
 cuadro();
 $('#carga').classList.add('lista');

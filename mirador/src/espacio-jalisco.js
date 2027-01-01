@@ -12,6 +12,7 @@
 //  - Las MEDIDAS en metros, las secciones y la numeración son aproximadas
 //    o inventadas para la demostración. No es un plano.
 import * as THREE from 'three';
+import { curtir } from './realismo.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const TAU = Math.PI * 2;
@@ -133,8 +134,8 @@ function texturaCancha() {
   const E = 16, w = 68 * E, h = 105 * E, c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d');
   // Franjas de corte (como las deja la podadora) + miles de briznas de otro tono + desgaste en las áreas.
-  for (let i = 0; i < 20; i++) { g.fillStyle = i % 2 ? '#3a8f46' : '#2f7f3c'; g.fillRect(0, (i * h) / 20, w, h / 20 + 1); }
-  const tonos = ['rgba(74,140,62,.55)', 'rgba(34,98,46,.55)', 'rgba(96,158,72,.35)', 'rgba(28,80,38,.4)'];
+  for (let i = 0; i < 20; i++) { g.fillStyle = i % 2 ? '#5b8a43' : '#4c7a39'; g.fillRect(0, (i * h) / 20, w, h / 20 + 1); }
+  const tonos = ['rgba(104,142,72,.5)', 'rgba(56,94,44,.5)', 'rgba(132,158,86,.32)', 'rgba(44,76,36,.4)'];
   for (let i = 0; i < 90000; i++) { g.fillStyle = tonos[i % 4]; g.fillRect(Math.random() * w, Math.random() * h, 1.5, 2.5 + Math.random() * 3); }
   for (const [cx, cy, r] of [[w / 2, 2.5 * E, 9 * E], [w / 2, h - 2.5 * E, 9 * E], [w / 2, h / 2, 6 * E]]) { // tierra donde más se pisa
     const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, 'rgba(120,98,60,.32)'); gr.addColorStop(1, 'rgba(120,98,60,0)'); g.fillStyle = gr; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
@@ -246,7 +247,7 @@ function alrededores(grupo, mat, conMapa, ligero, datos) {
     casas.push([x + (Math.random() - 0.5) * 3, z + (Math.random() - 0.5) * 3, 3 + Math.floor(Math.random() * 3) * 3 + Math.random()]);
   }
   const tonos = ['#d9c7a8', '#c47a55', '#ece6da', '#d79a7f', '#b9a58a', '#e6d3b3', '#9f6f55'].map((c) => new THREE.Color(c));
-  const manz = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), mat('#ffffff'), casas.length);
+  const manz = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), mat('#ffffff', { userData: { tipo: 'ciudad' } }), casas.length);
   casas.forEach(([x, z, h], i) => { o.position.set(x, -0.5, z); o.rotation.set(0, 0, 0); o.scale.set(paso * 0.82, h, paso * 0.82); o.updateMatrix(); manz.setMatrixAt(i, o.matrix); manz.setColorAt(i, tonos[i % tonos.length]); });
   o.scale.set(1, 1, 1); grupo.add(manz);
 }
@@ -321,7 +322,7 @@ function entornoReal(grupo, mat, conMapa, ligero, D) {
     casas.push([x, z, 3 + Math.floor(Math.random() * 3) * 3 + Math.random()]);
   }
   casas.forEach(([x, z, h], i) => { porTono[i % tonos.length].push(caja.clone().scale(paso * 0.78, h, paso * 0.78).translate(x, -0.5, z)); });
-  porTono.forEach((gs, i) => { if (!gs.length) return; const m = new THREE.Mesh(mergeGeometries(gs.map((g) => g.index ? g.toNonIndexed() : g)), mat(tonos[i])); m.castShadow = m.receiveShadow = true; grupo.add(m); });
+  porTono.forEach((gs, i) => { if (!gs.length) return; const m = new THREE.Mesh(mergeGeometries(gs.map((g) => g.index ? g.toNonIndexed() : g)), mat(tonos[i], { userData: { tipo: 'ciudad' } })); m.castShadow = m.receiveShadow = true; grupo.add(m); });
   // Plaza de Toros Nuevo Progreso, vecina del estadio
   if (D.plaza_toros) { const g = new THREE.ExtrudeGeometry(forma(D.plaza_toros.p), { depth: 14, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, -0.5, 0); const m = new THREE.Mesh(g, mat('#d8d0c2')); m.castShadow = m.receiveShadow = true; grupo.add(m); }
 }
@@ -338,9 +339,9 @@ export function construirJalisco({ ligero = false } = {}) {
   // Suelo de la cancha: óvalo de pasto oscuro + cancha con sus líneas
   const r0 = anillo(0.3), forma = new THREE.Shape();
   for (let i = 0; i < M; i += 2) (i ? forma.lineTo(r0.x[i], r0.z[i]) : forma.moveTo(r0.x[i], r0.z[i]));
-  const pastoFuera = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#255f34'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 9000; i++) { g.fillStyle = i % 2 ? 'rgba(60,120,60,.5)' : 'rgba(20,70,35,.5)'; g.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 3); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.12, 0.12); return t; })();
+  const pastoFuera = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#4a6b36'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 9000; i++) { g.fillStyle = i % 2 ? 'rgba(60,120,60,.5)' : 'rgba(20,70,35,.5)'; g.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 3); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.12, 0.12); return t; })();
   const ovalo = new THREE.Mesh(new THREE.ShapeGeometry(forma), mat('#ffffff', { map: pastoFuera })); ovalo.rotation.x = -Math.PI / 2; ovalo.position.y = 0.02; solido.add(ovalo);
-  const cancha = new THREE.Mesh(new THREE.PlaneGeometry(68, 105), new THREE.MeshLambertMaterial({ map: texturaCancha(), transparent: true })); // Lambert: recibe luz y sombra del techo
+  const cancha = new THREE.Mesh(new THREE.PlaneGeometry(68, 105), curtir(new THREE.MeshLambertMaterial({ map: texturaCancha(), transparent: true }), 'pasto', ligero)); // Lambert: recibe luz y sombra del techo
   cancha.rotation.x = -Math.PI / 2; cancha.position.y = 0.06; solido.add(cancha); mats.solidos.push(cancha.material);
   for (const s of [-1, 1]) { // porterías
     const marco = new THREE.Group(), tubo = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true }); mats.solidos.push(tubo);

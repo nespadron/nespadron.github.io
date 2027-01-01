@@ -4,6 +4,7 @@
 // quedó debajo del cursor). No sabe nada del Jalisco.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { crearCielo, solEn, NOCHE } from './realismo.js';
 
 export function crearMotor(contenedor) {
   const escena = new THREE.Scene();
@@ -15,6 +16,7 @@ export function crearMotor(contenedor) {
   const movil = matchMedia('(max-width: 760px)').matches;
   render.setPixelRatio(Math.min(devicePixelRatio || 1, movil ? 1.5 : 2));
   render.outputColorSpace = THREE.SRGBColorSpace;
+  render.toneMapping = THREE.ACESFilmicToneMapping; // v0.8: la luz se comporta como en una cámara, no se quema ni se ve plana
   contenedor.appendChild(render.domElement);
 
   // La rueda del mouse mueve la página (la historia va con el scroll).
@@ -30,11 +32,11 @@ export function crearMotor(contenedor) {
   // sombras largas, un lado de la tribuna iluminado y el otro en penumbra.
   const hemi = new THREE.HemisphereLight(0xb9c8ee, 0x3b2f2a, 1.05); escena.add(hemi);
   const sol = new THREE.DirectionalLight(0xffd3a1, 2.4); sol.position.set(-150, 95, 110);
-  if (!movil) { // en celular las sombras cuestan mucho: solo en computadora
-    render.shadowMap.enabled = true; render.shadowMap.type = THREE.PCFSoftShadowMap;
-    sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.5;
-    Object.assign(sol.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 20, far: 520 }); sol.shadow.camera.updateProjectionMatrix();
-  }
+  // v0.8: en celular también hay sombras, pero se calculan una sola vez (con cada cambio de hora o de techo), no en cada cuadro.
+  render.shadowMap.enabled = true; render.shadowMap.type = movil ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; render.shadowMap.autoUpdate = !movil;
+  sol.castShadow = true; sol.shadow.mapSize.set(movil ? 1536 : 3072, movil ? 1536 : 3072); sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.35;
+  Object.assign(sol.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 20, far: 520 }); sol.shadow.camera.updateProjectionMatrix();
+  const sombrear = () => { render.shadowMap.needsUpdate = true; };
   escena.add(sol);
   const relleno = new THREE.DirectionalLight(0x86a2ff, 0.4); relleno.position.set(140, 60, -120); escena.add(relleno);
 
@@ -42,40 +44,28 @@ export function crearMotor(contenedor) {
   // Empieza invisible (el plano es azul sobre negro) y aparece con el concreto.
   // HORARIOS (v0.4): día, tarde y noche. "Ahora" escoge solo según la hora real de Guadalajara.
   const HORARIOS = {
-    dia:   { cielo: ['#2f6fd1', '#86b6ea', '#dfeaf3', '#5b6670'], bruma: '#a9c1d8', sol: [0xfff3df, 2.7, [-90, 210, 80]], hemi: [0xcfe2ff, 0x5a4d3f, 1.2], relleno: 0.35 },
-    tarde: { cielo: ['#13224a', '#5d6f9e', '#f2a35c', '#2b2231'], bruma: '#4a4862', sol: [0xffd3a1, 2.4, [-150, 95, 110]], hemi: [0xb9c8ee, 0x3b2f2a, 1.05], relleno: 0.4 },
-    noche: { cielo: ['#02040b', '#08122a', '#1a2846', '#04060b'], bruma: '#0a1120', sol: [0x9fb4ff, 0.18, [120, 160, -60]], hemi: [0x5470a8, 0x0a0c12, 0.28], relleno: 0.08 },
+    dia:   { cielo: ['#1f5fb8', '#6ea6dc', '#dbe6ec', '#8d9297'], bruma: '#b9cad6', sol: [0xfff0d8, 3.9], hemi: [0xbfd8ff, 0x8a7a62, 1.5], relleno: 0.3, expo: 0.98, nubes: 0.85, estrellas: 0 },
+    tarde: { cielo: ['#1a2f63', '#7d86ad', '#f7b06c', '#4b3b3c'], bruma: '#b39c93', sol: [0xffcf9e, 3.7], hemi: [0xb4c0e4, 0x77604e, 1.45], relleno: 0.45, expo: 1.02, nubes: 0.9, estrellas: 0 },
+    noche: { cielo: ['#02040b', '#070f22', '#1c2742', '#04060b'], bruma: '#0d1526', sol: [0x9fb4ff, 0.22], hemi: [0x5470a8, 0x12131a, 0.42], relleno: 0.1, expo: 1.12, nubes: 0.35, estrellas: 1 },
   };
-  const R = 1000, geoCielo = new THREE.SphereGeometry(R, 48, 24), c = new THREE.Color();
-  geoCielo.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(geoCielo.attributes.position.count * 3), 3));
-  function pintarCielo([ar, me, ho, ab]) {
-    const arriba = new THREE.Color(ar), medio = new THREE.Color(me), horizonte = new THREE.Color(ho), abajo = new THREE.Color(ab);
-    const pc = geoCielo.attributes.position, cc = geoCielo.attributes.color;
-    for (let i = 0; i < pc.count; i++) {
-      const h = pc.getY(i) / R;
-      if (h < 0) c.copy(horizonte).lerp(abajo, Math.min(1, -h * 4));
-      else if (h < 0.16) c.copy(horizonte).lerp(medio, h / 0.16);
-      else c.copy(medio).lerp(arriba, Math.min(1, (h - 0.16) / 0.55));
-      cc.setXYZ(i, c.r, c.g, c.b);
-    }
-    cc.needsUpdate = true;
-  }
-  const cielo = new THREE.Mesh(geoCielo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, opacity: 0, depthWrite: false, fog: false }));
-  cielo.renderOrder = -1; escena.add(cielo);
-  // El cielo viaja con la cámara: si se quedara fijo, al alejarte el plano lejano de la cámara lo recortaría.
-  cielo.onBeforeRender = (r, s, cam) => { cielo.position.copy(cam.position); cielo.updateMatrixWorld(); };
-  const NEGRO = new THREE.Color('#030407'), BRUMA = new THREE.Color('#4a4862');
-  let horarioActual = 'tarde';
-  function horario(nombre) {
-    const h = HORARIOS[nombre]; if (!h) return; horarioActual = nombre;
-    pintarCielo(h.cielo); BRUMA.set(h.bruma);
-    sol.color.setHex(h.sol[0]); sol.intensity = h.sol[1]; sol.position.set(...h.sol[2]);
-    hemi.color.setHex(h.hemi[0]); hemi.groundColor.setHex(h.hemi[1]); hemi.intensity = h.hemi[2]; relleno.intensity = h.relleno;
+  const cielo = crearCielo(movil), U = cielo.material.uniforms; escena.add(cielo);
+  const NEGRO = new THREE.Color('#030407'), BRUMA = new THREE.Color();
+  let horarioActual = '';
+  function horario(nombre, hora) {
+    const h = HORARIOS[nombre]; if (!h) return; horarioActual = nombre; NOCHE.value = nombre === 'noche' ? 1 : 0;
+    ['arriba', 'medio', 'orilla', 'suelo'].forEach((k, i) => U[k].value.set(h.cielo[i])); BRUMA.set(h.bruma);
+    // El sol va donde anda de verdad a esta hora; nunca más abajo de 7°, para que alcance a pegar en la tribuna.
+    const d = nombre === 'noche' ? new THREE.Vector3(0.5, 0.75, -0.3).normalize() : solEn(hora ?? (nombre === 'dia' ? 11 : 17.3)).dir;
+    d.y = Math.max(d.y, 0.12); d.normalize();
+    sol.color.setHex(h.sol[0]); sol.intensity = h.sol[1]; sol.position.copy(d).multiplyScalar(230);
+    U.sol.value.copy(d); U.cSol.value.setHex(h.sol[0]).multiplyScalar(nombre === 'noche' ? 0.06 : 1); U.nubes.value = h.nubes; U.estrellas.value = h.estrellas;
+    hemi.color.setHex(h.hemi[0]); hemi.groundColor.setHex(h.hemi[1]); hemi.intensity = h.hemi[2]; relleno.intensity = h.relleno; render.toneMappingExposure = h.expo; sombrear();
   }
   horario('tarde');
   function ambiente(t) { // 0 = plano sobre negro, 1 = el horario escogido
-    cielo.material.opacity = t; cielo.visible = t > 0.01;
+    U.opaco.value = t; cielo.visible = t > 0.01;
     escena.fog.color.copy(NEGRO).lerp(BRUMA, t); escena.background.copy(escena.fog.color);
+    escena.fog.near = 380 - (movil ? 0 : 250) * t; escena.fog.far = 900 + (movil ? 700 : 250) * t; // con la ciudad ya puesta, lo lejano se pierde en la bruma
   }
 
   function ajustar() {
@@ -83,6 +73,14 @@ export function crearMotor(contenedor) {
     camara.aspect = w / h; camara.updateProjectionMatrix(); render.setSize(w, h);
   }
   new ResizeObserver(ajustar).observe(contenedor); ajustar();
+
+  // v0.8: si el equipo no alcanza a dibujar ~28 cuadros por segundo, baja la nitidez un escalón (nunca menos de 1, o 0.75 si va muy lento).
+  let nitidez = render.getPixelRatio(), cuadros = 0, desde = 0;
+  function cuidar(t) {
+    if (document.hidden || !desde) { desde = t; cuadros = 0; return; }
+    if (++cuadros < 24) return; const ms = (t - desde) / cuadros; desde = t; cuadros = 0;
+    const piso = ms > 90 ? 0.75 : 1; if (ms > 36 && nitidez > piso) { nitidez = Math.max(piso, nitidez - 0.25); render.setPixelRatio(nitidez); ajustar(); }
+  }
 
   // Vuelo de cámara: de donde está a (pos, mira) en "ms" milisegundos.
   let vuelo = null;
@@ -108,5 +106,5 @@ export function crearMotor(contenedor) {
     return toque ? { malla: toque.object, i: toque.instanceId, lugar: toque.object.userData.registros[toque.instanceId] } : null;
   }
 
-  return { escena, camara, render, control, volar, avanzarVuelo, lugarEn, ambiente, horario, horarioActual: () => horarioActual, sombras: !movil, enVuelo: () => !!vuelo, lienzo: render.domElement };
+  return { cuidar, escena, camara, render, control, volar, avanzarVuelo, lugarEn, ambiente, horario, horarioActual: () => horarioActual, sombrear, sombras: !movil, enVuelo: () => !!vuelo, lienzo: render.domElement };
 }
