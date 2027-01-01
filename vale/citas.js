@@ -1,7 +1,7 @@
 /* Motor de citas: la parte que ve el cliente y el panel del dueño.
    CITAS = { negocio:'berna', url:'', llave:'' }. Sin url corre en modo demo: todo se guarda en ese teléfono. */
 (() => {
-const C = window.CITAS || {}, VIVO = !!C.url, Z = 'America/Mexico_City', MIN = 6e4, DIA = 864e5;
+const C = window.CITAS || {}, VIVO = !!C.url, PIDE = !VIVO && !!C.pide, Z = 'America/Mexico_City', MIN = 6e4, DIA = 864e5;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 const f = (o, d) => new Intl.DateTimeFormat('es-MX', {timeZone: Z, ...o}).format(new Date(d));
@@ -80,11 +80,35 @@ const demo = (() => {
     pon: A(pon), cambia: A((t, id, d) => { const x = B[t].find(y => y.id === id), n = {...x, ...d}; if (t === 'citas') { if (d.inicio) n.fin = new Date(Date.parse(n.inicio) + dura(n.servicio)).toISOString(); if (n.estado !== 'cancelada' && choca(n.inicio, n.fin, id)) throw falla('ENCIMA'); } Object.assign(x, n); ok(); return n; }),
     quita: A((t, id) => { B[t] = B[t].filter(x => x.id !== id); ok(); }), reinicia: () => { B = {...nuevo(), de: dia(Date.now())}; guarda.pon(llave + '-mias', null); ok(); } };
 })();
+/* Por WhatsApp: sin base de datos. No enseña horas libres porque no las sabe: el cliente dice qué día y qué rato le queda,
+   el mensaje sale ya escrito y el negocio confirma la hora. CITAS.pide = { nombre, whatsapp, servicios:[…], ratos:[…] } */
+function pide(el) {
+  const Q = C.pide, yo = guarda.lee(llave + '-yo') || {}, hoy = dia(Date.now()), ds = Array.from({length: 14}, (_, i) => mas(hoy, i)), E = {s: null, d: null, r: null, n: yo.n || '', x: ''};
+  const bt = (k, v, t, c) => `<button type="button" class="${c}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${E[k] === v}">${t}</button>`;
+  const cuando = d => `${d === hoy ? 'hoy ' : d === mas(hoy, 1) ? 'mañana ' : ''}${largo(d + 'T12:00-06:00')}`;
+  const texto = () => `Hola ${Q.nombre}, soy ${E.n.trim()}. Quiero ${Q.articulo ? Q.articulo + ' ' : ''}${E.s.toLowerCase()}. ¿Tienes lugar ${cuando(E.d)}, ${E.r.toLowerCase()}?${E.x.trim() ? ' ' + (Q.antesNota || '') + E.x.trim() : ''}`;
+  const falta = () => !E.s ? 'Escoge qué necesitas' : !E.d ? 'Escoge el día' : !E.r ? 'Escoge a qué hora te queda' : E.n.trim().length < 2 ? 'Escribe tu nombre' : '';
+  const pie = () => { const f = falta(), b = el.querySelector('#c-manda'); b.textContent = f || 'Pedir mi cita por WhatsApp'; b.toggleAttribute('aria-disabled', !!f); if (f) b.removeAttribute('href'); else b.href = wa(Q.whatsapp, texto()); };
+  const marca = () => { el.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', E[b.dataset.k] === b.dataset.v)); pie(); };
+  el.innerHTML = `<fieldset><legend>${esc(C.pregunta || '¿Qué necesitas?')}</legend><div class="c-servs">${Q.servicios.map(s => bt('s', s, `<b>${esc(s)}</b>`, 'c-s')).join('')}</div></fieldset>
+    <fieldset><legend>¿Qué día?</legend><div class="c-dias">${ds.map(d => bt('d', d, `<span>${nomDia(d)}</span><b>${corto(d)}</b>`, 'c-d')).join('')}</div></fieldset>
+    <fieldset><legend>¿A qué hora te queda?</legend><div class="c-servs">${Q.ratos.map(r => bt('r', r, `<b>${esc(r)}</b>`, 'c-s')).join('')}</div></fieldset>
+    <label for="c-nombre">Tu nombre</label><input id="c-nombre" autocomplete="name" maxlength="60" value="${esc(E.n)}">
+    ${Q.nota ? `<label for="c-nota">${esc(Q.nota)}</label><input id="c-nota" maxlength="140">` : ''}
+    <a class="c-btn p" id="c-manda" target="_blank" rel="noopener" role="button"></a><p class="c-nota">${esc(C.consentimiento || '')} ${esc(Q.nombre)} te confirma la hora por ahí mismo. <a href="#aviso" data-a="aviso">Aviso de privacidad</a></p>`;
+  el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { E[b.dataset.k] = b.dataset.v; return marca(); }
+    if (e.target.closest('[data-a=aviso]')) { const m = document.getElementById('aviso'); if (m?.showModal) { e.preventDefault(); m.showModal(); } }
+    if (e.target.closest('#c-manda')) { if (falta()) { e.preventDefault(); if (/nombre/.test(falta())) el.querySelector('#c-nombre').focus(); } else guarda.pon(llave + '-yo', {...yo, n: E.n.trim()}); } });
+  el.addEventListener('input', e => { if (e.target.id === 'c-nombre') E.n = e.target.value; if (e.target.id === 'c-nota') E.x = e.target.value; pie(); });
+  pie(); return {ir: s => { if (Q.servicios.includes(s)) { E.s = s; marca(); } return Promise.resolve(); }};
+}
+
 const api = VIVO ? vivo : demo, slug = {p_slug: C.negocio};
 const libres = (s, d, n) => api.rpc('horas_libres', {...slug, p_servicio: s, p_desde: d, p_dias: n}).then(l => l.map(x => new Date(x).toISOString()));
 
 /* ---------- Lo que ve el cliente ---------- */
 async function cliente(el) {
+  if (PIDE) return pide(el);
   const E = {paso: 'escoger', s: null, d: null, h: null, horas: {}, err: '', mueve: null, cita: null, tk: uuid()};
   let N, turno = 0; const borrador = v => { try { return v ? sessionStorage.setItem(llave + '-borrador', JSON.stringify(v)) : JSON.parse(sessionStorage.getItem(llave + '-borrador')); } catch { return null; } };
   const quien = borrador() || guarda.lee(llave + '-yo') || {};
@@ -195,5 +219,6 @@ async function panel(el) {
   try { await arranca(); } catch (e) { P.err = dice(e); pinta(); }
   return { ver };
 }
-window.Citas = { cliente, panel, libres, hora, a12, nomDia, dia, pesos, wa, VIVO, negocio: () => api.rpc('negocio_publico', slug) };
+document.documentElement.classList.toggle('pide', PIDE);
+window.Citas = { PIDE, cliente, panel, libres, hora, a12, nomDia, dia, pesos, wa, VIVO, negocio: () => api.rpc('negocio_publico', slug) };
 })();

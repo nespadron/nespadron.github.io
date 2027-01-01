@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Berna, barbero"><meta property="og:description" content="Aparta tu corte desde el celular."><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:image" content="https://nespadron.github.io/berna/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="icon" href="icono-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icono-180.png">
 <link rel="stylesheet" href="citas.css">
 <style>
 :root{color-scheme:dark;--n:#120c0d;--claro:#f6efe6;--gris:#c9bbb4;--rojo:#d3222f;--c-fondo:#f6efe6;--c-tinta:#1d1315;--c-suave:#65565a;--c-linea:#cfc0b4;--c-caja:#fffaf3;--c-fuerte:#1d1315;--c-sobre:#fffaf3;--c-rojo:#b0182a;--c-radio:12px;--col:min(1120px,100%)}
@@ -47,30 +48,32 @@ dialog{border:0;padding:0;background:var(--c-fondo);color:var(--c-tinta);width:m
 <section class="f hero"><div>
 <p class="firma">Berna</p>
 <h1>Aparta tu corte y llega directo a la silla</h1>
-<p class="g">Escoge la hora desde tu celular. Sin llamar, sin descargar nada.</p>
+<p class="g" data-si="citas">Escoge la hora desde tu celular. Sin llamar, sin descargar nada.</p><p class="g" data-si="pide">Di qué te haces y qué día te queda. Berna te confirma la hora por WhatsApp.</p>
 <a class="b p" href="#apartar">Apartar mi hora</a>
 <div class="ya" id="ya" hidden><p>Lo más pronto que hay</p><div></div></div>
 </div></section>
 
-<section class="f" id="servicios"><div><h2>Lo que hace</h2><ul class="menu antes" id="menu"></ul><p class="g" style="margin-top:16px;font-size:14px">Servicios y precios de ejemplo. Berna pone los suyos.</p></div></section>
+<section class="f" id="servicios"><div><h2>Lo que hace</h2><ul class="menu antes" id="menu"></ul></div></section>
 
 <section class="f" id="apartar"><div><div class="hoja"><h2>Aparta tu hora</h2><div class="citas" id="citas"></div></div></div></section>
 
-<section class="f"><div><h2>Sus cortes</h2><div class="fotos"><div>Aquí va una foto de un degradado</div><div>Aquí va una de barba</div><div>Aquí va el local</div></div></div></section>
+<section class="f" data-si="citas"><div><h2>Sus cortes</h2><div class="fotos"><div>Aquí va una foto de un degradado</div><div>Aquí va una de barba</div><div>Aquí va el local</div></div></div></section>
 
 <section class="f"><div><h2>Antes de venir</h2>
-<details><summary>¿Tengo que descargar algo?</summary><p class="g">No. Apartas desde esta página y listo.</p></details>
-<details><summary>¿Y si no puedo llegar?</summary><p class="g">Abre esta página en el mismo celular y toca «Ver mi cita apartada». Ahí la cambias de hora o la cancelas, y la hora queda libre para alguien más.</p></details>
+<details><summary>¿Tengo que descargar algo?</summary><p class="g">No. Lo haces desde esta página y listo.</p></details>
+<details data-si="pide"><summary>¿Cuándo queda apartada?</summary><p class="g">Cuando Berna te contesta con la hora. Hasta entonces es una solicitud.</p></details>
+<details data-si="pide"><summary>¿Y si no puedo llegar?</summary><p class="g">Avísale en el mismo chat para que le dé la hora a alguien más.</p></details>
+<details data-si="citas"><summary>¿Y si no puedo llegar?</summary><p class="g">Abre esta página en el mismo celular y toca «Ver mi cita apartada». Ahí la cambias de hora o la cancelas, y la hora queda libre para alguien más.</p></details>
 <details><summary>¿Se paga aquí?</summary><p class="g">No. Pagas en la barbería.</p></details>
-<details><summary>¿Puedo apartar para mi hijo también?</summary><p class="g">Sí. Con el mismo teléfono puedes tener dos citas apartadas.</p></details>
-<details><summary>¿Por qué me piden el teléfono?</summary><p class="g">Para recordarte tu cita por WhatsApp. No se usa para nada más.</p></details></div></section>
+<details data-si="citas"><summary>¿Puedo apartar para mi hijo también?</summary><p class="g">Sí. Con el mismo teléfono puedes tener dos citas apartadas.</p></details>
+<details data-si="citas"><summary>¿Por qué me piden el teléfono?</summary><p class="g">Para recordarte tu cita por WhatsApp. No se usa para nada más.</p></details></div></section>
 
-<section class="f" id="donde"><div class="don"><div><h2>Dónde y a qué hora</h2><p class="g">Aquí van la dirección, el mapa y cómo llegar.</p></div><table><tbody id="hor"></tbody></table><a class="b" id="wa1" target="_blank" rel="noopener">Escribirle por WhatsApp</a></div></section>
+<section class="f" id="donde" data-si="citas"><div class="don"><div><h2>Dónde y a qué hora</h2><p class="g">Aquí van la dirección, el mapa y cómo llegar.</p></div><table><tbody id="hor"></tbody></table><a class="b" id="wa1" target="_blank" rel="noopener">Escribirle por WhatsApp</a></div></section>
 </main>
-<footer><a class="n" href="https://nespadron.github.io/" aria-label="Página de quien la hizo"><svg viewBox="0 0 46 44" aria-hidden="true"><path fill="currentColor" d="M5 0h6.500L34 22.500V0h12v41zM41 44h-6.500L12 21.500V44H0V3z"/></svg></a><button type="button" data-abre="aviso">Aviso de privacidad</button><button type="button" data-abre="agenda" id="soy">Soy Berna: ver mi agenda</button></footer>
+<footer><a class="n" href="https://nespadron.github.io/" aria-label="Página de quien la hizo"><svg viewBox="0 0 46 44" aria-hidden="true"><path fill="currentColor" d="M5 0h6.500L34 22.500V0h12v41zM41 44h-6.500L12 21.500V44H0V3z"/></svg></a><button type="button" data-abre="aviso">Aviso de privacidad</button><button type="button" data-abre="agenda" id="soy" data-si="citas">Soy Berna: ver mi agenda</button></footer>
 <div class="fija" id="fija"><a class="b p" href="#apartar">Apartar hora</a><a class="b" id="wa2" target="_blank" rel="noopener">WhatsApp</a></div>
 
-<dialog id="aviso" aria-labelledby="av"><div><h2 id="av">Aviso de privacidad</h2><p><b>Quién cuida tus datos:</b> Berna. El nombre completo y el domicilio se ponen antes de publicar.</p><p><b>Qué se guarda:</b> tu nombre, tu teléfono y tu cita.</p><p><b>Para qué:</b> apartar tu hora y recordártela. No se venden ni se comparten con nadie.</p><p><b>Tus derechos:</b> puedes pedir verlos, corregirlos o borrarlos escribiéndole por WhatsApp.</p><button class="b" type="button" data-cierra>Cerrar</button></div></dialog>
+<dialog id="aviso" aria-labelledby="av"><div><h2 id="av">Aviso de privacidad</h2><p><b>Quién cuida tus datos:</b> Berna, el barbero.</p><p data-si="pide"><b>Qué se guarda:</b> esta página no guarda nada en internet. Lo que escribes se va en tu mensaje de WhatsApp; tu nombre se recuerda solo en este celular.</p><p data-si="citas"><b>Qué se guarda:</b> tu nombre, tu teléfono y tu cita.</p><p><b>Para qué:</b> apartar tu hora y recordártela. No se venden ni se comparten con nadie.</p><p><b>Tus derechos:</b> puedes pedir verlos, corregirlos o borrarlos escribiéndole por WhatsApp.</p><button class="b" type="button" data-cierra>Cerrar</button></div></dialog>
 <dialog id="agenda" aria-label="Agenda de Berna"><div><div class="top"><b>Agenda de Berna</b><button class="b" type="button" data-cierra>Cerrar</button></div><div class="panel" id="panel"></div></div></dialog>
 
 <script src="config.js"></script><script src="citas.js"></script>
@@ -125,7 +128,8 @@ maquina:`<path ${L} d="M19 18h18l2 8-4 22a3 3 0 0 1-3 2h-8a3 3 0 0 1-3-2l-4-22z"
 peine:`<path ${L} d="M8 18h40v8H8z"/><path ${L} d="M12 26v14M17 26v14M22 26v14M27 26v14M32 26v14M37 26v14M42 26v14M46 26v14"/>`};
 const ic=n=>/barba/i.test(n)?(/corte/i.test(n)?'tijeras':'navaja'):/niñ/i.test(n)?'peine':'maquina';
 const DS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];let app;
-const llena=async()=>{const N=await Citas.negocio();
+const llena=async()=>{if(Citas.PIDE){const Q=CITAS.pide;$('menu').innerHTML=Q.servicios.map(s=>`<li><button type="button" data-s="${esc(s)}"><svg viewBox="0 0 56 56" aria-hidden="true">${IC[ic(s)]}</svg><span style="color:inherit;font-size:16px"><b>${esc(s)}</b></span><i>Pedir</i></button></li>`).join('');for(const i of['wa1','wa2'])$(i).href=Citas.wa(Q.whatsapp,`Hola ${Q.nombre}, quiero un corte. ¿Qué hora tienes?`);return}
+const N=await Citas.negocio();
 $('menu').innerHTML=N.servicios.map(s=>`<li><button type="button" data-s="${esc(s.id)}"><svg viewBox="0 0 56 56" aria-hidden="true">${IC[ic(s.nombre)]}</svg><span style="color:inherit;font-size:16px"><b>${esc(s.nombre)}</b><span>${s.minutos} minutos</span></span><i>${Citas.pesos(s.precio)}</i></button></li>`).join('');
 $('hor').innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=N.horario.filter(x=>x.dia===d);return`<tr><td>${DS[d]}</td><td>${h.map(x=>`${Citas.a12(x.abre)} a ${Citas.a12(x.cierra)}`).join('<br>')||'Cerrado'}</td></tr>`}).join('');
 for(const i of['wa1','wa2'])$(i).href=Citas.wa(N.whatsapp,`Hola ${N.nombre}, quiero un corte. ¿Qué hora tienes?`);

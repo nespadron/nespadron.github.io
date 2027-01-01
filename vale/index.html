@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="icon" href="icono-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icono-180.png">
     <link rel="stylesheet" href="citas.css">
 </head>
 <body>
@@ -230,7 +231,8 @@
 <section class="section agenda" id="agenda">
     <div class="section-label">Agenda</div>
     <h2 class="reveal">Reserva tu cita en línea</h2>
-    <p class="section-sub reveal">Elige el día y la hora que mejor te acomoden. Tu lugar queda apartado en ese momento.</p>
+    <p class="section-sub reveal" data-si="citas">Elige el día y la hora que mejor te acomoden. Tu lugar queda apartado en ese momento.</p>
+    <p class="section-sub reveal" data-si="pide">Dime qué día y a qué hora te queda. El mensaje sale ya escrito y te confirmo por WhatsApp.</p>
 
     <!-- Motor de citas: citas.js + config.js -->
     <div class="citas-caja"><div class="citas" id="citas"></div></div>
@@ -290,7 +292,7 @@
         </div>
     </div>
     <p class="footer-copy">© 2026 Fisiovalee · Todos los derechos reservados</p>
-    <p class="citas-pie"><button type="button" data-abre="aviso">Aviso de privacidad</button> <button type="button" data-abre="miagenda">Soy Valeria: ver mi agenda</button></p>
+    <p class="citas-pie"><button type="button" data-abre="aviso">Aviso de privacidad</button> <button type="button" data-abre="miagenda" data-si="citas">Soy Valeria: ver mi agenda</button></p>
 </footer>
 
 <script src="libs/gsap.min.js"></script>
@@ -299,8 +301,9 @@
 <script src="script.js?v=2"></script>
 
 <dialog id="aviso" class="citas-dialogo" aria-labelledby="av"><div><h2 id="av">Aviso de privacidad</h2>
-<p><b>Quién cuida tus datos:</b> Lic. Valeria Ponce. El domicilio se pone antes de publicar.</p>
-<p><b>Qué se guarda al apartar:</b> tu nombre, tu teléfono y el día de tu cita. Aquí no se piden diagnósticos, dolores ni estudios.</p>
+<p><b>Quién cuida tus datos:</b> Lic. Valeria Ponce.</p>
+<p data-si="pide"><b>Qué se guarda:</b> esta página no guarda nada en internet. Lo que escribes se va en tu mensaje de WhatsApp; tu nombre se recuerda solo en este celular.</p>
+<p data-si="citas"><b>Qué se guarda al apartar:</b> tu nombre, tu teléfono y el día de tu cita. Aquí no se piden diagnósticos, dolores ni estudios.</p>
 <p><b>Para qué:</b> apartar tu lugar y recordártelo. No se venden ni se comparten.</p>
 <p><b>Tu expediente</b> se lleva aparte, en consulta y con tu permiso por escrito.</p>
 <p><b>Tus derechos:</b> puedes pedir verlos, corregirlos o borrarlos por WhatsApp.</p>

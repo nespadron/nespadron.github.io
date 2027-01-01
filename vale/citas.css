@@ -40,3 +40,6 @@
 .p-pie{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid var(--c-linea);margin-top:24px;padding-top:16px}.p-pie p{flex:1 1 200px;font-weight:600}
 @media(min-width:720px){.p-lista li{grid-template-columns:80px minmax(0,1fr) auto;align-items:center}.p-ac{grid-column:auto;flex-wrap:nowrap}}
 @media(prefers-reduced-motion:reduce){.citas *,.panel *{transition:none!important}}
+
+/* Lo que solo tiene sentido con la agenda en línea (data-si=citas) o pidiendo por WhatsApp (data-si=pide) */
+.pide [data-si=citas],html:not(.pide) [data-si=pide]{display:none!important}.c-btn[aria-disabled]{opacity:.6}
