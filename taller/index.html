@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Taller de ladrillos · demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="taller.css"><meta name="description" content="Filma un edificio de ladrillos armándose solo, en 3D y en tu navegador. Cinco estilos de video y se guarda en MP4."><link rel="canonical" href="https://nespadron.github.io/taller/"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Taller de ladrillos · demo"><meta property="og:description" content="Filma un edificio de ladrillos armándose solo, en 3D y en tu navegador. Cinco estilos de video y se guarda en MP4."><meta property="og:type" content="website"><meta property="og:url" content="https://nespadron.github.io/taller/"><meta property="og:image" content="https://nespadron.github.io/img/proyectos/taller.jpg">
+
+<script>const Demo={tz:'America/Mexico_City',hoy(){return new Date().toLocaleDateString('en-CA',{timeZone:this.tz})},
+mas(n,d){const x=new Date((d||this.hoy())+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)},
+dow(d){return new Date((d||this.hoy())+'T12:00:00Z').getUTCDay()},
+prox(n){let d=this.mas(1);while(this.dow(d)!==n)d=this.mas(1,d);return d},
+ts(n,h=12){return Date.parse(this.mas(n)+'T'+String(h).padStart(2,'0')+':00:00-06:00')},
+corta(d){return +d.slice(8)+' '+'ene feb mar abr may jun jul ago sep oct nov dic'.split(' ')[+d.slice(5,7)-1]}};
+Demo.semilla=()=>({});Demo.limpia=()=>{for(const k in localStorage)if(k.startsWith('demo-taller'))localStorage.removeItem(k)};/* Base de mentiras para los demos: se porta como la de verdad, pero vive solo en esta pestaña. */
+(()=>{const K='demo:'+location.pathname.replace(/index\.html$/,''),oir=new Set(),copia=v=>v===undefined?v:JSON.parse(JSON.stringify(v)),obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+let D=null;try{D=JSON.parse(sessionStorage.getItem(K))}catch{}if(!D||D.__dia!==Demo.hoy()){D=Demo.semilla();D.__dia=Demo.hoy()}
+const guarda=()=>{try{sessionStorage.setItem(K,JSON.stringify(D))}catch{}};guarda();
+const mez=(a,b)=>{const o={...a};for(const k in b)o[k]=obj(b[k])&&obj(o[k])?mez(o[k],b[k]):b[k];return o};
+const nid=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pon=(p,v)=>{if(v===undefined)delete D[p];else D[p]=copia(v);guarda();setTimeout(()=>oir.forEach(f=>f(p)),0)};
+const foto=p=>{const v=copia(D[p]);return{id:p.split('/').pop(),exists:v!==undefined,data:()=>v,metadata:{fromCache:false}}};
+const doc=p=>({id:p.split('/').pop(),path:p,get:async()=>foto(p),set:async v=>pon(p,v),update:async v=>{if(!(p in D))throw Error('no existe');pon(p,mez(D[p],v))},delete:async()=>pon(p),
+ onSnapshot:f=>{const g=q=>{if(!q||q===p)f(foto(p))};oir.add(g);setTimeout(g,0);return()=>oir.delete(g)}});
+const col=c=>{let ord=null,tope=1e9;const L=()=>{let a=Object.keys(D).filter(k=>k.startsWith(c+'/')&&!k.slice(c.length+1).includes('/')).map(foto);if(ord){const[k,d]=ord,s=d==='desc'?-1:1;a=a.filter(x=>x.data()[k]!==undefined).sort((x,y)=>(x.data()[k]<y.data()[k]?-1:1)*s)}return{docs:a.slice(0,tope),metadata:{fromCache:false}}};
+ const q={doc:i=>doc(c+'/'+(i||nid())),add:async v=>{const i=nid();pon(c+'/'+i,v);return doc(c+'/'+i)},orderBy:(k,d)=>{ord=[k,d];return q},limit:n=>{tope=n;return q},get:async()=>L(),
+ onSnapshot:f=>{const g=p=>{if(!p||p.startsWith(c+'/'))f(L())};oir.add(g);setTimeout(g,0);return()=>oir.delete(g)}};return q};
+window.__sin={use:async n=>{if(n==='db')return{doc,collection:col};if(n==='user')return{id:async()=>'yo'};return null}};
+})();
+/* La franja que avisa que es un demo */
+addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.className='demo-aviso';d.innerHTML='<span><b>Demo con </b>datos inventados<i>. Muévele a todo.</i></span><button type="button">Reiniciar</button><a href="../#trabajo">Más proyectos</a>';
+d.querySelector('button').onclick=()=>{try{sessionStorage.removeItem('demo:'+location.pathname.replace(/index\.html$/,''))}catch{}Demo.limpia&&Demo.limpia();location.replace(location.pathname)};
+const s=document.createElement('style');s.textContent='.demo-aviso{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px;min-height:44px;padding:0 16px;background:var(--demo-f,#0b0f1a);color:var(--demo-t,#fff);font:500 14px/20px system-ui,sans-serif}.demo-aviso button,.demo-aviso a{all:unset;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:4px;font:600 14px/20px system-ui,sans-serif}.demo-aviso :focus-visible{outline:2px solid currentColor;outline-offset:-4px}@media(max-width:640px){.demo-aviso i,.demo-aviso b{display:none}.demo-aviso span{display:inline-block}.demo-aviso span:first-letter{text-transform:uppercase}.demo-aviso{justify-content:space-between;padding:0 12px}}.demo-aviso i,.demo-aviso b{font:inherit}@media print{.demo-aviso{display:none}}';document.head.append(s);document.body.prepend(d)});
+</script>
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<header><svg id="ene" viewBox="0 0 46 44" role="img" aria-label="Logo N"><polygon points="5,0 11.5,0 34,22.5 34,0 46,0 46,41"/><polygon points="41,44 34.5,44 12,21.5 12,44 0,44 0,3"/></svg>
+<h1>Taller de ladrillos</h1>
+<div class="herr defilmar"><button id="deshacer" class="ic i-atras" aria-label="Deshacer" title="Deshacer" disabled></button><button id="reinicio" class="ic i-rein" aria-label="Reiniciar todo" title="Reiniciar todo"></button></div>
+</header>
+<main>
+<section id="foro" aria-label="Vista del video">
+  <div id="marco"><p id="cual">Abriendo el estudio</p><canvas id="libro" role="img" hidden></canvas><canvas id="tele" width="432" height="768" aria-label="Vista previa. Arrastra de lado para girar el set."></canvas><p id="espera" role="status">Bajando las piezas</p></div>
+  <div id="mando"><button id="toca" class="fuerte">Ver</button><button id="menos" aria-label="Paso anterior">‹ Paso</button><button id="mas" aria-label="Paso siguiente">Paso ›</button><span id="donde" role="status"></span><input id="linea" type="range" min="0" max="1000" value="0" aria-label="Momento del video"></div>
+</section>
+<section id="panel" aria-label="Ajustes"></section>
+</main>
+<section id="hoja" hidden aria-label="Instructivo"><div class="fila"><h2 id="hojaT">Instructivo</h2><button id="pagA">‹ Página</button><button id="pagB">Página ›</button><label class="ch"><input type="checkbox" id="sigue" checked> Seguir al paso del video</label><button id="hojaX">Cerrar</button></div><canvas id="pagina" width="10" height="10"></canvas></section>
+<section id="listos" aria-label="Videos hechos"><h2>Tus videos</h2><p id="vacio">Aquí van quedando los que hagas en esta visita. Guárdalos antes de cerrar la página.</p><div id="tira"></div></section>
+<footer><p>Las piezas vienen de la biblioteca <a href="https://www.ldraw.org">LDraw</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. LEGO® es marca de LEGO Group, que no patrocina ni avala este taller.</p></footer>
+<div id="barra"><div><strong id="resumen"></strong><small id="avance"></small></div><div id="lleva"><i></i></div><button id="pide3d" class="fuerte" hidden>Conseguir su 3D</button><button id="foto">Foto</button><button id="todos">Los 5 estilos</button><button id="filma" class="fuerte">Hacer video</button></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.js"></script>
+<script src="piezas.js"></script><script src="cine.js"></script><script src="sonido.js"></script><script src="taller.js"></script>
+</body></html>
