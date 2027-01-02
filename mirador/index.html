@@ -10,12 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
 <body>
 
 <div id="lienzo" aria-label="Modelo 3D del Estadio Jalisco"></div>
-<div class="carga" id="carga">Trazando el plano…</div>
+<div class="carga" id="carga"><div><span>Trazando el plano</span><b><i></i></b></div></div>
 
 <header class="barra">
   <a class="marca" href="#" aria-label="Mirador, por Néstor Aguilar">
@@ -82,7 +81,7 @@
 
     <h3>Colores</h3>
     <div class="dos"><button data-color="estadio" class="activo">Como es el estadio</button><button data-color="disponibilidad">Disponibilidad</button></div>
-    <div class="leyenda l-estadio"><span><i style="background:linear-gradient(90deg,#c62a3a 50%,#8e2634 50%)"></i>Libre</span><span><i style="background:#7a5cc4"></i>Ocupado</span><span><i style="background:#131417;outline:1px solid #4a5361"></i>VIP</span><span><i style="background:#d4ff24"></i>Tuyo</span></div>
+    <div class="leyenda l-estadio"><span><i style="background:linear-gradient(90deg,#c62a3a 50%,#8e2634 50%)"></i>Butaca libre</span><span><i class="gente"></i>Ocupada: hay alguien</span><span><i style="background:#131417;outline:1px solid #4a5361"></i>VIP</span><span><i style="background:#d4ff24"></i>Tuyo</span></div>
     <div class="leyenda l-disponibilidad"><span><i style="background:#5cc8ff"></i>Disponible</span><span><i style="background:#ffb020"></i>Apartado</span><span><i style="background:#7a5cc4"></i>Ocupado</span><span><i style="background:#d4ff24"></i>Tuyo</span></div>
 
     <div class="seleccion">
@@ -145,6 +144,6 @@
   </footer>
 </main>
 
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>

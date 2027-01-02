@@ -49,7 +49,7 @@ ul { list-style: none; }
 
 /* Explorar */
 .pin { position: relative; z-index: 3; height: 170vh; pointer-events: none; }
-.explorar { position: sticky; top: 0; height: 100vh; height: 100dvh; opacity: 0; transition: opacity .4s; }
+.explorar { position: fixed; inset: 0; opacity: 0; transition: opacity .4s; }
 .explorando .explorar { opacity: 1; }
 .explorando .explorar > * { pointer-events: auto; }
 .herramientas { position: absolute; left: 22px; top: 68px; display: grid; gap: 8px; }
@@ -161,3 +161,11 @@ html.bloqueado, html.bloqueado body { overflow: hidden; overscroll-behavior: non
   .herramientas button { flex: none; white-space: nowrap; min-height: 40px; padding: 0 14px; font-size: 13px; border-radius: 20px; }
   .franja { top: 112px; }
 }
+
+/* v0.9 */
+.carga > div { display: grid; gap: 14px; justify-items: center; }
+.carga b { width: 168px; height: 2px; background: var(--raya); overflow: hidden; }
+.carga b i { display: block; height: 100%; background: var(--cobalto-claro); transform: scaleX(.06); transform-origin: left; transition: transform .35s; }
+.explorar { visibility: hidden; } .explorando .explorar { visibility: visible; }
+.leyenda i.gente { height: 11px; border-radius: 5px 5px 2px 2px; background: radial-gradient(circle at 50% 2.5px, #a8745a 2.4px, transparent 2.8px), linear-gradient(transparent 5px, #23242a 5px); }
+@media (max-width: 760px) { .panel { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); max-height: 48%; } .panel.plegado { max-height: calc(58px + env(safe-area-inset-bottom, 0px)); } .aviso { bottom: calc(48% + 12px); } }
